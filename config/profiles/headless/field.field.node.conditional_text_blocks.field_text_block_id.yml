@@ -1,0 +1,19 @@
+uuid: 366e8a41-26ae-483a-aefa-1ef9ef8d4253
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_text_block_id
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.field_text_block_id
+field_name: field_text_block_id
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Text Block Id'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

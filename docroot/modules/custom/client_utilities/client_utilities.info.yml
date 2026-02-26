@@ -1,0 +1,6 @@
+name: Client Utilities
+description: Client configurations
+package: Custom
+type: module
+core_version_requirement: ^8 || ^9 || ^10
+configure: client_utilities.configuration

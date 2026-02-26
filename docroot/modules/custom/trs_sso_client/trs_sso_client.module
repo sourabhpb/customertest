@@ -1,0 +1,13 @@
+<?php
+
+/**
+ * @file
+ * Provides custom functionality for SSO for use with TRS.
+ */
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function trs_sso_client_preprocess_page(&$variables) {
+  $variables['#attached']['library'][] = 'trs_sso_client/trsSSOClient';
+}

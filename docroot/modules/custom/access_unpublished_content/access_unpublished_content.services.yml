@@ -1,0 +1,15 @@
+services:
+  access_unpublished_content.request_subscriber:
+    class: Drupal\access_unpublished_content\EventSubscriber\AccessUnpublishedContentRedirectRequestSubscriber
+    arguments: ['@access_unpublished_content.sync', '@current_route_match','@request_stack','@path_alias.manager','@path.current', '@router']
+    tags:
+      - { name: event_subscriber }
+  #
+  access_unpublished_content.sync:
+    class: Drupal\access_unpublished_content\AccessUnpublishedContentService
+    arguments:    ['@config.factory','@request_stack']
+  #
+  access_unpublished_content.route_subscriber:
+    class: Drupal\access_unpublished_content\Routing\RouteSubscriber
+    tags:
+      - { name: event_subscriber }

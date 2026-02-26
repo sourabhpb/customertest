@@ -1,0 +1,6 @@
+access_unpublished_content.settings_form:
+  title: 'Cookie settings'
+  route_name: access_unpublished_content.settings_form
+  description: 'Configure cookie settings'
+  parent: system.admin_config_content
+  weight: 1

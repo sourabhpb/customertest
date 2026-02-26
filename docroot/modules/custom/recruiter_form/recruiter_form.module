@@ -1,0 +1,81 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for recruiter_form module.
+ */
+
+use Symfony\Component\HttpFoundation\RedirectResponse;
+
+/**
+ * Implements hook_theme().
+ */
+function recruiter_form_theme($existing, $type, $theme, $path)
+: array {
+  return [
+    'recruiter_form_reward_calculation' => [
+      'variables' => ['resultSet' => NULL],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function recruiter_form_preprocess_page(&$variables)
+  : void {
+  $variables['#attached']['library'][] = 'recruiter_form/recruiter.form';
+  $variables = recruiter_form_get_variables($variables);
+  if (array_key_exists('node', $variables) && $variables['node']?->bundle() == "page") {
+    if ($variables['node']->getFieldDefinitions()['field_client']) {
+      $client = $variables['node']->get('field_client')?->value;
+      if ($client != NULL && $client != "") {
+        $client = strtolower(trim($client));
+        $module_path = \Drupal::service('extension.list.module')
+          ->getPath('recruiter_form');
+        $js_file_path = $module_path . '/js/' . $client . '/webform_validation.js';
+        $css_file_path = $module_path . '/css/' . $client . '/print.css';
+        $css_screen_file_path = $module_path . '/css/' . $client . '/screen.css';
+        if (file_exists($js_file_path)) {
+          $variables['#attached']['library'][] = 'recruiter_form/' . $client;
+        }
+        else {
+          \Drupal::logger('recruiter_form')
+            ->warning('Javascript file "' . $client . '/webform_validation.js" not found');
+        }
+        if (file_exists($css_file_path)) {
+          $variables['#attached']['library'][] = 'recruiter_form/' . $client;
+        }
+        else {
+          \Drupal::logger('recruiter_form')
+            ->warning('CSS file "' . $client . '/print.css" not found');
+        }
+        if (file_exists($css_screen_file_path)) {
+          $variables['#attached']['library'][] = 'recruiter_form/' . $client;
+        }
+        else {
+          \Drupal::logger('recruiter_form')
+            ->warning('CSS file "' . $client . '/screen.css" not found');
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Custom function for redirecting anonymous user.
+ */
+function recruiter_form_get_variables(array $variables)
+  : array {
+  $current_user = \Drupal::currentUser();
+  // Check if current page is a node page and has a specific node ID.
+  if ($current_user->isAnonymous()) {
+    $uid = \Drupal::request()->query->get('uid');
+    if (isset($variables['node']) && $variables['node']->id() == 321 && !isset($uid)) {
+      $url = 'access-denied';
+      $response = new RedirectResponse($url);
+      $response->send();
+    }
+  }
+  return $variables;
+}

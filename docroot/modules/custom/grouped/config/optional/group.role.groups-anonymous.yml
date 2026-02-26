@@ -1,0 +1,20 @@
+uuid: c69648d5-7453-4a83-9162-252286e4f5ed
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.groups
+    - user.role.anonymous
+id: groups-anonymous
+label: Anonymous
+weight: -102
+admin: false
+scope: outsider
+global_role: anonymous
+group_type: groups
+permissions:
+  - 'view all group revisions'
+  - 'view group'
+  - 'view group_node:page entity'
+  - 'view group_node:page relationship'
+  - 'view latest group version'

@@ -1,0 +1,23 @@
+uuid: 6dcd7a2f-56c4-4755-8368-356833ea59d8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_text_block_sort_order
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.field_text_block_sort_order
+field_name: field_text_block_sort_order
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Text Block Sort Order'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

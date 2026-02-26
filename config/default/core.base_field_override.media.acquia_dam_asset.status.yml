@@ -1,0 +1,22 @@
+uuid: f7f6c944-a24c-4945-a5e9-60402293e0f6
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_asset
+id: media.acquia_dam_asset.status
+field_name: status
+entity_type: media
+bundle: acquia_dam_asset
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

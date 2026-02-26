@@ -1,0 +1,41 @@
+diff --git a/easychart.module b/easychart.module
+index 6d2f139..e823f22 100644
+--- a/easychart.module
++++ b/easychart.module
+@@ -58,15 +58,15 @@ function easychart_library_info_build() {
+       'gpl-compatible' => FALSE,
+     ],
+     'js' => [
+-      base_path() . 'libraries/highcharts/code/highcharts.js' => [],
+-      base_path() . 'libraries/highcharts/code/highcharts-3d.js' => [],
+-      base_path() . 'libraries/highcharts/code/highcharts-more.js' => [],
++      base_path() . 'libraries/highcharts-old/code/highcharts.js' => [],
++      base_path() . 'libraries/highcharts-old/code/highcharts-3d.js' => [],
++      base_path() . 'libraries/highcharts-old/code/highcharts-more.js' => [],
+ 
+-      base_path() . 'libraries/highcharts/code/modules/data.js' => [],
+-      base_path() . 'libraries/highcharts/code/modules/exporting.js' => [],
+-      base_path() . 'libraries/highcharts/code/modules/funnel.js' => [],
+-      base_path() . 'libraries/highcharts/code/modules/solid-gauge.js' => [],
+-      base_path() . 'libraries/highcharts/code/modules/accessibility.js' => [],
++      base_path() . 'libraries/highcharts-old/code/modules/data.js' => [],
++      base_path() . 'libraries/highcharts-old/code/modules/exporting.js' => [],
++      base_path() . 'libraries/highcharts-old/code/modules/funnel.js' => [],
++      base_path() . 'libraries/highcharts-old/code/modules/solid-gauge.js' => [],
++      base_path() . 'libraries/highcharts-old/code/modules/accessibility.js' => [],
+     ],
+   ];
+ 
+diff --git a/src/Commands/EasychartCommands.php b/src/Commands/EasychartCommands.php
+index b0f8495..b1251ed 100644
+--- a/src/Commands/EasychartCommands.php
++++ b/src/Commands/EasychartCommands.php
+@@ -128,7 +128,7 @@ class EasychartCommands extends DrushCommands {
+     }
+ 
+     // Install Highcharts library.
+-    $highcharts_dir_name = 'highcharts';
++    $highcharts_dir_name = 'highcharts-old';
+     $highcharts_library = $this->libraryDiscovery->getLibraryByName('easychart', 'lib.highcharts');
+     $data = file_get_contents($highcharts_library['remote']);
+     $local = $this->fileSystem->saveData($data, 'highcharts.zip', FileSystemInterface::EXISTS_REPLACE);

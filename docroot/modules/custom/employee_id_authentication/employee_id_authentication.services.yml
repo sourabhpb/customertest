@@ -1,0 +1,6 @@
+services:
+  employee_id_authentication.event_subscriber:
+    class: Drupal\employee_id_authentication\EventSubscriber\EmployeeIDAuthenticationSubscriber
+    arguments: ['@current_user', '@current_route_match', '@request_stack', '@config.factory']
+    tags:
+      - { name: event_subscriber }

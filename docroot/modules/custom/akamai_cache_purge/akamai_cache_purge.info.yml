@@ -1,0 +1,6 @@
+name: Akamai Cache Purge
+description: Purge Akamai Cache by cpcode.
+package: Custom
+type: module
+core_version_requirement: ^9 || ^10
+configure: akamai_cache_purge.settings_form

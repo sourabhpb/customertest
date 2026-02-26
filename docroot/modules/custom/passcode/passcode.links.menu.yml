@@ -1,0 +1,6 @@
+passcode.settings_form:
+  title: 'Passcode Authentication'
+  description: 'Configure passcodes.'
+  parent: system.admin_config_services
+  route_name: passcode.settings_form
+  weight: 10

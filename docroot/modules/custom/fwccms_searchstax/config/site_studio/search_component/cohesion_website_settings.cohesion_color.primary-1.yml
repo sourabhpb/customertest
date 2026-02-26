@@ -1,0 +1,28 @@
+uuid: 0260b25c-4475-448d-a791-bf602f5c365e
+langcode: en
+status: true
+dependencies: {  }
+label: 'Primary 1'
+id: primary-1
+json_values: |
+  {
+      "link": false,
+      "name": "Blue 1",
+      "uid": "primary-1",
+      "class": ".coh-color-primary-1",
+      "variable": "$coh-color-primary-1",
+      "value": {
+          "value": {
+              "hex": "#000000",
+              "rgba": "rgba(0, 0, 0, 1)"
+          }
+      },
+      "wysiwyg": true,
+      "inuse": true
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+weight: 22

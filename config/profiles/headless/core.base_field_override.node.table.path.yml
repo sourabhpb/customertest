@@ -1,0 +1,20 @@
+uuid: fac5f700-8e46-4fa4-bff8-4b31cec3926a
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.table
+  module:
+    - path
+id: node.table.path
+field_name: path
+entity_type: node
+bundle: table
+label: 'URL alias'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

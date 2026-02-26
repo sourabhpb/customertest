@@ -1,0 +1,20 @@
+uuid: 02c2f5b2-cf71-4b41-aaf2-a5163bd44f15
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_video
+id: media.acquia_dam_video.name
+field_name: name
+entity_type: media
+bundle: acquia_dam_video
+label: Name
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: ''
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,57 @@
+/**
+ * @file
+ * headless_cms css.
+ *
+ */
+.token-custom-filter .filter-actions
+{
+  margin-top: 2em;
+}
+.ui-dialog .node-form .layout-region
+{
+  float: none;
+  width: fit-content;
+}
+.ui-dialog div.divider
+{
+  display:none
+}
+
+.view-grouping-0 {
+  margin-bottom: 100px;
+}
+
+.view-grouping-0 .view-grouping-header{
+  font-size: xx-large;
+  font-weight: bold;
+  padding: 10px;
+  background-color: rgba(138, 80, 1, 0.87);
+}
+
+.view-grouping-1 .view-grouping-header{
+  background-color: rgba(204, 122, 0, 0.87);
+  border-color: rgba(87, 52, 1, 0.87);
+  font-size: x-large;
+    margin-top: 50px;
+}
+
+.view-grouping-0 .view-grouping-content caption {
+  font-size: large;
+  font-weight: bold;
+  padding: 10px;
+  background-color: rgba(227, 192, 142, 0.87);
+}
+
+.view-grouping-1 .view-grouping-content{
+  border-style: solid;
+  border-color: rgba(87, 52, 1, 0.87);
+}
+
+.view-grouping-0 table{
+  border-color: rgba(138, 80, 1, 0.87);
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
+}
+.view-grouping-0 table.views-table td {
+  width: 10%;
+}

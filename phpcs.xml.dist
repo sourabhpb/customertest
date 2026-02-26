@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+   To override this file, copy it to phpcs.xml and then modify.
+   @see https://github.com/squizlabs/PHP_CodeSniffer/wiki/Annotated-ruleset.xml#the-annotated-sample-file
+-->
+<ruleset name="Drupal Standards">
+  <description>Drupal PHP_CodeSniffer standards configuration.</description>
+
+  <!-- By default, warnings and errors cause an exception. -->
+  <config name="ignore_warnings_on_exit" value="0"/>
+  <config name="ignore_errors_on_exit" value="0"/>
+
+  <!-- Ignore non-code files. -->
+  <arg name="ignore" value="*.css,*.md,*.txt,*.png,*.gif,*.jpeg,*.jpg,*.svg"/>
+
+  <!-- Set extensions to scan. -->
+  <arg name="extensions" value="php,module,inc,install,test,profile,theme,info,yml"/>
+
+  <!-- Use colors in output and show progress. -->
+  <arg name="colors"/>
+  <arg value="p"/>
+
+  <!-- Include Drupal coding standards. -->
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice">
+    <!-- Ignore specific sniffs if needed. -->
+    <exclude name="DrupalPractice.InfoFiles.NamespacedDependency"/>
+  </rule>
+
+  <!-- Scan custom code directories. -->
+  <file>docroot/modules/custom</file>
+  <file>docroot/themes/custom</file>
+  <file>tests</file>
+
+  <!-- Exclude common directories. -->
+  <exclude-pattern>*/behat</exclude-pattern>
+  <exclude-pattern>*/node_modules</exclude-pattern>
+  <exclude-pattern>*/vendor</exclude-pattern>
+  <exclude-pattern>*/docroot/libraries/*</exclude-pattern>
+</ruleset>

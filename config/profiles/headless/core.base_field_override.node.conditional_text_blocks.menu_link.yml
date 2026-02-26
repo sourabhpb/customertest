@@ -1,0 +1,20 @@
+uuid: 38ca4d01-da19-4ba9-9e11-2ce71798cf9b
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.menu_link
+field_name: menu_link
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Menu link'
+description: 'Computed menu link for the node (only available during node saving).'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

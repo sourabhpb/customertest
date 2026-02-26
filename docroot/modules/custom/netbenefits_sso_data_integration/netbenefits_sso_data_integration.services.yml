@@ -1,0 +1,15 @@
+services:
+  netbenefits_sso_data_integration.sso_helper_service:
+    class: Drupal\netbenefits_sso_data_integration\Service\NetbenefitsSystemService
+    arguments: ['@entity_type.manager', '@config.factory']
+
+  netbenefits_sso:
+    class: Drupal\netbenefits_sso_data_integration\NetBenefitsSSO
+    arguments:
+      - '@http_client_factory'
+
+  netbenefits_sso_data_integration.event_subscriber:
+    class: Drupal\netbenefits_sso_data_integration\EventSubscriber\TncCheckSubscriber
+    arguments: ['@current_user', '@request_stack', '@form_builder', '@renderer', '@current_route_match', '@config.factory']
+    tags:
+      - { name: event_subscriber }

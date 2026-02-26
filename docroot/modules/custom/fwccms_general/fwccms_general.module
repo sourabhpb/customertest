@@ -1,0 +1,176 @@
+<?php
+
+/**
+ * @file
+ * Contains preprocess functions for the FWCCMS General module.
+ */
+
+use Drupal\Core\Render\Markup;
+
+/**
+ * Implements hook_preprocess_page().
+ *
+ * Attaches a client-specific JavaScript validation file to page if it exists.
+ *
+ *   An associative array containing the variables passed to the page template.
+ */
+function fwccms_general_preprocess_page(&$variables): void {
+  $client = \Drupal::config('fwccms_general.settings')->get('client_name');
+  if (!empty($client)) {
+    $client = strtolower(trim($client));
+    $module_path = \Drupal::service('extension.list.module')
+      ->getPath('fwccms_general');
+    $js_file_path = $module_path . '/js/' . $client . '/validation.js';
+    if (file_exists($js_file_path)) {
+      $variables['#attached']['library'][] = 'fwccms_general/' . $client;
+    }
+    else {
+      \Drupal::logger('fwccms_general')
+        ->warning('Javascript file "' . $client . '/validation.js" not found');
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_menu().
+ */
+function fwccms_general_preprocess_menu(&$variables): void {
+
+  // Load module configuration.
+  $config = \Drupal::config('fwccms_general.settings');
+  $add_markup = $config->get('add_markup_to_menu');
+
+  // Only run if the checkbox is enabled.
+  if (!$add_markup) {
+    return;
+  }
+
+  // Ensure menu items exist.
+  if (empty($variables['items'])) {
+    return;
+  }
+
+  // Adds Markup.
+  foreach ($variables['items'] as $key => $item) {
+    if (isset($item['title'])) {
+      $variables['items'][$key]['title'] = Markup::create($item['title']);
+    }
+  }
+  // Iterate through each top-level menu item.
+  foreach ($variables['items'] as &$item) {
+    // Check if the menu item has children ('below').
+    if (!empty($item['below'])) {
+      // Iterate through each child item of the current top-level item.
+      foreach ($item['below'] as &$child_item) {
+        // Wrap the child item's title in a superscript tag.
+        // Markup::create() is necessary to prevent HTML from being escaped.
+        $child_item['title'] = Markup::create($child_item['title']);
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_library_info_alter().
+ *
+ * Reorders Site Studio element CSS files based on responsive grid settings.
+ */
+function fwccms_general_library_info_alter(&$libraries, $extension) {
+  if ($extension !== 'cohesion') {
+    return;
+  }
+
+  // Define the breakpoint order for each grid type.
+  $desktop_first_order = ['xl', 'lg', 'md', 'sm', 'ps', 'xs'];
+  $mobile_first_order = ['xs', 'ps', 'sm', 'md', 'lg', 'xl'];
+
+  // Get the grid type from Site Studio settings.
+  $grid_type = _fwccms_general_get_cohesion_grid_type();
+
+  // Determine the correct order based on grid type.
+  $breakpoint_order = ($grid_type === 'mobile-first') ? $mobile_first_order : $desktop_first_order;
+
+  // Libraries that have breakpoint-specific CSS files.
+  $breakpoint_libraries = [
+    'coh_element_accordion_tabs_container',
+    'coh_element_image',
+    'coh_element_slider_container',
+  ];
+
+  foreach ($breakpoint_libraries as $library_name) {
+    if (!isset($libraries[$library_name]['css']['component'])) {
+      continue;
+    }
+
+    $css_files = $libraries[$library_name]['css']['component'];
+    $reordered_css = [];
+    $base_css = [];
+    $breakpoint_css = [];
+
+    // Separate base CSS files from breakpoint-specific ones.
+    foreach ($css_files as $file => $options) {
+      $is_breakpoint_file = FALSE;
+      foreach (['xl', 'lg', 'md', 'sm', 'ps', 'xs'] as $bp) {
+        if (preg_match("/-{$bp}\.css$/", $file)) {
+          $breakpoint_css[$bp] = [$file => $options];
+          $is_breakpoint_file = TRUE;
+          break;
+        }
+      }
+      if (!$is_breakpoint_file) {
+        $base_css[$file] = $options;
+      }
+    }
+
+    // Rebuild the CSS array with breakpoint files in correct order.
+    $reordered_css = $base_css;
+    foreach ($breakpoint_order as $bp) {
+      if (isset($breakpoint_css[$bp])) {
+        $reordered_css = array_merge($reordered_css, $breakpoint_css[$bp]);
+      }
+    }
+
+    $libraries[$library_name]['css']['component'] = $reordered_css;
+  }
+}
+
+/**
+ * Helper function to get the Site Studio grid type setting.
+ *
+ * @return string
+ *   The grid type ('mobile-first' or 'desktop-first').
+ */
+function _fwccms_general_get_cohesion_grid_type() {
+  // Try to get from static cache first for performance.
+  $grid_type = &drupal_static(__FUNCTION__);
+
+  if (!isset($grid_type)) {
+    // Default fallback.
+    $grid_type = 'desktop-first';
+
+    try {
+      // Load the responsive grid settings config entity.
+      $config = \Drupal::entityTypeManager()
+        ->getStorage('cohesion_website_settings')
+        ->load('responsive_grid_settings');
+
+      if ($config) {
+        $json_values = $config->get('json_values');
+        if ($json_values) {
+          $values = json_decode($json_values, TRUE);
+          if (isset($values['gridType'])) {
+            $grid_type = $values['gridType'];
+          }
+        }
+      }
+    }
+    catch (\Exception $e) {
+      // Log error but continue with default.
+      \Drupal::logger('fwccms_general')->warning('Could not load Site Studio grid settings: @message', [
+        '@message' => $e->getMessage(),
+      ]);
+    }
+  }
+
+  return $grid_type;
+}

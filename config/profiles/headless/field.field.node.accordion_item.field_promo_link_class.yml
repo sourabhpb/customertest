@@ -1,0 +1,19 @@
+uuid: 829d44b6-6ad3-403c-813e-a87fe3e64c1f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_link_class
+    - node.type.accordion_item
+id: node.accordion_item.field_promo_link_class
+field_name: field_promo_link_class
+entity_type: node
+bundle: accordion_item
+label: 'Promo Link Class'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

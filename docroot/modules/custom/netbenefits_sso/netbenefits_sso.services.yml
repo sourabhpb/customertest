@@ -1,0 +1,5 @@
+services:
+  netbenefits_sso:
+    class: Drupal\netbenefits_sso\NetBenefitsSSO
+    arguments:
+      - '@http_client_factory'

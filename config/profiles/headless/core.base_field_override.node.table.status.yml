@@ -1,0 +1,22 @@
+uuid: 3a53c256-69e6-4140-8df4-ceafea6f9bd4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.table
+id: node.table.status
+field_name: status
+entity_type: node
+bundle: table
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

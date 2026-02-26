@@ -1,0 +1,27 @@
+uuid: ceb450fa-a9c9-487e-8583-ff849a03035c
+langcode: en
+status: true
+dependencies: {  }
+label: 'Arial Bold'
+id: arial-bold
+json_values: |
+  {
+      "inuse": false,
+      "systemfont": false,
+      "link": true,
+      "name": "Arial Bold",
+      "uid": "arial-bold",
+      "class": ".coh-font-arial-bold",
+      "variable": "$coh-font-arial-bold",
+      "smoothing": {
+          "firefox": true,
+          "webkit": true
+      },
+      "fontStack": "'Arial Bold', 'Helvetica Neue', 'Helvetica', 'sans-serif'"
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+source: fontStacks

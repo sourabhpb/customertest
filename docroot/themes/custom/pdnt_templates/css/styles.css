@@ -1,0 +1,160 @@
+/** External Warning PopUp Styles **/
+.ui-widget-header {
+  background: #346e94;
+  color: #ffffff;
+}
+
+.ui-dialog .ui-dialog-title {
+  font-family: 'Fidelity Sans Regular';
+  white-space: break-spaces;
+}
+
+.ui-widget button {
+  font-family: 'Fidelity Sans Regular';
+}
+
+.ui-dialog-titlebar .ui-dialog-titlebar-close {
+  zoom: 1.5;
+}
+.ui-dialog-buttonpane .ui-dialog-buttonset button:nth-child(1), .ui-dialog-buttonpane .ui-dialog-buttonset button:nth-child(2) {
+  background: #346e94;
+  border-radius: 5px;
+  color: #ffffff;
+}
+.ui-dialog-buttonpane .ui-dialog-buttonset button:nth-child(1):hover, .ui-dialog-buttonpane .ui-dialog-buttonset button:nth-child(2):hover {
+  background: #238ec4;
+}
+
+.ui-dialog-buttonpane .ui-dialog-buttonset button:nth-child(1):focus, .ui-dialog-buttonpane .ui-dialog-buttonset button:nth-child(2):focus {
+  outline: 2px auto -webkit-focus-ring-color;
+  outline-offset: 0.2rem;
+  outline-color: rgb(52, 110, 148);
+}
+
+.eu-cookie-compliance-more-button {
+  display: none;
+}
+.eu-cookie-compliance-message {
+  padding: 15px 0;
+}
+.eu-cookie-compliance-message p {
+  font-size: 15px;
+}
+.eu-cookie-compliance-message a {
+  text-decoration: underline;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+.eu-cookie-compliance-message>p a:after {
+  content: "";
+  background: transparent url(../global-link-white.png) center right no-repeat;
+  padding-right: 15px
+}
+.eu-cookie-compliance-buttons {
+  margin: 0;
+  top: 50%;
+  transform: translate(10px, 10px);
+}
+.eu-cookie-compliance-buttons button {
+  font-weight: bold;
+}
+.eu-cookie-compliance-buttons button.agree-button,
+.eu-cookie-compliance-buttons button.decline-button {
+  font-size: 20px;
+}
+.eu-cookie-compliance-buttons button.agree-button:hover {
+  background: none;
+  text-decoration: underline;
+}
+.eu-cookie-compliance-buttons button.decline-button:hover {
+  text-decoration: underline;
+  color: #000000;
+}
+.eu-cookie-compliance-buttons button.agree-button:focus {
+  outline: 2px auto -webkit-focus-ring-color;
+  outline-offset: 0.2rem;
+  outline-color: #346e94;
+}
+.eu-cookie-compliance-buttons button.decline-button:focus {
+  outline: 2px auto -webkit-focus-ring-color;
+  outline-offset: 0.2rem;
+  outline-color: #346e94;
+}
+@media (min-width: 601px) and (max-width: 785px) {
+  .eu-cookie-compliance-buttons>button {
+    margin-bottom: 0;
+  }
+}
+/*Styles for SKIP TO MAIN CONTENT Visually Hidden Link*/
+a.visually-hidden.focusable {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase!important;
+  text-decoration: none;
+  background-color: #2574bb;
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  display: inline-block;
+  padding: 10px 30px;
+  margin: 10px;
+  box-shadow: none;
+  text-align: center;
+}
+.visually-hidden {
+  position: absolute!important;
+  overflow: hidden;
+  clip: rect(1px,1px,1px,1px);
+  width: 1px;
+  height: 1px;
+  word-wrap: normal;
+}
+
+.chart-custom-block {
+  height: 20px;
+  width: 20px;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.chart-custom-container {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+}
+
+.chart-custom-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+[id^=block-chartsblock] {
+  margin-bottom: 30px;
+}
+
+.select2-selection__placeholder{
+  color: rgb(0, 0, 0) !important;
+}
+
+.select2-container{
+  width: 302px !important;
+}
+
+/*Styles for language selector accessibility */
+.select2-selection--single:focus-visible {
+  outline: 2px solid #346E94;
+}
+
+/* Windows High Contrast Mode fixes */
+@media (forced-colors: active) {
+
+  /* Highlights the selected value in the Language Switcher */
+  .select2-container--default .select2-results__option[aria-selected=true] {
+    background-color: Highlight;
+  }
+  /* Indicator when navigating Language Switcher */
+  li.select2-results__option--highlighted {
+    border: 2px transparent solid;
+  }
+}

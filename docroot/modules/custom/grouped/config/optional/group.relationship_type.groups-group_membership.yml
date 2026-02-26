@@ -1,0 +1,15 @@
+uuid: e6e23740-d2ab-42e1-97db-fd17d490e31b
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.groups
+  module:
+    - user
+id: groups-group_membership
+group_type: groups
+content_plugin: group_membership
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

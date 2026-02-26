@@ -1,0 +1,19 @@
+uuid: e4371ae0-09e3-41df-9789-5127bff8dcae
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_link_rel
+    - node.type.shared_content_blocks
+id: node.shared_content_blocks.field_promo_link_rel
+field_name: field_promo_link_rel
+entity_type: node
+bundle: shared_content_blocks
+label: 'Promo Link Rel'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

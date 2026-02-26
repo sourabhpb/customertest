@@ -1,0 +1,222 @@
+uuid: 142c8e4f-f4de-427d-b785-83c92f7bc491
+langcode: en
+status: true
+dependencies:
+  config:
+    - entity_browser.browser.table_eb
+    - field.field.node.basic_page.field_accordion_container
+    - field.field.node.basic_page.field_accordion_container_comput
+    - field.field.node.basic_page.field_background_image_link
+    - field.field.node.basic_page.field_client
+    - field.field.node.basic_page.field_conditional_text_blocks
+    - field.field.node.basic_page.field_content_blocks_computed
+    - field.field.node.basic_page.field_footer_static_text
+    - field.field.node.basic_page.field_page_id
+    - field.field.node.basic_page.field_page_intro_text_block
+    - field.field.node.basic_page.field_promo_blocks
+    - field.field.node.basic_page.field_shared_content_block
+    - field.field.node.basic_page.field_table
+    - field.field.node.basic_page.field_tags
+    - node.type.basic_page
+  module:
+    - computed_field
+    - entity_browser
+    - field_group
+    - link
+    - text
+third_party_settings:
+  field_group:
+    group_footer_info:
+      children:
+        - field_footer_static_text
+        - field_background_image_link
+      label: 'Footer Info'
+      region: content
+      parent_name: ''
+      weight: 9
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_basic_infromation:
+      children:
+        - field_client
+        - field_page_id
+        - field_page_intro_text_block
+        - field_tags
+      label: 'Basic Information'
+      region: content
+      parent_name: ''
+      weight: 1
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: true
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+id: node.basic_page.default
+targetEntityType: node
+bundle: basic_page
+mode: default
+content:
+  field_accordion_container:
+    type: entity_browser_entity_reference
+    weight: 8
+    region: content
+    settings:
+      entity_browser: accordion_container_eb
+      field_widget_display: label
+      field_widget_edit: true
+      field_widget_remove: true
+      field_widget_replace: false
+      open: false
+      field_widget_display_settings: {  }
+      selection_mode: selection_append
+    third_party_settings: {  }
+  field_accordion_container_comput:
+    type: computed_string_widget
+    weight: 31
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_background_image_link:
+    type: link_default
+    weight: 6
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_client:
+    type: options_select
+    weight: 26
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_conditional_text_blocks:
+    type: entity_browser_entity_reference
+    weight: 4
+    region: content
+    settings:
+      entity_browser: conditional_text_block_eb
+      field_widget_display: label
+      field_widget_edit: true
+      field_widget_remove: true
+      field_widget_replace: false
+      open: false
+      field_widget_display_settings: {  }
+      selection_mode: selection_append
+    third_party_settings: {  }
+  field_content_blocks_computed:
+    type: computed_string_widget
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_footer_static_text:
+    type: text_textarea
+    weight: 5
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_page_id:
+    type: options_select
+    weight: 27
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_page_intro_text_block:
+    type: text_textarea
+    weight: 28
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_promo_blocks:
+    type: entity_browser_entity_reference
+    weight: 5
+    region: content
+    settings:
+      entity_browser: content_block_eb
+      field_widget_display: label
+      field_widget_edit: true
+      field_widget_remove: true
+      field_widget_replace: false
+      open: false
+      field_widget_display_settings: {  }
+      selection_mode: selection_append
+    third_party_settings: {  }
+  field_shared_content_block:
+    type: entity_browser_entity_reference
+    weight: 7
+    region: content
+    settings:
+      entity_browser: shared_content_block_eb
+      field_widget_display: label
+      field_widget_edit: true
+      field_widget_remove: true
+      field_widget_replace: false
+      open: false
+      field_widget_display_settings: {  }
+      selection_mode: selection_append
+    third_party_settings: {  }
+  field_table:
+    type: entity_browser_entity_reference
+    weight: 6
+    region: content
+    settings:
+      entity_browser: table_eb
+      field_widget_display: label
+      field_widget_edit: true
+      field_widget_remove: true
+      field_widget_replace: false
+      open: false
+      field_widget_display_settings: {  }
+      selection_mode: selection_append
+    third_party_settings: {  }
+  field_tags:
+    type: string_textfield
+    weight: 29
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 3
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  translation:
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  moderation_state: true
+  path: true
+  promote: true
+  status: true
+  sticky: true
+  uid: true
+  url_redirects: true

@@ -1,0 +1,12 @@
+services:
+  common_services_client.commands:
+    class: Drupal\common_services_client\Commands\CommonServicesClientCommands
+    arguments: [
+      '@common_services_client.common_services_client_service',
+      '@common_services.common_services_service',
+      '@config.factory',
+      '@logger.factory',
+      '@string_translation'
+    ]
+    tags:
+      - { name: drush.command }

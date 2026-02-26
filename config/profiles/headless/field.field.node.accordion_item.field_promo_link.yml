@@ -1,0 +1,23 @@
+uuid: 616b47c5-a69d-480f-a57e-6bdfacdb9104
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_link
+    - node.type.accordion_item
+  module:
+    - link
+id: node.accordion_item.field_promo_link
+field_name: field_promo_link
+entity_type: node
+bundle: accordion_item
+label: 'Promo Link'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

@@ -1,0 +1,19 @@
+uuid: 78c6b973-52a2-4672-a989-442c61182ec7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_accordion_item_unique_id
+    - node.type.accordion_item
+id: node.accordion_item.field_accordion_item_unique_id
+field_name: field_accordion_item_unique_id
+entity_type: node
+bundle: accordion_item
+label: 'Accordion Item Unique Id'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

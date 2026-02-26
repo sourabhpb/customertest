@@ -1,0 +1,6 @@
+name: 'Employee Session'
+type: module
+description: 'Employee Session Settings Module'
+core_version_requirement: ^9 || ^10
+package: 'PCT Authentication'
+configure: employee.session_settings_form

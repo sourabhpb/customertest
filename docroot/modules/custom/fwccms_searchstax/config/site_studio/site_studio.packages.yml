@@ -1,0 +1,7 @@
+-
+  type: default_module_package
+  source:
+    module_name: fwccms_searchstax
+    path: config/site_studio/search_component
+  options:
+    extra-validation: false

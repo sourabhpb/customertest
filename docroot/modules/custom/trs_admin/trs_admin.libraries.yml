@@ -1,0 +1,8 @@
+# The basic.
+trsAdminForm:
+  css:
+    base:
+      css/fontello.css: {}
+      css/trsAdmin.css: {}
+  js:
+    js/trsAdmin.js: {}

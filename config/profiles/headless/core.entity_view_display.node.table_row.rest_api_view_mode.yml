@@ -1,0 +1,93 @@
+uuid: a03f2cf8-0b2d-49c0-8ee5-900f3ba3a4df
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.rest_api_view_mode
+    - field.field.node.table_row.field_client
+    - field.field.node.table_row.field_co
+    - field.field.node.table_row.field_column_1
+    - field.field.node.table_row.field_column_10
+    - field.field.node.table_row.field_column_10_id
+    - field.field.node.table_row.field_column_10_tooltip
+    - field.field.node.table_row.field_column_1_id
+    - field.field.node.table_row.field_column_1_tooltip
+    - field.field.node.table_row.field_column_2
+    - field.field.node.table_row.field_column_2_id
+    - field.field.node.table_row.field_column_2_tooltip
+    - field.field.node.table_row.field_column_3
+    - field.field.node.table_row.field_column_3_tooltip
+    - field.field.node.table_row.field_column_4
+    - field.field.node.table_row.field_column_4_
+    - field.field.node.table_row.field_column_4_tooltip
+    - field.field.node.table_row.field_column_5
+    - field.field.node.table_row.field_column_5_id
+    - field.field.node.table_row.field_column_5_tooltip
+    - field.field.node.table_row.field_column_6
+    - field.field.node.table_row.field_column_6_id
+    - field.field.node.table_row.field_column_6_tooltip
+    - field.field.node.table_row.field_column_7
+    - field.field.node.table_row.field_column_7_id
+    - field.field.node.table_row.field_column_8
+    - field.field.node.table_row.field_column_8_id
+    - field.field.node.table_row.field_column_8_tooltip
+    - field.field.node.table_row.field_column_9
+    - field.field.node.table_row.field_column_9_id
+    - field.field.node.table_row.field_column_9_tooltip
+    - field.field.node.table_row.field_column_tooltip
+    - field.field.node.table_row.field_is_searchable
+    - field.field.node.table_row.field_is_sub_header
+    - field.field.node.table_row.field_page_id
+    - field.field.node.table_row.field_row_sort_order
+    - field.field.node.table_row.field_row_unique_id
+    - field.field.node.table_row.field_tags
+    - node.type.table_row
+  module:
+    - user
+id: node.table_row.rest_api_view_mode
+targetEntityType: node
+bundle: table_row
+mode: rest_api_view_mode
+content: {  }
+hidden:
+  content_moderation_control: true
+  field_client: true
+  field_co: true
+  field_column_1: true
+  field_column_10: true
+  field_column_10_id: true
+  field_column_10_tooltip: true
+  field_column_1_id: true
+  field_column_1_tooltip: true
+  field_column_2: true
+  field_column_2_id: true
+  field_column_2_tooltip: true
+  field_column_3: true
+  field_column_3_tooltip: true
+  field_column_4: true
+  field_column_4_: true
+  field_column_4_tooltip: true
+  field_column_5: true
+  field_column_5_id: true
+  field_column_5_tooltip: true
+  field_column_6: true
+  field_column_6_id: true
+  field_column_6_tooltip: true
+  field_column_7: true
+  field_column_7_id: true
+  field_column_8: true
+  field_column_8_id: true
+  field_column_8_tooltip: true
+  field_column_9: true
+  field_column_9_id: true
+  field_column_9_tooltip: true
+  field_column_tooltip: true
+  field_is_searchable: true
+  field_is_sub_header: true
+  field_page_id: true
+  field_row_sort_order: true
+  field_row_unique_id: true
+  field_tags: true
+  langcode: true
+  links: true
+  search_api_excerpt: true

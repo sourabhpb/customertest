@@ -1,0 +1,9 @@
+access netbenefits sso login:
+  title: 'Access NetBenefits SSO login'
+  description: 'Access the NetBenefits SSO login form at /search/login.'
+  restrict access: true
+
+administer netbenefits sso data integration:
+  title: 'Administer NetBenefits SSO Data Integration settings'
+  description: 'Manage NetBenefits SSO Data Integration configuration and related settings.'
+  restrict access: true

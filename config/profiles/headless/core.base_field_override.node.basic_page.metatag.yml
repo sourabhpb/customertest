@@ -1,0 +1,18 @@
+uuid: eb59ada9-1f87-4cb8-9a9f-bab2e9c4a81a
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.basic_page
+id: node.basic_page.metatag
+field_name: metatag
+entity_type: node
+bundle: basic_page
+label: 'Metatags (Hidden field for JSON support)'
+description: 'The meta tags for the entity.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: map

@@ -1,0 +1,19 @@
+uuid: 9341199a-e3f9-4a65-91e0-afb3149c2e8d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_attribute_1
+    - node.type.accordion_container
+id: node.accordion_container.field_attribute_1
+field_name: field_attribute_1
+entity_type: node
+bundle: accordion_container
+label: 'Attribute 1'
+description: ' Can insert text to say: "expand" or "view all"'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

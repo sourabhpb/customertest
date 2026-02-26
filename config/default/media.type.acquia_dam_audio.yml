@@ -1,0 +1,20 @@
+uuid: 45f8c20e-1096-4b30-84b9-ef78aaa96225
+langcode: en
+status: true
+dependencies:
+  module:
+    - media_acquiadam
+_core:
+  default_config_hash: YapL6Igt5DJfusyFy5Ogver1dIwPxJFCKJgvUKoP3C8
+id: acquia_dam_audio
+label: 'Acquia DAM Audio'
+description: 'An audio file hosted on Acquia DAM.'
+source: acquiadam_asset
+queue_thumbnail_downloads: false
+new_revision: false
+source_configuration:
+  source_field: field_acquiadam_asset_id
+field_map:
+  description: field_acquiadam_asset_descrip
+  file: field_acquiadam_asset_audio
+  filename: name

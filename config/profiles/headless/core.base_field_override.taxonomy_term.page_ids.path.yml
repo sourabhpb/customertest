@@ -1,0 +1,20 @@
+uuid: 777ae018-db7f-4cb6-97d6-b28d4926482f
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.page_ids
+  module:
+    - path
+id: taxonomy_term.page_ids.path
+field_name: path
+entity_type: taxonomy_term
+bundle: page_ids
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

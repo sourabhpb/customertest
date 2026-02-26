@@ -1,0 +1,20 @@
+uuid: f278d433-14f3-4f53-bd0b-8068a3437100
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_asset
+id: media.acquia_dam_asset.name
+field_name: name
+entity_type: media
+bundle: acquia_dam_asset
+label: Name
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: ''
+default_value_callback: ''
+settings: {  }
+field_type: string

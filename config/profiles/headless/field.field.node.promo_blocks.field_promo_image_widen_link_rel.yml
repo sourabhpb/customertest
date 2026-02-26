@@ -1,0 +1,19 @@
+uuid: e734c332-796b-474f-ba6f-26b705bd81bc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_image_widen_link_rel
+    - node.type.promo_blocks
+id: node.promo_blocks.field_promo_image_widen_link_rel
+field_name: field_promo_image_widen_link_rel
+entity_type: node
+bundle: promo_blocks
+label: 'Promo Image Widen Link Rel'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

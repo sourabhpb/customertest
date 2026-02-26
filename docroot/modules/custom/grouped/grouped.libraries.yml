@@ -1,0 +1,7 @@
+grouped-selector:
+  js:
+    js/grouped-selector.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

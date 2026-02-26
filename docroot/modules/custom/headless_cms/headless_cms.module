@@ -1,0 +1,670 @@
+<?php
+
+/**
+ * @file
+ * Custom work form headless websites in module file.
+ */
+
+use Drupal\Core\Ajax\AjaxResponse;
+use Drupal\Core\Ajax\ReplaceCommand;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Markup;
+use Drupal\Core\Url;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\node\Entity\Node;
+use Drupal\search_api\IndexInterface;
+use Drupal\views\Plugin\views\query\QueryPluginBase;
+use Drupal\views\ViewExecutable;
+use Drupal\views\Views;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+
+/**
+ * Implements hook_views_pre_render().
+ */
+function headless_cms_views_pre_render(ViewExecutable $view) {
+  if ($view->id() == 'events_by_category' && $view->current_display == 'rest_export_nested_1') {
+    // Execute below only if url has liveSessionSort parameter.
+    if ($view->getExposedInput()['liveSessionSort'] == "true") {
+      // Load live-session view to get list of live-sessions.
+      $args = [$view->getExposedInput()['clientID'], 'all'];
+      $live_view = Views::getView('events_by_category');
+      $live_view->setArguments($args);
+      $live_view->setDisplay('rest_export_1');
+      $live_view->execute();
+      $event_id_sorted = [];
+      $sorted_row = [];
+      // Create sorted event unique ID list from live sessions view.
+      foreach ($live_view->result as $row) {
+        $event_id = $live_view->field['field_event_unique_id']->advancedRender($row)->__toString();
+        if (!in_array($event_id, $event_id_sorted, TRUE)) {
+          array_push($event_id_sorted, $event_id);
+        }
+      }
+      // Sort event list based on sorted event unique ID list from live sessions
+      // view.
+      foreach ($event_id_sorted as $id_sorted) {
+        foreach ($view->result as $row) {
+          $event_id = $view->field['field_event_unique_id']->advancedRender($row)->__toString();
+          if ($id_sorted == $event_id) {
+            array_push($sorted_row, $row);
+          }
+        }
+      }
+      $view->result = $sorted_row;
+    }
+  }
+}
+
+/**
+ * Implements hook_views_query_alter().
+ */
+function headless_cms_views_query_alter(ViewExecutable $view, QueryPluginBase $query) {
+  if ($view->storage->id() == 'content_entity_browser') {
+    $current_request = $view->getRequest();
+    $uuid = $current_request->query->get('uuid');
+    $storage = \Drupal::service('entity_browser.selection_storage')->get($uuid);
+    foreach ($query->where as &$condition_group) {
+      // Call helper function to recursively alter conditions.
+      headless_cms__recursivelyheadless_cms__alter_query_conditions($condition_group['conditions'], $storage);
+    }
+
+  }
+
+  // Check if the view is Headless acquia search solr
+  // inorder to apply language filtering.
+  if ($view->storage->id() == 'headless_acquia_search_solr') {
+    $language_manager = \Drupal::languageManager();
+    // Get all configured languages.
+    $languages = $language_manager->getLanguages();
+
+    // Check if the site is multilingual.
+    if (count($languages) > 1) {
+      $path = Drupal::request()->getPathInfo();
+      $path_args = explode('/', trim($path, '/'));
+      // The first arg is langcode for multilinguage sites.
+      $langcode = $path_args[0] ?? NULL;
+      // This will apply langcode filter to the solr indexed field.
+      // Contextual filtering in view is not working.
+      // So we had to add custom filtering.
+      $query->addWhere('AND', 'search_api_language', $langcode, "=");
+    }
+  }
+
+  // Check if the view is event by category and display default/t.
+  if ($view->id() == 'events_by_category' && $view->current_display == 'rest_export_nested_1') {
+    if (empty($view->getExposedInput()['categoryId'])) {
+      foreach ($query->orderby as $key => $orderby) {
+        if ($orderby['field'] == 'node__field_sort_order_field_sort_order_value') {
+          unset($query->orderby[$key]);
+          break;
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Helper function: (takes in conditions group argument)
+ */
+function headless_cms__recursivelyheadless_cms__alter_query_conditions(&$conditions, $storage) {
+  // Foreach condition in condition group.
+  foreach ($conditions as &$condition) {
+    // If condition is itself a condition group.
+    if (isset($condition['field']) && is_a($condition['field'], 'Drupal\Core\Database\Query\Condition')) {
+      // Call the helper function on it.
+      headless_cms__recursivelyheadless_cms__alter_query_conditions($condition['field']->conditions(), $storage);
+    }
+    else {
+      // Check if we want to alter the condition and if so alter it.
+      headless_cms__alter_query_condition($condition, $storage);
+    }
+  }
+}
+
+/**
+ * Helper function to determine if the condition is one we want to alter.
+ *
+ * This modifies query conditions for page ID and client ID filters based
+ * on the context passed from the entity browser widget.
+ */
+function headless_cms__alter_query_condition(&$condition, $storage) {
+  // Extract client_id and page_id from the entity browser widget context.
+  $client_id = $storage['widget_context']['client_id'];
+  $page_id = $storage['widget_context']['page_id'];
+
+  // If the current condition is on field_page_id and a valid page ID exists,
+  // override its value and operator.
+  if (
+    isset($condition['field']) &&
+    $condition['field'] === 'node__field_page_id.field_page_id_target_id' &&
+    is_numeric($page_id)
+  ) {
+    $condition['value'] = $page_id;
+    $condition['operator'] = '=';
+  }
+
+  // If the current condition is on field_client and a valid client ID exists,
+  // override its value and operator.
+  if (
+    isset($condition['field']) &&
+    $condition['field'] === 'node__field_client.field_client_target_id' &&
+    is_numeric($client_id)
+  ) {
+    $condition['value'] = $client_id;
+    $condition['operator'] = '=';
+  }
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function headless_cms_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (preg_match('/token_custom_(.*)_form/', $form_id)) {
+    if (isset($form['content'])) {
+      // Change the base type for this field to a textarea.
+      $form['content']['widget']['0']['#base_type'] = 'textarea';
+      // Change the type of field to formatted text.
+      $form['content']['widget']['0']['#type'] = 'text_format';
+      // Recommended: set a default text format. When rendering
+      // you’ll have to manually set this to make the field use
+      // formatting (see next section).
+      $form['content']['widget']['0']['#format'] = 'plain_text';
+    }
+  }
+  // Custom tokens doesn't let you change the token type once create.
+  // So as a workaround we disable the type field.
+  if (preg_match('/token_custom_(.*)_edit_form/', $form_id)) {
+    $form['type']['#disabled'] = TRUE;
+  }
+
+  if (($form_id == "node_basic_page_form" || $form_id == "node_basic_page_edit_form" || $form_id == "node_table_form" ||
+    $form_id == "node_table_edit_form" || $form_id == "node_conditional_text_blocks_form" || $form_id == "node_conditional_text_blocks_edit_form"
+    || $form_id == "node_promo_blocks_form" || $form_id == "node_promo_blocks_edit_form"
+    || $form_id == "node_table_row_form" || $form_id == "node_table_row_edit_form" || $form_id == "node_accordion_container_form" || $form_id == "node_accordion_container_edit_form"
+    || $form_id == "node_accordion_item_form" || $form_id == "node_accordion_item_edit_form")) {
+    $form['#eb_fields_to_be_updated'] = [];
+
+    $is_ajax = \Drupal::request()->isXmlHttpRequest();
+
+    // Get default (saved) values from node.
+    $node = $form_state->getFormObject()->getEntity();
+    $saved_page_id = $node->get('field_page_id')->target_id ?? NULL;
+    $saved_client_id = $node->hasField('field_client') ? $node->get('field_client')?->target_id : NULL;
+
+    // Get updated (submitted) values from user input if available.
+    $user_input = $form_state->getUserInput();
+    $input_page_id = $user_input['field_page_id'] ?? NULL;
+    $input_client_id = $user_input['field_client'] ?? NULL;
+
+    // Decide which value to use.
+    $page_id = $is_ajax && $input_page_id ? $input_page_id : $saved_page_id;
+    $client_id = $is_ajax && $input_client_id ? $input_client_id : $saved_client_id;
+
+    foreach ($form as &$element) {
+      // Only target fields with widgets using entity browser.
+      if (
+        is_array($element)
+        && isset($element['widget']['entity_browser']['#widget_context'])
+      ) {
+        $element['widget']['entity_browser']['#widget_context']['page_id'] = $page_id;
+        $element['widget']['entity_browser']['#widget_context']['client_id'] = $client_id;
+      }
+    }
+
+    $form["field_page_id"]['widget']['#ajax'] = [
+      'event' => 'change',
+      'callback' => 'headless_cms_ajax_clients_pages',
+    ];
+
+    if ($form_id == "node_basic_page_form" || $form_id == "node_basic_page_edit_form") {
+      $form['#eb_fields_to_be_updated'] =
+        [
+          'field_conditional_text_blocks',
+          'field_promo_blocks',
+          'field_table',
+          'field_shared_content_block',
+          'field_accordion_container',
+        ];
+    }
+    elseif ($form_id == "node_table_form" || $form_id == "node_table_edit_form") {
+      $form['#eb_fields_to_be_updated'] = ['field_table_rows'];
+    }
+    elseif ($form_id == "node_accordion_container_form" || $form_id == "node_accordion_container_edit_form") {
+      $form['#eb_fields_to_be_updated'] = ['field_accordion_items'];
+    }
+    headless_cms_set_field_wrappers($form);
+    // Page select field.
+    $form['field_page_id']['widget']['#prefix'] = '<div id="field_page_id_ajax_wrapper">';
+    $form['field_page_id']['widget']['#suffix'] = '</div>';
+
+    if (isset($form["field_client"])) {
+
+      $form["field_client"]['widget']['#ajax'] = [
+        'event' => 'change',
+        'callback' => 'headless_cms_ajax_clients_pages',
+        'wrapper' => 'client_ajax_wrapper',
+      ];
+
+      if (is_numeric($client_id)) {
+        headless_cms_set_field_page_id_options($form, $client_id);
+      }
+    }
+  }
+
+  // Show the only the content types.
+  if ($form_id == "contentimport") {
+    $user = \Drupal::currentUser();
+    foreach ($form["contentimport_contenttype"]['#options'] as $machineName => $contentType) {
+      if ($machineName != "none") {
+        $permission = "create {$machineName} content";
+        if (!$user->hasPermission($permission)) {
+          unset($form["contentimport_contenttype"]['#options'][$machineName]);
+        }
+      }
+    }
+  }
+
+  if ($form_id == "taxonomy_term_page_ids_delete_form" || $form_id == "taxonomy_term_client_delete_form") {
+    // Checking if we are on the delete confirmation form.
+    if (isset($form['actions']['submit'])) {
+
+      // Getting the term id.
+      $tid = \Drupal::routeMatch()->getParameter('taxonomy_term')->id();
+      $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($tid);
+      // Load all the published basic page nodes that reference the term.
+      $query = \Drupal::entityQuery('node')
+        ->condition('status', 1)
+        ->condition('type', 'basic_page')
+        ->accessCheck(TRUE);
+
+      if ($form_id == "taxonomy_term_page_ids_delete_form") {
+        $query->condition('field_page_id', $term->id());
+      }
+      else {
+        $query->condition('field_client', $term->id());
+      }
+
+      $nids = $query->execute();
+
+      // Get the node titles and their links.
+      $nodes = Node::loadMultiple($nids);
+      $node_links = [];
+      $link = "";
+      foreach ($nodes as $node) {
+        $link = Url::fromUri('internal:/node/' . $node->id() . '/edit')->toString();
+        $node_links[] = [
+          'title' => $node->label(),
+          'link' => $link,
+        ];
+      }
+
+      if (!empty($node_links)) {
+        $count = count($node_links);
+        $title = t('You are not allowed to delete the taxonomy term - %label', ['%label' => $term->label()]);
+        $message = t('The term "@term" is currently assigned to the page@s listed below and cannot be deleted until they are reassigned to a different term.<br>',
+          ['@s' => ($count > 1 ? 's' : ''), '@term' => $term->label()]);
+        // $message .= '<br>';
+        foreach ($node_links as $node_link) {
+          $message .= '<br><a href="' . $node_link['link'] . '">' . $node_link['title'] . '</a>';
+        }
+        $form['#title'] = Markup::create($title);
+        $form['description']['#markup'] = Markup::create($message);
+        // Removing the 'delete' button from the form.
+        $form['actions']['submit']['#access'] = FALSE;
+      }
+    }
+
+  }
+
+  if ($form_id == 'taxonomy_term_client_form') {
+    if ($form_state->getFormObject()?->getEntity()?->hasField('field_translation_provider')) {
+      $form['actions']['submit']['#submit'][] = '_headless_cms_taxonomy_term_submit';
+    }
+
+  }
+
+  if ($form_id == 'tmgmt_content_translate_form') {
+    $node = \Drupal::routeMatch()->getParameter('node');
+    $client = $node?->get('field_client')->entity ?? NULL;
+    $provider = $client?->get('field_translation_provider')?->value ?? NULL;
+    // If the client is not tied to a translation provider.
+    if ($provider && !array_key_exists($provider, tmgmt_translator_labels())) {
+      $form['actions']['#access'] = FALSE;
+    }
+  }
+
+  if ($form_id == 'tmgmt_job_edit_form') {
+    $job = \Drupal::routeMatch()->getParameter('tmgmt_job');
+    foreach ($job->getItems() as $item) {
+      $node = \Drupal::entityTypeManager()->getStorage('node')->load($item->getItemId());
+      $client = $node?->get('field_client')->entity ?? NULL;
+      // Only if the translation provider is attached to client taxonomy.
+      $provider = $client?->get('field_translation_provider')?->value ?? NULL;
+      if ($provider && array_key_exists($provider, tmgmt_translator_labels())) {
+        $form['translator_wrapper']['translator']['#value'] = $provider;
+        $job->translator = $provider;
+        $job->save();
+      }
+    }
+  }
+}
+
+/**
+ * Set the wrappers for different fields.
+ */
+function headless_cms_set_field_wrappers(&$form) {
+  foreach ($form['#eb_fields_to_be_updated'] as $field) {
+    $form[$field]['#prefix'] = '<div id="' . $field . '_ajax_wrapper">';
+    $form[$field]['#suffix'] = '</div>';
+  }
+}
+
+/**
+ * Sets the filtered page options based on the client.
+ */
+function headless_cms_set_field_page_id_options(&$form, $client_id) {
+  $values['field_client'] = $client_id;
+  $values['vid'] = 'page_ids';
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties($values);
+  $options['_none'] = '- None -';
+  foreach ($terms as $key => $pageTaxonomy) {
+    $options[$key] = $pageTaxonomy->getName();
+  }
+  $form['field_page_id']['widget']['#options'] = $options;
+}
+
+/**
+ * Ajax call back for client select field.
+ */
+function headless_cms_ajax_clients_pages(&$form, FormStateInterface $form_state) {
+  $client_id = $form_state->getUserInput()['field_client'] ?? NULL;
+  $response = new AjaxResponse();
+  if (is_numeric($client_id)) {
+    headless_cms_set_field_page_id_options($form, $client_id);
+  }
+  foreach ($form['#eb_fields_to_be_updated'] as $field) {
+    $response->addCommand(new ReplaceCommand('#' . $field . '_ajax_wrapper', $form[$field]));
+  }
+  $response->addCommand(new ReplaceCommand('#field_page_id_ajax_wrapper', $form['field_page_id']['widget']));
+  return $response;
+}
+
+/**
+ * Implements hook_entity_type_alter().
+ */
+function headless_cms_entity_type_alter(array &$entity_types) {
+  /** @var \Drupal\Core\Entity\EntityTypeInterface[] $entity_types */
+  $entity_types['token_custom']->setListBuilderClass('Drupal\headless_cms\TokenCustom\TokenCustomListBuilderOverride');
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function headless_cms_preprocess_page(&$variables) {
+  $routeName = \Drupal::routeMatch()->getRouteName();
+  // $viewId = \Drupal::routeMatch()->getParameter('view_id');
+  // $view = $viewId ?? $view = \Drupal\views\Views::getView($viewId);
+  if ($routeName == "entity.token_custom.collection" || $routeName == "node.add" ||
+    $routeName == "entity.node.edit_form" || \Drupal::routeMatch()->getParameter('view_id')) {
+    $variables['#attached']['library'][] = 'headless_cms/headless-cms';
+  }
+}
+
+/**
+ * Implements hook_theme_registry_alter().
+ */
+function headless_cms_theme_registry_alter(&$theme_registry) {
+  // Replace the path to the registered template so that Drupal looks for
+  // it in your module's templates folder.
+  $theme_registry['views_view_grouping']['path'] = \Drupal::service('extension.list.module')->getPath('headless_cms') . '/templates';
+
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function headless_cms_page_attachments(array &$attachments) {
+  if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+    $attachments['#attached']['library'][] = 'headless_cms/custom-admin';
+  }
+}
+
+/**
+ * Implements hook_entity_presave().
+ */
+function headless_cms_entity_presave(EntityInterface $entity) {
+  $bundle = $entity->bundle();
+
+  if ($bundle == "event") {
+    // Loop through all the long text fields and
+    // set the text format to cohesion.
+    foreach ($entity->getFieldDefinitions() as $field_name => $field_definition) {
+      if ($field_definition instanceof FieldConfig && ($field_definition->getType() == 'text_long' || $field_definition->getType() == 'text_with_summary')) {
+        $entity->{$field_name}->format = 'cohesion';
+      }
+    }
+  }
+  // Manually inject the custom client_tid into the Search API Index config
+  // Before saving.
+  if ($entity instanceof IndexInterface) {
+    $values = \Drupal::request()->request->all();
+    if (!empty($values['client_content_filter']['client_tid'])) {
+      $client_tid = $values['client_content_filter']['client_tid'];
+      $entity->setOption('client_content_filter', [
+        'client_tid' => $client_tid,
+      ]);
+      \Drupal::logger('headless_cms')->info(
+        'Saved client_tid for ID:@tid for index @index', [
+          '@tid' => $client_tid,
+          '@index' => $entity->id(),
+        ]);
+    }
+  }
+}
+
+/**
+ * Alter batch information before a batch is processed.
+ *
+ * Called by batch_process() to allow modules to alter a batch before it is
+ * processed.
+ *
+ * @param array $batch
+ *   The associative array of batch information. See batch_set() for details on
+ *   what this could contain.
+ *
+ * @see batch_set()
+ * @see batch_process()
+ *
+ * @ingroup batch
+ */
+function headless_cms_batch_alter(&$batch) {
+  $user = \Drupal::currentUser();
+  if (in_array('content_manager', $user->getRoles())) {
+    if (isset($batch['sets']) && is_array($batch['sets'])) {
+      foreach ($batch['sets'] as &$set) {
+        // Check if the set has operations.
+        if (isset($set['operations']) && is_array($set['operations'])) {
+          if ($set['operations'][0][0] == "import_node" && $set['finished'] == "import_success") {
+            $set['finished'] = "headless_cms_import_success";
+          }
+        }
+      }
+    }
+  }
+}
+
+/**
+ * To callback after import completion.
+ */
+function headless_cms_import_success() {
+  $url = Url::fromUri('internal:/admin/content/manage');
+  $destination = $url->toString();
+  $response = new RedirectResponse($destination, 301);
+  $response->send();
+}
+
+/**
+ * Custom submit handler for taxonomy_term_client_form.
+ */
+function _headless_cms_taxonomy_term_submit($form, FormStateInterface $form_state) {
+  $term = $form_state->getFormObject()->getEntity();
+  $value = $form_state->getValue(['field_translation_provider', 0, 0, 'value']);
+  $term->set('field_translation_provider', $value);
+  $term->save();
+
+}
+
+/**
+ * Allows to alter job checkout workflow before the default behavior kicks in.
+ *
+ * @param \Drupal\tmgmt\JobInterface[] $remaining_jobs
+ *   List of redirects the user is supposed to be redirected to.
+ * @param \Drupal\tmgmt\JobInterface[] $jobs
+ *   Array with the translation jobs to be checked out.
+ */
+function headless_cms_tmgmt_job_checkout_before_alter(&$remaining_jobs, &$jobs) {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  $client = $node?->get('field_client')->entity ?? NULL;
+  $provider = $client?->get('field_translation_provider')?->value ?? NULL;
+  // If the client is not tied to a translation provider.
+  if ($provider && array_key_exists($provider, tmgmt_translator_labels())) {
+    foreach ($jobs as $job) {
+      $job->translator = $provider;
+      $job->save();
+    }
+  }
+
+}
+
+/**
+ * Implements hook_search_api_index_items_alter().
+ */
+function headless_cms_search_api_index_items_alter(IndexInterface $index, array &$items) {
+
+  // Retreive the saved client taxonomy term ID from Index settings.
+  $config = $index->getOption('client_content_filter') ?? [];
+  if (empty($config['client_tid'])) {
+    // No filtering is needed if no taxonomy term is selected.
+    return;
+  }
+  // Get all the cliend ID's saved in the Index configuration.
+  $target_tid = $config['client_tid'];
+  \Drupal::logger('headless_cms')->notice(
+      'Filtering content for client with Taxonomy ID:@tid', [
+        '@tid' => $target_tid,
+      ]);
+
+  // Loop through each indexed item and filter based on the field reference.
+  foreach ($items as $id => $item) {
+    $entity = $item->getOriginalObject()->getValue();
+    if ($entity instanceof EntityInterface && $entity->getEntityTypeId() === 'node') {
+      // Check if the field exist it's a node.
+      if ($entity->hasField('field_client') && !$entity->get('field_client')->isEmpty()) {
+        $field_value = $entity->get('field_client')->getValue();
+        // Safely extract the Term IDs.
+        $term_ids = is_array($field_value) ? array_column($field_value, 'target_id') : [];
+        $term_reference_exists = array_intersect($target_tid, $term_ids);
+        if (!$term_reference_exists) {
+          unset($items[$id]);
+        }
+      }
+      else {
+        unset($items[$id]);
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function headless_cms_form_search_api_index_edit_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+
+  $index = $form_state->getFormObject()->getEntity();
+  if (!$index instanceof IndexInterface) {
+    return;
+  }
+  // Load the current configuration.
+  $config = $index->getOption('client_content_filter') ?? [];
+
+  // Load the terms for the "clients" vocabulary;.
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree('client');
+  $options = [];
+  foreach ($terms as $term) {
+    $options[$term->tid] = $term->name;
+  }
+
+  // Add the taxonomy selection field to the index form.
+  $form['client_content_filter'] = [
+    '#type' => 'fieldset',
+    '#title' => t('Client Content Filter'),
+    '#collapsible' => TRUE,
+    '#collapsed' => FALSE,
+  ];
+
+  $form['client_content_filter']['client_tid'] = [
+    '#type' => 'checkboxes',
+    '#title' => t('Filter by Client Taxonomy'),
+    '#options' => $options,
+    '#multiple' => TRUE,
+    '#default_value' => $config['client_tid'] ?? '',
+    '#description' => t('Select the client taxonomy term to filter content in the index.'),
+  ];
+}
+
+/**
+ * Alter the value of a field_content_blocks_computed computed field.
+ *
+ * @param mixed $value
+ *   The computed value that can be altered.
+ * @param array $context
+ *   An array containing the 'entity' and 'field_name'.
+ */
+function headless_cms_computed_field_field_content_blocks_computed_value_alter(&$value, array $context) {
+  $service = Drupal::service('computed_field.helpers');
+
+  // Only proceed when the hook does not exist.
+  if (!$service->computeFunctionNameExists($context['field_content_blocks_computed'])) {
+    // Calculate values.
+    $referenced_entities = $context['entity']->field_promo_blocks->referencedEntities();
+
+    $referenced_entity_ids = [];
+    foreach ($referenced_entities as $referenced_entity) {
+      $referenced_entity_ids[] = $referenced_entity->id();
+    }
+
+    // Store the IDs as a comma-separated string in the computed field.
+    $value = implode(',', $referenced_entity_ids);
+    return $value;
+  }
+
+}
+
+/**
+ * Alter the value of a field_accordion_container_comput computed field.
+ *
+ * @param mixed $value
+ *   The computed value that can be altered.
+ * @param array $context
+ *   An array containing the 'entity' and 'field_name'.
+ */
+function headless_cms_computed_field_field_accordion_container_comput_value_alter(&$value, array $context) {
+  $service = Drupal::service('computed_field.helpers');
+
+  // Only proceed when the hook does not exist.
+  if (!$service->computeFunctionNameExists($context['field_accordion_container_comput'])) {
+    // Calculate values.
+    $referenced_entities = $context['entity']->field_accordion_container->referencedEntities();
+
+    $referenced_entity_ids = [];
+    foreach ($referenced_entities as $referenced_entity) {
+      $referenced_entity_ids[] = $referenced_entity->id();
+    }
+
+    // Store the IDs as a comma-separated string in the computed field.
+    $value = implode(',', $referenced_entity_ids);
+    return $value;
+  }
+
+}

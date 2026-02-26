@@ -1,0 +1,18 @@
+uuid: 0a1c460a-a19a-477f-952c-ea968094a84e
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.table_row
+id: node.table_row.scheduled_transition_state
+field_name: scheduled_transition_state
+entity_type: node
+bundle: table_row
+label: 'Scheduled transition state'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

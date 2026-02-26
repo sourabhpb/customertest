@@ -1,0 +1,14 @@
+uuid: 66cef08f-1014-4b08-a510-48bfb8b5de53
+langcode: en
+status: true
+dependencies:
+  module:
+    - contact
+    - lightning_core
+third_party_settings:
+  lightning_core:
+    internal: true
+id: contact_message.token
+label: Token
+targetEntityType: contact_message
+cache: true

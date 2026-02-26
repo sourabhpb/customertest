@@ -1,0 +1,27 @@
+uuid: 264162b1-dad2-41be-a334-5234772d3b92
+langcode: en
+status: true
+dependencies: {  }
+label: 'Fidelity Sans'
+id: fidelity-sans
+json_values: |
+  {
+      "inuse": true,
+      "systemfont": false,
+      "link": true,
+      "name": "Fidelity Sans",
+      "uid": "fidelity-sans",
+      "class": ".coh-font-fidelity-sans",
+      "variable": "$coh-font-fidelity-sans",
+      "fontStack": "'Fidelity Sans', Arial, sans-serif",
+      "smoothing": {
+          "firefox": true,
+          "webkit": true
+      }
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+source: fontStacks

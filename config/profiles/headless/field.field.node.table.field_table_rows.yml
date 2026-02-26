@@ -1,0 +1,29 @@
+uuid: 86241dff-9e4f-4c23-8d46-255980c1a592
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_table_rows
+    - node.type.table
+    - node.type.table_row
+id: node.table.field_table_rows
+field_name: field_table_rows
+entity_type: node
+bundle: table
+label: 'Table Rows'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      table_row: table_row
+    sort:
+      field: field_sort_order
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

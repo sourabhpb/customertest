@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * @file
+ * Provides custom functionality for SSO for use with TRS.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_FORM_alter().
+ */
+function trs_api_proxy_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Probably not needed.
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function trs_api_proxy_page_attachments(array &$page) {
+  $config = \Drupal::config('trs_api_proxy.settings');
+  $api_url_ppt = $config->get('participant_endpoint');
+  $api_url_ppt_testing = $config->get('test_participant_endpoint');
+  $sso_login_url = $config->get('sso_login_url');
+  $page['#attached']['html_head'][] = [
+    [
+      '#tag'   => 'script',
+      '#value' => "var apiUrlPpt = '$api_url_ppt'; var apiUrlPptTesting = '$api_url_ppt_testing'; var ssoLoginUrl = '$sso_login_url';",
+    ],
+    'trs_api_proxy_computed_data_javascript_access',
+  ];
+}

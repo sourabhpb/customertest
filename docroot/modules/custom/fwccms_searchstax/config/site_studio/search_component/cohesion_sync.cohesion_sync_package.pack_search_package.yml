@@ -1,0 +1,404 @@
+uuid: 0227a0ad-66da-4cce-a8b5-786cf4c1d4f2
+langcode: en
+status: true
+dependencies: {  }
+id: pack_search_package
+label: 'Search Package'
+description: ''
+excluded_entity_types: '[]'
+settings: |
+  {
+      "a090f615-4a91-4c1d-b32a-7e3088ae8b9b": {
+          "type": "cohesion_component",
+          "items": {
+              "2760e867-234e-4bfe-aa1d-6dcdbff287e8": {
+                  "type": "cohesion_color"
+              },
+              "cdb5c9f3-4e0b-4850-9a49-2d3e8da8263b": {
+                  "type": "cohesion_color"
+              },
+              "629aebc5-f573-4dec-b0f2-5dd420571e37": {
+                  "type": "cohesion_color"
+              },
+              "d566f939-4b79-4ad5-a134-df9ce1a374f4": {
+                  "type": "cohesion_color"
+              },
+              "a090f615-4a91-4c1d-b32a-7e3088ae8b9b": {
+                  "type": "cohesion_component"
+              },
+              "c2c79679-5b2c-493f-9737-5bdb29125bc1": {
+                  "type": "cohesion_component_category"
+              },
+              "393f9ea1-f6ca-48f7-8262-56527d9f421b": {
+                  "type": "cohesion_custom_style"
+              },
+              "ddc6b5d3-afd3-4ec9-bbd0-16ffa0dbe7ab": {
+                  "type": "cohesion_custom_style"
+              },
+              "ec2c8fb5-1d6a-4ca5-bb7e-b159ba86ffd3": {
+                  "type": "cohesion_custom_style"
+              },
+              "811d18e2-7292-48e5-baeb-a03f22304b2f": {
+                  "type": "cohesion_custom_style"
+              },
+              "130a905c-7c05-4085-be9e-fe2760f50159": {
+                  "type": "cohesion_custom_style"
+              },
+              "e3667994-0b60-4980-be42-578745bedb2c": {
+                  "type": "cohesion_custom_style"
+              },
+              "ceb450fa-a9c9-487e-8583-ff849a03035c": {
+                  "type": "cohesion_font_stack"
+              },
+              "0343d1fb-7289-4ec3-ab8d-c143e87a6c6c": {
+                  "type": "cohesion_icon_library"
+              },
+              "505c313d-be33-4778-8143-4b75b78bdd62": {
+                  "type": "cohesion_menu_templates"
+              },
+              "7958f6f3-71e4-4be9-b9d9-3f2f3a9cc65f": {
+                  "type": "file"
+              },
+              "9d23085d-2799-4b73-947c-af21184090ef": {
+                  "type": "file"
+              },
+              "aafa3621-5bed-4895-abd8-9ed5ef155a38": {
+                  "type": "file"
+              },
+              "b5efc7be-89c8-4898-aab5-4c119acef386": {
+                  "type": "file"
+              },
+              "d5f934de-069d-4aaa-b04e-30d6f81c49cf": {
+                  "type": "file"
+              },
+              "a259c0ba-0ea2-4658-a954-e2ecd75d58d4": {
+                  "type": "file"
+              },
+              "c2d17005-bd3e-454e-a45f-0c4d96c1a934": {
+                  "type": "file"
+              },
+              "28b2d9f9-ecb4-46ba-b2ef-978a8acf6dd5": {
+                  "type": "file"
+              },
+              "39727b3f-7bcb-4f8d-9c73-425d851a6999": {
+                  "type": "image_style"
+              }
+          },
+          "checked": true
+      },
+      "f8520e97-9ae3-44a2-a257-a71136e07574": {
+          "type": "cohesion_component",
+          "items": {
+              "2760e867-234e-4bfe-aa1d-6dcdbff287e8": {
+                  "type": "cohesion_color"
+              },
+              "629aebc5-f573-4dec-b0f2-5dd420571e37": {
+                  "type": "cohesion_color"
+              },
+              "cdb5c9f3-4e0b-4850-9a49-2d3e8da8263b": {
+                  "type": "cohesion_color"
+              },
+              "d566f939-4b79-4ad5-a134-df9ce1a374f4": {
+                  "type": "cohesion_color"
+              },
+              "f8520e97-9ae3-44a2-a257-a71136e07574": {
+                  "type": "cohesion_component"
+              },
+              "c2c79679-5b2c-493f-9737-5bdb29125bc1": {
+                  "type": "cohesion_component_category"
+              },
+              "ec2c8fb5-1d6a-4ca5-bb7e-b159ba86ffd3": {
+                  "type": "cohesion_custom_style"
+              },
+              "6ce92a0f-6d79-4d19-bdcd-3c4154a4fdef": {
+                  "type": "cohesion_custom_style"
+              },
+              "393f9ea1-f6ca-48f7-8262-56527d9f421b": {
+                  "type": "cohesion_custom_style"
+              },
+              "0343d1fb-7289-4ec3-ab8d-c143e87a6c6c": {
+                  "type": "cohesion_icon_library"
+              },
+              "a259c0ba-0ea2-4658-a954-e2ecd75d58d4": {
+                  "type": "file"
+              },
+              "7958f6f3-71e4-4be9-b9d9-3f2f3a9cc65f": {
+                  "type": "file"
+              },
+              "9d23085d-2799-4b73-947c-af21184090ef": {
+                  "type": "file"
+              },
+              "aafa3621-5bed-4895-abd8-9ed5ef155a38": {
+                  "type": "file"
+              },
+              "b5efc7be-89c8-4898-aab5-4c119acef386": {
+                  "type": "file"
+              },
+              "d5f934de-069d-4aaa-b04e-30d6f81c49cf": {
+                  "type": "file"
+              },
+              "edf83846-a3eb-4e50-bce4-ed2317827938": {
+                  "type": "file"
+              }
+          },
+          "checked": true
+      },
+      "ec2c8fb5-1d6a-4ca5-bb7e-b159ba86ffd3": {
+          "type": "cohesion_custom_style",
+          "items": {
+              "2760e867-234e-4bfe-aa1d-6dcdbff287e8": {
+                  "type": "cohesion_color"
+              },
+              "629aebc5-f573-4dec-b0f2-5dd420571e37": {
+                  "type": "cohesion_color"
+              },
+              "cdb5c9f3-4e0b-4850-9a49-2d3e8da8263b": {
+                  "type": "cohesion_color"
+              },
+              "d566f939-4b79-4ad5-a134-df9ce1a374f4": {
+                  "type": "cohesion_color"
+              },
+              "ec2c8fb5-1d6a-4ca5-bb7e-b159ba86ffd3": {
+                  "type": "cohesion_custom_style"
+              },
+              "0343d1fb-7289-4ec3-ab8d-c143e87a6c6c": {
+                  "type": "cohesion_icon_library"
+              },
+              "a259c0ba-0ea2-4658-a954-e2ecd75d58d4": {
+                  "type": "file"
+              },
+              "7958f6f3-71e4-4be9-b9d9-3f2f3a9cc65f": {
+                  "type": "file"
+              },
+              "9d23085d-2799-4b73-947c-af21184090ef": {
+                  "type": "file"
+              },
+              "aafa3621-5bed-4895-abd8-9ed5ef155a38": {
+                  "type": "file"
+              },
+              "b5efc7be-89c8-4898-aab5-4c119acef386": {
+                  "type": "file"
+              },
+              "d5f934de-069d-4aaa-b04e-30d6f81c49cf": {
+                  "type": "file"
+              }
+          },
+          "checked": true
+      },
+      "277862d3-4a2b-47a2-9926-7f6266a43ffe": {
+          "type": "cohesion_custom_style",
+          "items": {
+              "cdb5c9f3-4e0b-4850-9a49-2d3e8da8263b": {
+                  "type": "cohesion_color"
+              },
+              "c8a40c8f-849c-4d40-830a-cc574ff5f92c": {
+                  "type": "cohesion_color"
+              },
+              "54fd7fc5-693b-4d5d-814e-20107ab1aac5": {
+                  "type": "cohesion_color"
+              },
+              "277862d3-4a2b-47a2-9926-7f6266a43ffe": {
+                  "type": "cohesion_custom_style"
+              }
+          },
+          "checked": true
+      },
+      "6ce92a0f-6d79-4d19-bdcd-3c4154a4fdef": {
+          "type": "cohesion_custom_style",
+          "items": {
+              "2760e867-234e-4bfe-aa1d-6dcdbff287e8": {
+                  "type": "cohesion_color"
+              },
+              "629aebc5-f573-4dec-b0f2-5dd420571e37": {
+                  "type": "cohesion_color"
+              },
+              "6ce92a0f-6d79-4d19-bdcd-3c4154a4fdef": {
+                  "type": "cohesion_custom_style"
+              },
+              "393f9ea1-f6ca-48f7-8262-56527d9f421b": {
+                  "type": "cohesion_custom_style"
+              },
+              "edf83846-a3eb-4e50-bce4-ed2317827938": {
+                  "type": "file"
+              }
+          },
+          "checked": true
+      },
+      "b00ed934-956b-4641-bee4-abfd5893fb7e": {
+          "type": "cohesion_view_templates",
+          "items": {
+              "2760e867-234e-4bfe-aa1d-6dcdbff287e8": {
+                  "type": "cohesion_color"
+              },
+              "629aebc5-f573-4dec-b0f2-5dd420571e37": {
+                  "type": "cohesion_color"
+              },
+              "cdb5c9f3-4e0b-4850-9a49-2d3e8da8263b": {
+                  "type": "cohesion_color"
+              },
+              "d566f939-4b79-4ad5-a134-df9ce1a374f4": {
+                  "type": "cohesion_color"
+              },
+              "c8a40c8f-849c-4d40-830a-cc574ff5f92c": {
+                  "type": "cohesion_color"
+              },
+              "54fd7fc5-693b-4d5d-814e-20107ab1aac5": {
+                  "type": "cohesion_color"
+              },
+              "0260b25c-4475-448d-a791-bf602f5c365e": {
+                  "type": "cohesion_color"
+              },
+              "8b6e24c4-3f9e-44c5-8205-96e5c7688894": {
+                  "type": "cohesion_color"
+              },
+              "c3685d4a-2413-4aef-b95e-d481fe7aab9a": {
+                  "type": "cohesion_color"
+              },
+              "a090f615-4a91-4c1d-b32a-7e3088ae8b9b": {
+                  "type": "cohesion_component"
+              },
+              "5a7de02c-1a95-4741-8dd3-697ee55c3e08": {
+                  "type": "cohesion_component"
+              },
+              "d139be8f-abbe-483a-8632-a215937b668d": {
+                  "type": "cohesion_component"
+              },
+              "c3e7d475-4b28-4eb4-bf38-812dab0ee3a2": {
+                  "type": "cohesion_component"
+              },
+              "ebf274f1-46b0-4fb8-822d-ef26ad3cec91": {
+                  "type": "cohesion_component"
+              },
+              "c2c79679-5b2c-493f-9737-5bdb29125bc1": {
+                  "type": "cohesion_component_category"
+              },
+              "cd332485-5eea-4dfa-8c91-94db310f0a18": {
+                  "type": "cohesion_component_category"
+              },
+              "61d60d8d-d74f-4df1-a589-abfc4fa2ff8a": {
+                  "type": "cohesion_component_category"
+              },
+              "393f9ea1-f6ca-48f7-8262-56527d9f421b": {
+                  "type": "cohesion_custom_style"
+              },
+              "ec2c8fb5-1d6a-4ca5-bb7e-b159ba86ffd3": {
+                  "type": "cohesion_custom_style"
+              },
+              "89c2d400-dbbc-4541-ab09-b945cfd56dda": {
+                  "type": "cohesion_custom_style"
+              },
+              "277862d3-4a2b-47a2-9926-7f6266a43ffe": {
+                  "type": "cohesion_custom_style"
+              },
+              "75f2898a-f44c-4225-af31-01392fc84d6b": {
+                  "type": "cohesion_custom_style"
+              },
+              "ddc6b5d3-afd3-4ec9-bbd0-16ffa0dbe7ab": {
+                  "type": "cohesion_custom_style"
+              },
+              "811d18e2-7292-48e5-baeb-a03f22304b2f": {
+                  "type": "cohesion_custom_style"
+              },
+              "130a905c-7c05-4085-be9e-fe2760f50159": {
+                  "type": "cohesion_custom_style"
+              },
+              "e3667994-0b60-4980-be42-578745bedb2c": {
+                  "type": "cohesion_custom_style"
+              },
+              "3d0fa85c-c042-4562-88df-ee4e2d119a6f": {
+                  "type": "cohesion_custom_style"
+              },
+              "37a94f89-ae3a-4a10-bf62-f1e82d116f83": {
+                  "type": "cohesion_custom_style"
+              },
+              "e96219aa-7b84-401c-9ef0-db71b2ee3554": {
+                  "type": "cohesion_custom_style"
+              },
+              "2921a1f1-69bf-46f2-a13e-2e55a0167a3b": {
+                  "type": "cohesion_custom_style"
+              },
+              "051864e2-d496-4046-849f-031e086cb713": {
+                  "type": "cohesion_custom_style"
+              },
+              "74e245fb-9871-4810-a2c9-80946c94d5d8": {
+                  "type": "cohesion_custom_style"
+              },
+              "1ec6b07f-747e-4788-adef-a0eca1900993": {
+                  "type": "cohesion_custom_style"
+              },
+              "4543f04c-6c85-4c3f-a2a2-78f36715522c": {
+                  "type": "cohesion_custom_style"
+              },
+              "ceb450fa-a9c9-487e-8583-ff849a03035c": {
+                  "type": "cohesion_font_stack"
+              },
+              "264162b1-dad2-41be-a334-5234772d3b92": {
+                  "type": "cohesion_font_stack"
+              },
+              "0343d1fb-7289-4ec3-ab8d-c143e87a6c6c": {
+                  "type": "cohesion_icon_library"
+              },
+              "cc366da1-baaa-4f63-8df5-1425562e4c9f": {
+                  "type": "cohesion_master_templates"
+              },
+              "505c313d-be33-4778-8143-4b75b78bdd62": {
+                  "type": "cohesion_menu_templates"
+              },
+              "f409fc08-2b92-4ba2-b3de-e5f4e04dd1ea": {
+                  "type": "cohesion_menu_templates"
+              },
+              "b00ed934-956b-4641-bee4-abfd5893fb7e": {
+                  "type": "cohesion_view_templates"
+              },
+              "a259c0ba-0ea2-4658-a954-e2ecd75d58d4": {
+                  "type": "file"
+              },
+              "7958f6f3-71e4-4be9-b9d9-3f2f3a9cc65f": {
+                  "type": "file"
+              },
+              "9d23085d-2799-4b73-947c-af21184090ef": {
+                  "type": "file"
+              },
+              "aafa3621-5bed-4895-abd8-9ed5ef155a38": {
+                  "type": "file"
+              },
+              "b5efc7be-89c8-4898-aab5-4c119acef386": {
+                  "type": "file"
+              },
+              "d5f934de-069d-4aaa-b04e-30d6f81c49cf": {
+                  "type": "file"
+              },
+              "69abd80a-9150-4982-afbd-966c3a0a2307": {
+                  "type": "file"
+              },
+              "e269ea25-070c-45bb-a5a3-7aa88e02454f": {
+                  "type": "file"
+              },
+              "c2d17005-bd3e-454e-a45f-0c4d96c1a934": {
+                  "type": "file"
+              },
+              "28b2d9f9-ecb4-46ba-b2ef-978a8acf6dd5": {
+                  "type": "file"
+              },
+              "39727b3f-7bcb-4f8d-9c73-425d851a6999": {
+                  "type": "image_style"
+              },
+              "161a3af2-c22b-4cd3-aa14-ae157f7f8336": {
+                  "type": "view"
+              }
+          },
+          "checked": true
+      },
+      "505c313d-be33-4778-8143-4b75b78bdd62": {
+          "type": "cohesion_menu_templates",
+          "items": {
+              "505c313d-be33-4778-8143-4b75b78bdd62": {
+                  "type": "cohesion_menu_templates"
+              },
+              "c2d17005-bd3e-454e-a45f-0c4d96c1a934": {
+                  "type": "file"
+              }
+          },
+          "checked": true
+      }
+  }

@@ -1,0 +1,18 @@
+uuid: 2aa43f31-901c-4a97-9654-2720b716a1fe
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_image
+id: media.acquia_dam_image.changed
+field_name: changed
+entity_type: media
+bundle: acquia_dam_image
+label: Changed
+description: 'The time the media item was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed

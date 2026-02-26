@@ -1,0 +1,6 @@
+services:
+  recruiter_form_tempstore.private:
+    class: Drupal\Core\TempStore\PrivateTempStoreFactory
+    arguments: ['@keyvalue.expirable', '@lock', '@current_user', '@request_stack', 3600]
+    tags:
+      - { name: backend_overridable }

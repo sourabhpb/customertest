@@ -1,0 +1,21 @@
+uuid: 8530ecb3-ebf8-4329-9c4e-636ff38e965c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_co
+    - node.type.table_row
+  module:
+    - text
+id: node.table_row.field_co
+field_name: field_co
+entity_type: node
+bundle: table_row
+label: 'Column 3 ID'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

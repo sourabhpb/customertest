@@ -1,0 +1,14 @@
+fidelity-scripts:
+  js:
+    js/resource-download.js: {}
+    js/accordion-element.js: {}
+    js/accordion-element-cohesion.js: {}
+    js/custom-analytics.js: {}
+    js/read-more.js: {}
+    js/jquery.plugin.min.js: { minified: true }
+    js/jquery.countdown.min.js: { minified: true }
+    js/countdown.js: {}
+  dependencies:
+    - core/jquery
+    - core/once
+    - core/drupalSettings

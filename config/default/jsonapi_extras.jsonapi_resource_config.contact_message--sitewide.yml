@@ -1,0 +1,95 @@
+uuid: 36e5dd5d-b5c7-403d-aff2-529da6ac6020
+langcode: en
+status: true
+dependencies:
+  config:
+    - contact.form.sitewide
+id: contact_message--sitewide
+disabled: true
+path: contact_message/sitewide
+resourceType: contact_message--sitewide
+resourceFields:
+  id:
+    disabled: false
+    fieldName: id
+    publicName: id
+    enhancer:
+      id: ''
+  uuid:
+    disabled: false
+    fieldName: uuid
+    publicName: uuid
+    enhancer:
+      id: ''
+  langcode:
+    disabled: false
+    fieldName: langcode
+    publicName: langcode
+    enhancer:
+      id: ''
+  contact_form:
+    disabled: false
+    fieldName: contact_form
+    publicName: contact_form
+    enhancer:
+      id: ''
+  name:
+    disabled: false
+    fieldName: name
+    publicName: name
+    enhancer:
+      id: ''
+  mail:
+    disabled: false
+    fieldName: mail
+    publicName: mail
+    enhancer:
+      id: ''
+  subject:
+    disabled: false
+    fieldName: subject
+    publicName: subject
+    enhancer:
+      id: ''
+  message:
+    disabled: false
+    fieldName: message
+    publicName: message
+    enhancer:
+      id: ''
+  copy:
+    disabled: false
+    fieldName: copy
+    publicName: copy
+    enhancer:
+      id: ''
+  recipient:
+    disabled: false
+    fieldName: recipient
+    publicName: recipient
+    enhancer:
+      id: ''
+  created:
+    disabled: false
+    fieldName: created
+    publicName: created
+    enhancer:
+      id: ''
+  uid:
+    disabled: false
+    fieldName: uid
+    publicName: uid
+    enhancer:
+      id: ''
+  ip_address:
+    disabled: false
+    fieldName: ip_address
+    publicName: ip_address
+    enhancer:
+      id: ''
+  metatag:
+    disabled: false
+    fieldName: metatag
+    publicName: metatag
+    enhancer:
+      id: ''

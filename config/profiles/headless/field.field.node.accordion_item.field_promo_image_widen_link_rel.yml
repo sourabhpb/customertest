@@ -1,0 +1,19 @@
+uuid: 0d4c02c0-d1fe-458a-b506-47a1b4cbb2a4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_image_widen_link_rel
+    - node.type.accordion_item
+id: node.accordion_item.field_promo_image_widen_link_rel
+field_name: field_promo_image_widen_link_rel
+entity_type: node
+bundle: accordion_item
+label: 'Promo Image Widen Link Rel'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

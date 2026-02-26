@@ -1,0 +1,23 @@
+uuid: ec11d6df-37f2-4e73-926b-4d147a27679e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_cm_promo_image_widen_link
+    - node.type.custom_menu
+  module:
+    - link
+id: node.custom_menu.field_cm_promo_image_widen_link
+field_name: field_cm_promo_image_widen_link
+entity_type: node
+bundle: custom_menu
+label: 'Promo Image Widen Link'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 17
+field_type: link

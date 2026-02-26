@@ -1,0 +1,6 @@
+countdown_banner:
+  version: 1.x
+  js:
+    js/countdown_banner.js: {}
+  dependencies:
+    - core/drupal

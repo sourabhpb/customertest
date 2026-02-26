@@ -1,0 +1,20 @@
+uuid: 89f2ef6b-cd8f-4c56-919a-1aff9d47aac0
+langcode: en
+status: true
+dependencies:
+  module:
+    - media_acquiadam
+_core:
+  default_config_hash: Esqux46iIoh5NkIMSduCN1Io2NMrUKW8vTmq2IrA5CY
+id: acquia_dam_video
+label: 'Acquia DAM Video'
+description: 'A video asset hosted on Acquia DAM.'
+source: acquiadam_asset
+queue_thumbnail_downloads: false
+new_revision: false
+source_configuration:
+  source_field: field_acquiadam_asset_id
+field_map:
+  description: field_acquiadam_asset_descrip
+  file: field_acquiadam_asset_video
+  filename: name

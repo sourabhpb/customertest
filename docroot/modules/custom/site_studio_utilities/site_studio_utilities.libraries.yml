@@ -1,0 +1,7 @@
+# The basic.
+site-studio-utilities:
+  css:
+    base:
+      css/site_studio_utilities.css: { }
+  js:
+    js/site_studio_utilities.js: {}

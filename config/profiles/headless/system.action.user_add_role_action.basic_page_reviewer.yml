@@ -1,0 +1,14 @@
+uuid: 8c4949df-dcff-40f3-8923-70359d1e00b1
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.basic_page_reviewer
+  module:
+    - user
+id: user_add_role_action.basic_page_reviewer
+label: 'Add the Basic Page reviewer role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: basic_page_reviewer

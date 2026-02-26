@@ -1,0 +1,23 @@
+uuid: 58626b75-0aae-4448-a764-497a2bf94b2e
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+    - node_revision_delete
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+  node_revision_delete:
+    minimum_revisions_to_keep: 10
+    minimum_age_to_delete: 0
+    when_to_delete: 0
+name: 'Content Blocks'
+type: promo_blocks
+description: 'Content Promo blocks for Pages'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

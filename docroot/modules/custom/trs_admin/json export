@@ -1,0 +1,32 @@
+[
+  { "select_a_tier":"1",
+    "clone_trs_data_":"0",
+    "client_name":"ABC"},
+  {
+    "client_data_import_filename_": "",
+    "client_name": "ABC",
+    "clone_trs_data_": "0",
+    "cycle_start_date": "2020-04-30",
+    "refresh_frequency": "Quarterly",
+    "refresh_status": "Active",
+    "select_a_tier": "1",
+    "site_description": "Test site",
+    "vanity_url": "https:\/\/trssite.com",
+    "website_ip_address": "10.10.4.256",
+    "website_url": "https:\/\/testsite.com"
+  },
+  [
+    {
+      "pillar_category": "health",
+      "pillar_color": "#000000",
+      "pillar_id": "Medical",
+      "pillar_name": "Medical"
+    },
+    {
+      "pillar_category": "retirement",
+      "pillar_color": "#000000",
+      "pillar_id": "Retirement",
+      "pillar_name": "Retirement"
+    }
+  ]
+]

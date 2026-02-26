@@ -1,0 +1,14 @@
+uuid: 43416d97-dbf8-47c0-aca2-7451bf7a695f
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.table_reviewer
+  module:
+    - user
+id: user_add_role_action.table_reviewer
+label: 'Add the Table reviewer role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: table_reviewer

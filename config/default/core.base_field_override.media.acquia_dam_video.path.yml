@@ -1,0 +1,20 @@
+uuid: 7590e197-0fdd-4e7f-a34d-a90c7201565f
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_video
+  module:
+    - path
+id: media.acquia_dam_video.path
+field_name: path
+entity_type: media
+bundle: acquia_dam_video
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

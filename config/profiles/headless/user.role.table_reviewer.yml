@@ -1,0 +1,29 @@
+uuid: 7c3c5cd9-6f43-4a2f-916f-d2bc71deab21
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.table
+    - workflows.workflow.editorial
+  module:
+    - content_moderation
+    - field_permissions
+    - moderation_sidebar
+    - node
+    - toolbar
+id: table_reviewer
+label: 'Table reviewer'
+weight: 21
+is_admin: false
+permissions:
+  - 'access content overview'
+  - 'access toolbar'
+  - 'delete any table content'
+  - 'edit any table content'
+  - 'use editorial transition archive'
+  - 'use editorial transition publish'
+  - 'use editorial transition review'
+  - 'use moderation sidebar'
+  - 'view any unpublished content'
+  - 'view field_text_block_sort_order'
+  - 'view latest version'

@@ -1,0 +1,15 @@
+uuid: f096becd-ce04-452e-be6c-c868174197a0
+langcode: en
+status: true
+dependencies:
+  module:
+    - lightning_core
+    - node
+third_party_settings:
+  lightning_core:
+    internal: true
+id: node.token
+label: Token
+description: ''
+targetEntityType: node
+cache: true

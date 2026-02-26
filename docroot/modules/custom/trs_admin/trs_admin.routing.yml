@@ -1,0 +1,7 @@
+trs_admin.configuration:
+  path: '/admin/config/services/trs_admin'
+  defaults:
+    _form: '\Drupal\trs_admin\Form\TrsAdminConfigurationForm'
+    _title: 'TRS Admin configuration'
+  requirements:
+    _permission: 'administer trs_admin'

@@ -1,0 +1,1083 @@
+uuid: c3e7d475-4b28-4eb4-bf38-812dab0ee3a2
+langcode: en
+status: true
+dependencies:
+  config:
+    - cohesion_custom_styles.cohesion_custom_style.1f1acfae
+    - cohesion_custom_styles.cohesion_custom_style.352f0649
+    - cohesion_custom_styles.cohesion_custom_style.4cd5c1b0
+    - cohesion_custom_styles.cohesion_custom_style.6d265e74
+    - cohesion_custom_styles.cohesion_custom_style.890a9869
+    - cohesion_custom_styles.cohesion_custom_style.a13b8c94
+    - cohesion_custom_styles.cohesion_custom_style.c963a3a5
+    - cohesion_elements.cohesion_component_category.cpt_cat_header_components
+    - cohesion_website_settings.cohesion_color.dark-green
+label: 'Search Keyword'
+id: cpt_search_keyword
+json_values: |
+  {
+      "canvas": [
+          {
+              "type": "container",
+              "uid": "container",
+              "title": "Container",
+              "status": {
+                  "collapsed": false
+              },
+              "iconColor": "layout",
+              "uuid": "6ecdc10e-dad1-442a-bb96-cef3172f707a",
+              "parentUid": "root",
+              "children": [
+                  {
+                      "type": "container",
+                      "uid": "container",
+                      "title": "Container",
+                      "status": {
+                          "collapsed": false
+                      },
+                      "iconColor": "layout",
+                      "uuid": "4992bc37-e60a-4662-925e-15a90ee7f08d",
+                      "parentUid": "container",
+                      "children": [
+                          {
+                              "type": "item",
+                              "uid": "wysiwyg",
+                              "title": "WYSIWYG",
+                              "status": {
+                                  "collapsed": true
+                              },
+                              "iconColor": "content",
+                              "uuid": "b144d5ea-cc4b-4a68-a2a8-ef52b178ab74",
+                              "parentUid": "container",
+                              "children": []
+                          },
+                          {
+                              "type": "item",
+                              "uid": "drupal-block",
+                              "title": "Block",
+                              "status": {
+                                  "collapsed": true
+                              },
+                              "iconColor": "drupal",
+                              "uuid": "ebe7261c-0b2e-4168-9e32-770156114cb4",
+                              "parentUid": "container",
+                              "children": []
+                          }
+                      ]
+                  }
+              ]
+          },
+          {
+              "type": "container",
+              "uid": "drupal-view",
+              "title": "View container",
+              "status": {
+                  "collapsed": false
+              },
+              "iconColor": "views",
+              "uuid": "38008fcf-a1b8-4f3f-9681-28878390a9a9",
+              "parentUid": "root",
+              "children": [
+                  {
+                      "type": "container",
+                      "uid": "container",
+                      "title": "Container",
+                      "status": {
+                          "collapsed": false
+                      },
+                      "iconColor": "layout",
+                      "uuid": "973cd51e-1850-4da2-8d75-c6e45a42835b",
+                      "parentUid": "drupal-view",
+                      "children": [
+                          {
+                              "type": "item",
+                              "uid": "drupal-view-variable",
+                              "title": "View variable",
+                              "status": {
+                                  "collapsed": true
+                              },
+                              "iconColor": "views",
+                              "uuid": "6704d505-802a-4f35-b179-0dbf80872be9",
+                              "parentUid": "container",
+                              "children": []
+                          }
+                      ]
+                  }
+              ]
+          }
+      ],
+      "componentForm": [
+          {
+              "type": "form-field",
+              "uid": "form-wysiwyg",
+              "title": "WYSIWYG",
+              "translate": true,
+              "status": {
+                  "collapsed": false
+              },
+              "iconColor": "formField",
+              "uuid": "0fa6c838-ad7a-4742-8a4c-a38af0c4813e",
+              "parentUid": "root",
+              "children": []
+          },
+          {
+              "type": "form-field",
+              "uid": "form-select",
+              "title": "Select",
+              "translate": false,
+              "status": {
+                  "collapsed": false
+              },
+              "iconColor": "formField",
+              "uuid": "dcd0d958-2670-4845-b26e-0ca17bb6bbd5",
+              "parentUid": "root",
+              "children": []
+          }
+      ],
+      "mapper": {
+          "6ecdc10e-dad1-442a-bb96-cef3172f707a": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "container-settings",
+                          "children": [
+                              {
+                                  "formKey": "container-width",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "width",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "common-link-animation",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "linkAnimation",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationType",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationScope",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationParent",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationTarget",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationScale",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDistance",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationPieces",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationOrigin",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationFoldHeight",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationHorizontalFirst",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationIterations",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationEasing",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDuration",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "common-link-modifier",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "modifier",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "modifierType",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "interactionScope",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "interactionParent",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "interactionTarget",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "modifierName",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "container-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              },
+              "styles": {
+                  "formDefinition": [
+                      {
+                          "formKey": "background",
+                          "children": [
+                              {
+                                  "formKey": "background-color",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      },
+                                      {
+                                          "name": "md"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "background-color",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "items": [],
+                  "form": null
+              }
+          },
+          "38008fcf-a1b8-4f3f-9681-28878390a9a9": {},
+          "973cd51e-1850-4da2-8d75-c6e45a42835b": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "container-settings",
+                          "children": [
+                              {
+                                  "formKey": "container-width",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "width",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "common-link-animation",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "linkAnimation",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationType",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationScope",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationParent",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationTarget",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationScale",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDistance",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationPieces",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationOrigin",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationFoldHeight",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationHorizontalFirst",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationIterations",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationEasing",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDuration",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "common-link-modifier",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "modifier",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "modifierType",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "interactionScope",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "interactionParent",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "interactionTarget",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "modifierName",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "container-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              },
+              "styles": {
+                  "formDefinition": [
+                      {
+                          "formKey": "font",
+                          "children": [
+                              {
+                                  "formKey": "font-sizing-and-alignment",
+                                  "breakpoints": [
+                                      {
+                                          "iconName": "mobile",
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "font-size",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "line-height",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "text-align",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "letter-spacing",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "word-spacing",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "text-indent",
+                                          "active": false
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "items": [],
+                  "form": null
+              },
+              "markup": {
+                  "formDefinition": [
+                      {
+                          "formKey": "tab-markup-classes-and-ids",
+                          "children": [
+                              {
+                                  "formKey": "tab-markup-add-classes",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "classes",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "title": "Default",
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              }
+          },
+          "6704d505-802a-4f35-b179-0dbf80872be9": {},
+          "b144d5ea-cc4b-4a68-a2a8-ef52b178ab74": {},
+          "ebe7261c-0b2e-4168-9e32-770156114cb4": {},
+          "4992bc37-e60a-4662-925e-15a90ee7f08d": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "container-settings",
+                          "children": [
+                              {
+                                  "formKey": "container-width",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "width",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "common-link-animation",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "linkAnimation",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationType",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationScope",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationParent",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationTarget",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationScale",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDistance",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationPieces",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationOrigin",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationFoldHeight",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationHorizontalFirst",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationIterations",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationEasing",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDuration",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "common-link-modifier",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "modifier",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "modifierType",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "interactionScope",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "interactionParent",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "interactionTarget",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "modifierName",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "container-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              },
+              "styles": {
+                  "formDefinition": [
+                      {
+                          "formKey": "layout",
+                          "children": [
+                              {
+                                  "formKey": "width",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "min-width",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "max-width",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "width",
+                                          "active": false
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "items": [],
+                  "form": null
+              }
+          }
+      },
+      "model": {
+          "6ecdc10e-dad1-442a-bb96-cef3172f707a": {
+              "settings": {
+                  "title": "Container",
+                  "width": "boxed",
+                  "customStyle": [
+                      {
+                          "customStyle": ""
+                      }
+                  ],
+                  "settings": {
+                      "width": "fluid",
+                      "customStyle": [
+                          {
+                              "customStyle": ""
+                          }
+                      ]
+                  }
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "container"
+                  },
+                  "styles": {
+                      "xs": {
+                          "background-color": {
+                              "value": "[field.e820c2c1-cbb8-4678-921f-0a656ed8b90d]"
+                          }
+                      },
+                      "md": {
+                          "background-color": {
+                              "value": "[field.8722283f-3865-4bbf-873e-7bca7316ea2f]"
+                          }
+                      }
+                  }
+              }
+          },
+          "4992bc37-e60a-4662-925e-15a90ee7f08d": {
+              "settings": {
+                  "title": "Container",
+                  "width": "boxed",
+                  "customStyle": [
+                      {
+                          "customStyle": ""
+                      }
+                  ],
+                  "settings": {
+                      "width": "fluid",
+                      "customStyle": [
+                          {
+                              "customStyle": ""
+                          }
+                      ]
+                  }
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "container"
+                  },
+                  "styles": {
+                      "xs": {
+                          "max-width": {
+                              "value": "600px"
+                          }
+                      }
+                  }
+              }
+          },
+          "b144d5ea-cc4b-4a68-a2a8-ef52b178ab74": {
+              "settings": {
+                  "title": "Search Keyword",
+                  "content": "[field.0fa6c838-ad7a-4742-8a4c-a38af0c4813e]"
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "wysiwyg"
+                  }
+              }
+          },
+          "ebe7261c-0b2e-4168-9e32-770156114cb4": {
+              "settings": {
+                  "title": "Block",
+                  "customStyle": [
+                      {
+                          "customStyle": "coh-style-search-form"
+                      }
+                  ],
+                  "settings": {
+                      "theme": "all",
+                      "customStyle": [
+                          {
+                              "customStyle": ""
+                          }
+                      ]
+                  },
+                  "theme": "all",
+                  "block": "exposedformsearchpage"
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "block"
+                  }
+              }
+          },
+          "973cd51e-1850-4da2-8d75-c6e45a42835b": {
+              "settings": {
+                  "title": "Container",
+                  "width": "boxed",
+                  "customStyle": [
+                      {
+                          "customStyle": "coh-style-margin-bottom---medium"
+                      },
+                      {
+                          "customStyle": "[field.dcd0d958-2670-4845-b26e-0ca17bb6bbd5]"
+                      },
+                      {
+                          "customStyle": "coh-style-margin-top---medium"
+                      }
+                  ],
+                  "settings": {
+                      "width": "fluid",
+                      "customStyle": [
+                          {
+                              "customStyle": ""
+                          }
+                      ]
+                  }
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "container"
+                  },
+                  "styles": {
+                      "xs": {
+                          "text-align": {
+                              "value": "left"
+                          }
+                      },
+                      "md": {
+                          "text-align": {}
+                      },
+                      "sm": {
+                          "text-align": {}
+                      }
+                  }
+              },
+              "markup": {
+                  "classes": "search-result-count"
+              }
+          },
+          "6704d505-802a-4f35-b179-0dbf80872be9": {
+              "settings": {
+                  "title": "View variable - Search result Count",
+                  "view_variable": "header"
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "view-variable"
+                  }
+              }
+          },
+          "0fa6c838-ad7a-4742-8a4c-a38af0c4813e": {
+              "settings": {
+                  "title": "Search Keyword WYSIWYG",
+                  "type": "cohWysiwyg",
+                  "schema": {
+                      "type": "object"
+                  },
+                  "machineName": "search-keyword-wysiwyg",
+                  "tooltipPlacement": "auto right"
+              },
+              "contextVisibility": {
+                  "condition": "ALL"
+              },
+              "model": {}
+          },
+          "dcd0d958-2670-4845-b26e-0ca17bb6bbd5": {
+              "settings": {
+                  "title": "Select Text style for result count",
+                  "type": "cohSelect",
+                  "selectType": "custom",
+                  "schema": {
+                      "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                      ]
+                  },
+                  "options": [
+                      {
+                          "label": "H1",
+                          "value": "coh-style-heading-1-size"
+                      },
+                      {
+                          "label": "H2",
+                          "value": "coh-style-heading-2-size"
+                      },
+                      {
+                          "label": "H3",
+                          "value": "coh-style-heading-3-size"
+                      },
+                      {
+                          "label": "H4",
+                          "value": "coh-style-heading-4-size"
+                      },
+                      {
+                          "label": "H5",
+                          "value": "coh-style-heading-5-size"
+                      },
+                      {
+                          "label": "H6",
+                          "value": "coh-style-heading-6-size"
+                      }
+                  ],
+                  "machineName": "select-text-style-for-result-count",
+                  "tooltipPlacement": "auto right"
+              },
+              "contextVisibility": {
+                  "condition": "ALL"
+              },
+              "model": {
+                  "value": "coh-style-heading-4-size"
+              }
+          }
+      },
+      "previewModel": {
+          "6ecdc10e-dad1-442a-bb96-cef3172f707a": {
+              "styles": {
+                  "styles": {
+                      "xs": {
+                          "background-color": {
+                              "value": {
+                                  "link": true,
+                                  "name": "Dark green",
+                                  "uid": "dark-green",
+                                  "class": ".coh-color-dark-green",
+                                  "variable": "$coh-color-dark-green",
+                                  "value": {
+                                      "hex": "#0b5f2d",
+                                      "rgba": "rgba(11, 95, 45, 1)"
+                                  },
+                                  "wysiwyg": true,
+                                  "inuse": false
+                              }
+                          }
+                      }
+                  }
+              }
+          },
+          "973cd51e-1850-4da2-8d75-c6e45a42835b": {
+              "settings": {
+                  "customStyle": [
+                      null,
+                      {}
+                  ]
+              }
+          },
+          "6704d505-802a-4f35-b179-0dbf80872be9": {},
+          "dcd0d958-2670-4845-b26e-0ca17bb6bbd5": {},
+          "b144d5ea-cc4b-4a68-a2a8-ef52b178ab74": {
+              "settings": {
+                  "content": {
+                      "text": "",
+                      "textFormat": "cohesion"
+                  }
+              }
+          },
+          "0fa6c838-ad7a-4742-8a4c-a38af0c4813e": {},
+          "ebe7261c-0b2e-4168-9e32-770156114cb4": {},
+          "4992bc37-e60a-4662-925e-15a90ee7f08d": {}
+      },
+      "variableFields": {
+          "6ecdc10e-dad1-442a-bb96-cef3172f707a": [
+              "styles.styles.xs.background-color.value",
+              "styles.styles.md.background-color.value"
+          ],
+          "973cd51e-1850-4da2-8d75-c6e45a42835b": [
+              "settings.customStyle.1.customStyle"
+          ],
+          "6704d505-802a-4f35-b179-0dbf80872be9": [],
+          "dcd0d958-2670-4845-b26e-0ca17bb6bbd5": [],
+          "b144d5ea-cc4b-4a68-a2a8-ef52b178ab74": [
+              "settings.content"
+          ],
+          "0fa6c838-ad7a-4742-8a4c-a38af0c4813e": [],
+          "ebe7261c-0b2e-4168-9e32-770156114cb4": [],
+          "4992bc37-e60a-4662-925e-15a90ee7f08d": []
+      },
+      "disabledNodes": [],
+      "meta": {
+          "fieldHistory": [
+              {
+                  "uuid": "dcd0d958-2670-4845-b26e-0ca17bb6bbd5",
+                  "type": "form-select",
+                  "machineName": "select-text-style-for-result-count"
+              },
+              {
+                  "uuid": "0fa6c838-ad7a-4742-8a4c-a38af0c4813e",
+                  "type": "form-wysiwyg",
+                  "machineName": "search-keyword-wysiwyg"
+              },
+              {
+                  "uuid": "e820c2c1-cbb8-4678-921f-0a656ed8b90d",
+                  "type": "form-colorpicker",
+                  "machineName": "search-hero-area-background-color1"
+              },
+              {
+                  "uuid": "8722283f-3865-4bbf-873e-7bca7316ea2f",
+                  "type": "form-colorpicker",
+                  "machineName": "search-hero-area-background-color"
+              },
+              {
+                  "uuid": "75461bb3-b36e-40b0-8c34-adf65a02276f",
+                  "type": "form-wysiwyg",
+                  "machineName": "hero-wysiwyg"
+              }
+          ]
+      }
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+category: cpt_cat_header_components
+tag: {  }
+preview_image: ''
+has_quick_edit: null
+entity_type_access: {  }
+bundle_access: {  }
+twig_template: component--cohesion-cpt-search-keyword
+weight: 0

@@ -1,0 +1,15 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - webform
+id: clients
+label: Client Names
+category: General
+likert: false
+options: |
+  12345: ABC
+  67890: CBS
+  23456: NBC
+  34567: CNN

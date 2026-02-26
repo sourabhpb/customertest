@@ -1,0 +1,4 @@
+fwccms_geoip.settings:
+  route_name: fwccms_geoip.settings
+  title: 'GeoIP Settings'
+  base_route: fwccms_geoip.settings

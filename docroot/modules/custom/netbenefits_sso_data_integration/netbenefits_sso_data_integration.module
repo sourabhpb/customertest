@@ -1,0 +1,203 @@
+<?php
+
+/**
+ * @file
+ * Provides custom functionality for NetBenefits SSO.
+ */
+
+use Drupal\Core\Cache\Cache;
+use Drupal\Core\Config\ImmutableConfig;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function netbenefits_sso_data_integration_preprocess_node(&$variables) {
+  $entity = $variables['node'];
+  $type = $entity->getType();
+  \Drupal::logger('netbenefits_sso_data_integration')->info('hook_preprocess_node TYPE: ' . $type);
+  // Config settings for the netbenefits_sso_data_integration.
+  $config = \Drupal::config('netbenefits_sso_data_integration.settings');
+  $content_type = $config->get('content_types');
+
+  // Only authenticate traffic on content type = 'page'.
+  if (!empty($content_type) && in_array($type, $content_type)) {
+
+    $request = \Drupal::request();
+
+    // Cache.
+    $variables['#cache']['contexts'][] = 'session';
+    $variables['#cache']['max-age'] = 0;
+    $cache_tags = $entity->getCacheTags();
+    Cache::invalidateTags($cache_tags);
+
+    // Get the current logged in user Role and provide access accordingly.
+    $current_user = \Drupal::currentUser();
+    $valid_user = \Drupal::service('netbenefits_sso_data_integration.sso_helper_service')->checkValidUserPermission($current_user->id());
+
+    if (!empty($valid_user) || in_array('administrator', $current_user->getRoles())) {
+
+      // Authenticated user in session.
+      \Drupal::logger('netbenefits_sso_data_integration')->info('hook_preprocess_node Logged In User Found: @user_name and @uid', [
+        '@user_name' => $current_user->getDisplayName(),
+        '@uid' => $current_user->id(),
+      ]);
+    }
+    else {
+      // User not authenticated.
+      // Redirect to NetBenefits login to authenticate.
+      $dev_mode = $config->get('local_checkbox');
+      $has_ous = $config->get('has_ous');
+      $client_id = $config->get('client_id');
+      $plan_id = $config->get('plan_id');
+
+      // SSOD links.
+      if ($has_ous == 1) {
+        // OUS participants - direct user to chooser page to select US or OUS.
+        // CMS will be responsible for adding two buttons with SSOD links.
+        // One button for US login and another for OUS login.
+        $chooser_page = $config->get('chooser_page');
+        return netbenefits_sso_data_integration_redirect_user($request->getSchemeAndHttpHost() . $chooser_page);
+      }
+      elseif (!$dev_mode) {
+        // No OUS participants - direct all traffic to US SSOD URL.
+        if ($client_id && $plan_id) {
+          $login_ssod_us_url = netbenefits_sso_data_integration_get_login_ssod_us_url($client_id, $plan_id);
+          if ($login_ssod_us_url) {
+            return netbenefits_sso_data_integration_redirect_user($login_ssod_us_url);
+          }
+        }
+
+        // Deny access if no US login URL.
+        $access_denied_page = netbenefits_sso_data_integration_netbenefits_sso_get_access_denied_page($config);
+        return netbenefits_sso_data_integration_redirect_user($request->getSchemeAndHttpHost() . $access_denied_page);
+      }
+    }
+  }
+}
+
+/**
+ * Redirect to url.
+ *
+ * @param string $url
+ *   URL to redirect to.
+ *
+ * @return \Symfony\Component\HttpFoundation\RedirectResponse
+ *   Redirect response.
+ */
+function netbenefits_sso_data_integration_redirect_user(string $url): RedirectResponse {
+  \Drupal::logger('netbenefits_sso_data_integration')->info(
+    'hook_preprocess_node Redirecting to ' . $url
+  );
+  $response = new RedirectResponse($url);
+  return $response->send();
+}
+
+/**
+ * SSOD login for NetBenefits US.
+ *
+ * @param string $client_id
+ *   Client ID.
+ * @param string $plan_id
+ *   Plan ID.
+ *
+ * @return string|null
+ *   SSOD URL for US
+ */
+function netbenefits_sso_data_integration_get_login_ssod_us_url(string $client_id, string $plan_id): ?string {
+  $acquia_env = getenv('AH_SITE_ENVIRONMENT');
+  switch ($acquia_env) {
+    case '01live':
+      return "https://workplaceservices.fidelity.com/mybenefits/SSODirector/Start?ContentID=Default&Practice=XX&SSOVendorID=VDCCM&ShowDisclaimer=N&Target=acquia&inChildWindow=N&ClientID=$client_id&PlanID=$plan_id";
+
+    case '01dev':
+    case '01test':
+      return "https://xqa-wpsacpt.fidelity.com/mybenefits/SSODirector/Start?ContentID=Default&Practice=XX&SSOVendorID=VDCCM&ShowDisclaimer=N&Target=acquia&inChildWindow=N&ClientID=$client_id&PlanID=$plan_id";
+  }
+  return NULL;
+}
+
+/**
+ * SSOD login for NetBenefits OUS.
+ *
+ * @param string $client_id
+ *   Client ID.
+ * @param string $plan_id
+ *   Plan ID.
+ *
+ * @return string|null
+ *   SSOD URL for OUS
+ */
+function netbenefits_sso_data_integration_get_login_ssod_ous_url(string $client_id, string $plan_id): ?string {
+  $acquia_env = getenv('AH_SITE_ENVIRONMENT');
+  switch ($acquia_env) {
+    case '01dev':
+    case '01test':
+      return "https://xqa-nwsacpt.fidelity.com/mybenefitsww/SSODirector/Start?SSOVendorID=VDCCM&Target=acquia&ContentID=Default&Practice=XX&ShowDisclaimer=N&inChildWindow=N&ClientID=$client_id&PlanID=$plan_id";
+
+    case '01live':
+      return "https://netbenefitsww.fidelity.com/mybenefitsww/SSODirector/Start?ContentID=Default&Practice=XX&SSOVendorID=VDCCM&ShowDisclaimer=N&Target=acquia&inChildWindow=N&ClientID=$client_id&PlanID=$plan_id";
+  }
+  return NULL;
+}
+
+/**
+ * Access Denied URL.
+ *
+ * @param \Drupal\Core\Config\ImmutableConfig $config
+ *   Config object.
+ *
+ * @return string
+ *   URL for access denied page from config.
+ */
+function netbenefits_sso_data_integration_netbenefits_sso_get_access_denied_page(ImmutableConfig $config): string {
+  // Get access denied page from configuration.
+  $access_denied_page = $config->get('access_denied_page');
+
+  // Catch if config is not set.
+  if (!$access_denied_page) {
+    throw new AccessDeniedHttpException();
+  }
+
+  // Make sure redirect page starts with slash.
+  if ($access_denied_page[0] != '/') {
+    $access_denied_page = '/' . $access_denied_page;
+  }
+
+  return $access_denied_page;
+}
+
+/**
+ * Implements hook_entity_view().
+ */
+function netbenefits_sso_data_integration_entity_view(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, $view_mode) {
+
+  if ($entity->getEntityTypeId() == 'user') {
+    $current_user = \Drupal::currentUser();
+    if (in_array('netbenefits_sso', $current_user->getRoles())) {
+      // Disable Caching for specefic user view page for netbenefits_sso user.
+      // If caching not disabled the redirection does not work.
+      $build['#cache']['max-age'] = 0;
+
+      // Redirect the netbenefits SSO user role to the homepage.
+      // When user lands on the user profile page.
+      $redirectUrl = \Drupal::request()->getSchemeAndHttpHost();
+      return netbenefits_sso_data_integration_redirect_user($redirectUrl);
+    }
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function netbenefits_sso_data_integration_theme($existing, $type, $theme, $path) {
+  return [
+    'tnc_form' => [
+      'render element' => 'form',
+      'template' => 'tnc-form',
+    ],
+  ];
+}

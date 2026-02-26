@@ -1,0 +1,5 @@
+name: 'Content Sanitize'
+type: module
+description: 'Provides a configuration form and Drush command to delete selected content.'
+core_version_requirement: ^10 || ^11
+package: 'Custom'

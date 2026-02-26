@@ -1,0 +1,319 @@
+uuid: d6fcf3c5-c367-4345-a318-7715f591ae6e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_card_type
+    - field.storage.node.field_client
+    - field.storage.node.field_disclaimer_text
+    - field.storage.node.field_dollar_amount
+    - field.storage.node.field_is_searchable
+    - field.storage.node.field_page_id
+    - field.storage.node.field_promo_block_unique_id
+    - field.storage.node.field_promo_image_widen_link
+    - field.storage.node.field_promo_link
+    - field.storage.node.field_promo_text
+    - field.storage.node.field_promo_title
+    - field.storage.node.field_promo_title_tool_tip
+    - field.storage.node.field_validation_text
+    - field.storage.taxonomy_term.field_client_id
+    - search_api.server.ddev_solr_server
+  module:
+    - node
+    - search_api_solr
+    - taxonomy
+third_party_settings:
+  search_api_solr:
+    finalize: false
+    commit_before_finalize: false
+    commit_after_finalize: false
+    debug_finalize: false
+    highlighter:
+      maxAnalyzedChars: 51200
+      fragmenter: gap
+      usePhraseHighlighter: true
+      highlightMultiTerm: true
+      preserveMulti: false
+      regex:
+        slop: 0.5
+        pattern: blank
+        maxAnalyzedChars: 10000
+      highlight:
+        mergeContiguous: false
+        requireFieldMatch: false
+        snippets: 3
+        fragsize: 0
+    mlt:
+      mintf: 1
+      mindf: 1
+      maxdf: 0
+      maxdfpct: 0
+      minwl: 0
+      maxwl: 0
+      maxqt: 100
+      maxntp: 2000
+      boost: false
+      interestingTerms: none
+    term_modifiers:
+      slop: 3
+      fuzzy: 1
+    advanced:
+      index_prefix: ''
+      collection: ''
+      timezone: ''
+    multilingual:
+      limit_to_content_language: false
+      include_language_independent: true
+      use_language_undefined_as_fallback_language: false
+      specific_languages:
+        en: '0'
+      use_universal_collation: false
+id: local_solr_index
+name: 'Local Solr Index'
+description: ''
+read_only: false
+field_settings:
+  field_card_type:
+    label: 'Card Type'
+    datasource_id: 'entity:node'
+    property_path: field_card_type
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_card_type
+  field_client:
+    label: Client
+    datasource_id: 'entity:node'
+    property_path: field_client
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_client
+  field_client_id:
+    label: 'Client » Taxonomy term » Client ID'
+    datasource_id: 'entity:node'
+    property_path: 'field_client:entity:field_client_id'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_client
+        - field.storage.taxonomy_term.field_client_id
+      module:
+        - taxonomy
+  field_disclaimer_text:
+    label: 'Disclaimer Text'
+    datasource_id: 'entity:node'
+    property_path: field_disclaimer_text
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_disclaimer_text
+  field_dollar_amount:
+    label: 'Dollar Amount Token'
+    datasource_id: 'entity:node'
+    property_path: field_dollar_amount
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_dollar_amount
+  field_is_searchable:
+    label: 'Is Searchable'
+    datasource_id: 'entity:node'
+    property_path: field_is_searchable
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_is_searchable
+  field_page_id:
+    label: 'Select Page'
+    datasource_id: 'entity:node'
+    property_path: field_page_id
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_page_id
+  field_promo_block_unique_id:
+    label: 'Promo Block Unique Id'
+    datasource_id: 'entity:node'
+    property_path: field_promo_block_unique_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_promo_block_unique_id
+  field_promo_image_widen_link:
+    label: 'Promo Image Widen Link'
+    datasource_id: 'entity:node'
+    property_path: field_promo_image_widen_link
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_promo_image_widen_link
+  field_promo_link:
+    label: 'Promo Link'
+    datasource_id: 'entity:node'
+    property_path: field_promo_link
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_link
+  field_promo_text:
+    label: 'Promo Text'
+    datasource_id: 'entity:node'
+    property_path: field_promo_text
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_text
+  field_promo_title:
+    label: 'Promo Title'
+    datasource_id: 'entity:node'
+    property_path: field_promo_title
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_promo_title
+  field_promo_title_tool_tip:
+    label: 'Promo Title Tool Tip'
+    datasource_id: 'entity:node'
+    property_path: field_promo_title_tool_tip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_title_tool_tip
+  field_validation_text:
+    label: 'Validation Text'
+    datasource_id: 'entity:node'
+    property_path: field_validation_text
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_validation_text
+  nid:
+    label: ID
+    datasource_id: 'entity:node'
+    property_path: nid
+    type: string
+    dependencies:
+      module:
+        - node
+  node_grants:
+    label: 'Node access information'
+    property_path: search_api_node_grants
+    type: string
+    indexed_locked: true
+    type_locked: true
+    hidden: true
+  status:
+    label: status
+    datasource_id: 'entity:node'
+    property_path: status
+    type: boolean
+    indexed_locked: true
+    type_locked: true
+    dependencies:
+      module:
+        - node
+  title:
+    label: 'Promo Image Widen Link » Link text'
+    datasource_id: 'entity:node'
+    property_path: 'field_promo_image_widen_link:title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_image_widen_link
+  title_1:
+    label: 'Promo Link » Link text'
+    datasource_id: 'entity:node'
+    property_path: 'field_promo_link:title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_link
+  uid:
+    label: uid
+    datasource_id: 'entity:node'
+    property_path: uid
+    type: integer
+    indexed_locked: true
+    type_locked: true
+    dependencies:
+      module:
+        - node
+datasource_settings:
+  'entity:node':
+    bundles:
+      default: true
+      selected: {  }
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  auto_aggregated_fulltext_field: {  }
+  content_access:
+    weights:
+      preprocess_query: -30
+  custom_value: {  }
+  entity_status: {  }
+  entity_type: {  }
+  highlight:
+    weights:
+      postprocess_query: 0
+    prefix: '<strong>'
+    suffix: '</strong>'
+    excerpt: true
+    excerpt_always: false
+    excerpt_length: 256
+    exclude_fields: {  }
+    highlight: server
+    highlight_partial: false
+  html_filter:
+    weights:
+      preprocess_index: -15
+      preprocess_query: -15
+    all_fields: false
+    fields:
+      - field_card_type
+      - field_client_id
+      - field_disclaimer_text
+      - field_dollar_amount
+      - field_promo_block_unique_id
+      - field_promo_image_widen_link
+      - field_promo_link
+      - field_promo_text
+      - field_promo_title
+      - field_promo_title_tool_tip
+      - field_validation_text
+      - nid
+      - title
+      - title_1
+    title: true
+    alt: true
+    tags:
+      b: 2
+      em: 1
+      h1: 5
+      h2: 3
+      h3: 2
+      strong: 2
+      u: 1
+  language_with_fallback: {  }
+  rendered_item: {  }
+  solr_date_range:
+    weights:
+      preprocess_index: 0
+  type_boost:
+    weights:
+      preprocess_index: 0
+    boosts:
+      'entity:node':
+        datasource_boost: 1.0
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  index_directly: true
+  track_changes_in_references: true
+server: ddev_solr_server

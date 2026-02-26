@@ -1,0 +1,63 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for scheduled_publish_required module.
+ */
+
+use Drupal\Core\Datetime\DrupalDateTime;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\node\NodeInterface;
+use Drupal\node\NodeTypeInterface;
+
+/**
+ * Implements hook_form_alter().
+ */
+function scheduled_publish_required_form_alter(&$form, FormStateInterface $form_state, $form_id): void {
+  if (str_starts_with($form_id, 'node_') && str_ends_with($form_id, '_form')) {
+    $node = $form_state->getFormObject()->getEntity();
+    if ($node instanceof NodeInterface) {
+      $node_type = \Drupal::entityTypeManager()->getStorage('node_type')->load($node->bundle());
+      if ($node_type instanceof NodeTypeInterface && _scheduled_publish_required_is_scheduler_enabled($node_type)) {
+        $form['#validate'][] = 'scheduled_publish_required_node_form_validate';
+        array_unshift($form['#submit'], 'scheduled_publish_required_node_form_pre_submit');
+      }
+    }
+  }
+}
+
+/**
+ * Custom validation for node form.
+ */
+function scheduled_publish_required_node_form_validate($form, FormStateInterface $form_state): void {
+  $clicked_button = $form_state->getTriggeringElement();
+  $moderation_state = $clicked_button['#moderation_state'] ?? NULL;
+
+  if ($moderation_state === 'schedule_to_publish') {
+    $publish_on = $form_state->getValue('publish_on')[0]['value'] ?? NULL;
+
+    if (!$publish_on instanceof DrupalDateTime) {
+      $form_state->setErrorByName('publish_on', t('Please set a valid publish date and time before scheduling.'));
+    }
+    elseif ($publish_on <= new DrupalDateTime()) {
+      $form_state->setErrorByName('publish_on', t('The scheduled publish date must be in the future.'));
+    }
+  }
+}
+
+/**
+ * Pre-submit handler for node form.
+ */
+function scheduled_publish_required_node_form_pre_submit($form, FormStateInterface $form_state): void {
+  $clicked_button = $form_state->getTriggeringElement();
+  $moderation_state = $clicked_button['#moderation_state'] ?? 'Not set';
+  $form_state->setValue(['moderation_state', 0, 'value'], $moderation_state);
+}
+
+/**
+ * Helper function to check if Scheduler is enabled for a content type.
+ */
+function _scheduled_publish_required_is_scheduler_enabled(NodeTypeInterface $node_type): bool {
+  return \Drupal::moduleHandler()->moduleExists('scheduler') &&
+    $node_type->getThirdPartySetting('scheduler', 'publish_enable', FALSE);
+}

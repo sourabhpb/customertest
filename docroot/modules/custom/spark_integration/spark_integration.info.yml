@@ -1,0 +1,11 @@
+name: Spark Integration
+type: module
+description: Provides a service which integrates with Spark.
+package: Custom
+core_version_requirement: ^9 || ^10
+dependencies:
+  - 'webform:webform'
+  - 'token:token'
+  - 'anonymous_token:anonymous_token'
+libraries:
+  - spark_integration/first_citizens

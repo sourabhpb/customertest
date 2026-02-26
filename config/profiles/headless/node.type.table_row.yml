@@ -1,0 +1,23 @@
+uuid: 8b8cdeac-5c3f-4483-b3a3-1868a35a10ec
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+    - node_revision_delete
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+  node_revision_delete:
+    minimum_revisions_to_keep: 10
+    minimum_age_to_delete: 0
+    when_to_delete: 0
+name: 'Table Row'
+type: table_row
+description: 'Each Row Item of the Table'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

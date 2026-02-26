@@ -1,0 +1,4 @@
+name: Translation File Generator
+type: module
+description: 'Export traslation in different format for contents.'
+core_version_requirement: ^9 || ^10

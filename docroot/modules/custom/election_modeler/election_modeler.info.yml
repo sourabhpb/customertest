@@ -1,0 +1,13 @@
+name: Election Modeler
+type: module
+description: 'Provides election modeling functionality.'
+core_version_requirement: ^9 || ^10
+package: Custom
+
+dependencies:
+  - drupal:token
+  - drupal:webform
+
+# Add this line to include the tokens file:
+files:
+  - election_modeler.tokens.inc

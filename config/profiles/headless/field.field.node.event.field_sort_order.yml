@@ -1,0 +1,23 @@
+uuid: a473ff81-b4c4-4625-a64a-721b32277da3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sort_order
+    - node.type.event
+id: node.event.field_sort_order
+field_name: field_sort_order
+entity_type: node
+bundle: event
+label: 'Sort Order'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

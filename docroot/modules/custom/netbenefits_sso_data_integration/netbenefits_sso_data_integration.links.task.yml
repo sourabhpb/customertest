@@ -1,0 +1,4 @@
+netbenefits_sso_data_integration.configuration:
+  title: NetBenefits SSO Data Integration Settings
+  route_name: netbenefits_sso_data_integration.configuration
+  base_route: netbenefits_sso_data_integration.configuration

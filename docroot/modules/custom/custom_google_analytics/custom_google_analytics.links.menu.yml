@@ -1,0 +1,5 @@
+custom_google_analytics.configuration:
+  title: Custom Google Analytics settings
+  description: 'Configure custom google analytics settings.'
+  route_name: custom_google_analytics.settings_form
+  parent: system.admin_config_services

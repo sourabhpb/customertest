@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * Provides help information for the module.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Provides help information for the module.
+ *
+ * Implements hook_help() to describe module's purpose and usage.
+ */
+function common_services_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.common_services':
+      $output = '<h3>' . t('About') . '</h3>';
+      $output .= '<p>' . t('The Common Services module facilitates a custom API endpoint -/stockprice so that Fidelity Azure can POST stockPrice information. This module also provides dynamic selection of content type and fileds in its configuration form, which is used to store the stockPrice information in Drupal.');
+      return $output;
+  }
+}

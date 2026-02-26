@@ -1,0 +1,21 @@
+uuid: 9dfcee0e-a848-4ae4-a458-9adad2a007b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_image_widen_link_tar
+    - node.type.accordion_item
+  module:
+    - options
+id: node.accordion_item.field_promo_image_widen_link_tar
+field_name: field_promo_image_widen_link_tar
+entity_type: node
+bundle: accordion_item
+label: 'Promo Image Widen Link Target'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

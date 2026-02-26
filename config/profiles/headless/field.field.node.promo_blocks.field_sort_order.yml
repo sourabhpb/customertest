@@ -1,0 +1,23 @@
+uuid: 2e3d15f5-10db-4b88-99f6-8c4ad401679f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sort_order
+    - node.type.promo_blocks
+id: node.promo_blocks.field_sort_order
+field_name: field_sort_order
+entity_type: node
+bundle: promo_blocks
+label: 'Sort Order'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

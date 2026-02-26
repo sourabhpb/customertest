@@ -1,0 +1,14 @@
+uuid: 98d421e2-4926-48d7-93ac-6708218b63b0
+langcode: en
+status: true
+dependencies:
+  module:
+    - consumers
+    - lightning_core
+third_party_settings:
+  lightning_core:
+    internal: true
+id: consumer.token
+label: Token
+targetEntityType: consumer
+cache: true

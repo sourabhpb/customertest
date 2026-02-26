@@ -1,0 +1,23 @@
+uuid: 41cf1a49-7e66-4498-968b-93e2020c6b66
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+    - node_revision_delete
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+  node_revision_delete:
+    minimum_revisions_to_keep: 10
+    minimum_age_to_delete: 0
+    when_to_delete: 0
+name: Table
+type: table
+description: 'Contains information about any tables in the pages'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

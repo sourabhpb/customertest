@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - search_api.index.content
+    - views.view.search
+  module:
+    - searchstax
+    - views
+id: search
+label: Search
+index_id: content
+suggester_settings:
+  searchstax: {  }
+suggester_weights:
+  searchstax: 0
+suggester_limits:
+  searchstax: 4
+search_settings:
+  'views:search':
+    displays:
+      default: true
+      selected: {  }
+options:
+  limit: 10
+  min_length: 1
+  show_count: false
+  delay: null
+  submit_button_selector: ':submit'
+  autosubmit: true

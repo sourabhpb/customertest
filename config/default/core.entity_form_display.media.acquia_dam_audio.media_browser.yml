@@ -1,0 +1,57 @@
+uuid: f21ea931-9c14-4481-8400-7d49ba30b6c8
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_form_mode.media.media_browser
+    - field.field.media.acquia_dam_audio.field_acquiadam_asset_audio
+    - field.field.media.acquia_dam_audio.field_acquiadam_asset_descrip
+    - field.field.media.acquia_dam_audio.field_acquiadam_asset_id
+    - field.field.media.acquia_dam_audio.field_media_in_library
+    - media.type.acquia_dam_audio
+  module:
+    - path
+_core:
+  default_config_hash: k7ufzmAkWUJrQ5-EiaOOOjLXh-vvh0TsBgtL_Gh2obU
+id: media.acquia_dam_audio.media_browser
+targetEntityType: media
+bundle: acquia_dam_audio
+mode: media_browser
+content:
+  field_acquiadam_asset_id:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  revision_log_message:
+    type: string_textarea
+    weight: 25
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  field_acquiadam_asset_audio: true
+  field_acquiadam_asset_descrip: true
+  field_media_in_library: true
+  name: true
+  status: true
+  uid: true

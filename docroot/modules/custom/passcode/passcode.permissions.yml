@@ -1,0 +1,4 @@
+administer passcode configuration:
+  title: 'Administer passcodes configuration'
+  description: 'Optional description.'
+  restrict access: true

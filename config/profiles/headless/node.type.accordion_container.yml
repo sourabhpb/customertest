@@ -1,0 +1,18 @@
+uuid: bb307c04-0161-41a9-beec-42498035e540
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Accordion Container'
+type: accordion_container
+description: 'Contains information about any accordions in the pages'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

@@ -1,0 +1,84 @@
+uuid: 6ef962b3-a7c8-4d1c-a5bc-54f474f54de3
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.rich_text
+  module:
+    - ckeditor
+_core:
+  default_config_hash: 0bVELtfx9sXhjZ6s6W-dJo8SW-IR9jiEIEylzm-2Cro
+format: rich_text
+editor: ckeditor
+settings:
+  toolbar:
+    rows:
+      -
+        -
+          name: Formatting
+          items:
+            - Bold
+            - Italic
+            - Strike
+            - Underline
+            - Superscript
+            - Subscript
+            - '-'
+            - RemoveFormat
+        -
+          name: Alignment
+          items:
+            - JustifyLeft
+            - JustifyCenter
+            - JustifyRight
+        -
+          name: Linking
+          items:
+            - EntityLink
+            - DrupalLink
+            - DrupalUnlink
+        -
+          name: Lists
+          items:
+            - BulletedList
+            - NumberedList
+        -
+          name: Media
+          items:
+            - Blockquote
+            - Table
+            - HorizontalRule
+            - media_browser
+            - node
+        -
+          name: 'Block Formatting'
+          items:
+            - Format
+            - Styles
+        -
+          name: Tools
+          items:
+            - ShowBlocks
+            - Source
+        -
+          name: Data
+          items:
+            - DrupalPlaceholder
+  plugins:
+    drupallink:
+      linkit_enabled: false
+      linkit_profile: ''
+    stylescombo:
+      styles: "span|Inline\r\nspan.nowrap|No Wrap\r\np.font-smaller|Font Smaller\r\np.font-larger|Font Larger\r\np.mb-0.font-smaller|Font Smaller MB-0\r\np.mb-0|Margin Bottom 0"
+    drupalplaceholder:
+      style: '{{ }}'
+      preselected: preselected
+      tokens: "user.firstName|First Name\r\nuser.lastName|Last Name\r\nuser.wwId|WWID\r\nuser.country|Country\r\nuser.emailAddress|Email\r\nelection.choice|Election Choice\r\nelection.time|Election Time\r\nconfig.windowEndDate|Window End"
+image_upload:
+  status: true
+  scheme: public
+  directory: inline-images
+  max_size: ''
+  max_dimensions:
+    width: null
+    height: null

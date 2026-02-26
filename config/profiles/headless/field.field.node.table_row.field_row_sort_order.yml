@@ -1,0 +1,23 @@
+uuid: 8076e583-e948-4a5b-a405-32f3fbf803c3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_row_sort_order
+    - node.type.table_row
+id: node.table_row.field_row_sort_order
+field_name: field_row_sort_order
+entity_type: node
+bundle: table_row
+label: 'Row Sort Order'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

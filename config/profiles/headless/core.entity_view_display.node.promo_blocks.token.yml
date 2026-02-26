@@ -1,0 +1,100 @@
+uuid: 3aa906d6-ce20-4cda-83ad-2fcf3b8b6280
+langcode: en
+status: false
+dependencies:
+  config:
+    - core.entity_view_mode.node.token
+    - field.field.node.promo_blocks.field_card_type
+    - field.field.node.promo_blocks.field_client
+    - field.field.node.promo_blocks.field_disclaimer_text
+    - field.field.node.promo_blocks.field_dollar_amount
+    - field.field.node.promo_blocks.field_end_date
+    - field.field.node.promo_blocks.field_is_searchable
+    - field.field.node.promo_blocks.field_page_id
+    - field.field.node.promo_blocks.field_promo_block_unique_id
+    - field.field.node.promo_blocks.field_promo_image_alt_text
+    - field.field.node.promo_blocks.field_promo_image_widen_link
+    - field.field.node.promo_blocks.field_promo_image_widen_link_cla
+    - field.field.node.promo_blocks.field_promo_image_widen_link_rel
+    - field.field.node.promo_blocks.field_promo_image_widen_link_tar
+    - field.field.node.promo_blocks.field_promo_link
+    - field.field.node.promo_blocks.field_promo_link_aria_label
+    - field.field.node.promo_blocks.field_promo_link_class
+    - field.field.node.promo_blocks.field_promo_link_rel
+    - field.field.node.promo_blocks.field_promo_link_target
+    - field.field.node.promo_blocks.field_promo_text
+    - field.field.node.promo_blocks.field_promo_title
+    - field.field.node.promo_blocks.field_promo_title_tool_tip
+    - field.field.node.promo_blocks.field_sort_order
+    - field.field.node.promo_blocks.field_start_date
+    - field.field.node.promo_blocks.field_tags
+    - field.field.node.promo_blocks.field_validation_text
+    - node.type.promo_blocks
+  module:
+    - link
+    - text
+    - user
+id: node.promo_blocks.token
+targetEntityType: node
+bundle: promo_blocks
+mode: token
+content:
+  field_dollar_amount:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_promo_link:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_promo_text:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_promo_title:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  content_moderation_control: true
+  field_card_type: true
+  field_client: true
+  field_disclaimer_text: true
+  field_end_date: true
+  field_is_searchable: true
+  field_page_id: true
+  field_promo_block_unique_id: true
+  field_promo_image_alt_text: true
+  field_promo_image_widen_link: true
+  field_promo_image_widen_link_cla: true
+  field_promo_image_widen_link_rel: true
+  field_promo_image_widen_link_tar: true
+  field_promo_link_aria_label: true
+  field_promo_link_class: true
+  field_promo_link_rel: true
+  field_promo_link_target: true
+  field_promo_title_tool_tip: true
+  field_sort_order: true
+  field_start_date: true
+  field_tags: true
+  field_validation_text: true
+  langcode: true
+  links: true
+  search_api_excerpt: true

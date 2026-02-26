@@ -1,0 +1,22 @@
+uuid: 8ac76496-ccd6-499c-955f-4db9ea44717d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.status
+field_name: status
+entity_type: node
+bundle: conditional_text_blocks
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

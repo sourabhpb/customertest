@@ -1,0 +1,19 @@
+uuid: a1815888-5c66-4caf-9920-bf78d045cd5b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_row_unique_id
+    - node.type.table_row
+id: node.table_row.field_row_unique_id
+field_name: field_row_unique_id
+entity_type: node
+bundle: table_row
+label: 'Row Unique Id'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

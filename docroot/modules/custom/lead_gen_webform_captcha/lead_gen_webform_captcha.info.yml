@@ -1,0 +1,5 @@
+name: Lead Gen Webform Captcha Alter
+type: module
+description: Lead Gen Webform Captcha Alter for Fidelity Digital Assets
+package: Custom
+core_version_requirement: ^9 || ^10

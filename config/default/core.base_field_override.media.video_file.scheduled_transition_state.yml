@@ -1,0 +1,18 @@
+uuid: f03d3ec9-67f3-4672-a94d-347c46e6ea7f
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.video_file
+id: media.video_file.scheduled_transition_state
+field_name: scheduled_transition_state
+entity_type: media
+bundle: video_file
+label: 'Scheduled transition state'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

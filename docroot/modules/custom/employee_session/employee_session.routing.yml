@@ -1,0 +1,7 @@
+employee.session_settings_form:
+  path: 'admin/config/emp_session_settings'
+  defaults:
+    _form: '\Drupal\employee_session\Form\EmpSettingsForm'
+    _title: 'Employee Session Settings'
+  requirements:
+    _permission: 'administer site configuration'

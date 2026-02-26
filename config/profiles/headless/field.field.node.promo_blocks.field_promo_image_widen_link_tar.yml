@@ -1,0 +1,21 @@
+uuid: bca49012-0708-4dd1-843d-2ec5bcd8dd84
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_image_widen_link_tar
+    - node.type.promo_blocks
+  module:
+    - options
+id: node.promo_blocks.field_promo_image_widen_link_tar
+field_name: field_promo_image_widen_link_tar
+entity_type: node
+bundle: promo_blocks
+label: 'Promo Image Widen Link Target'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

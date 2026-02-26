@@ -1,0 +1,4 @@
+netbenefits_sso.configuration:
+  title: NetBenefits SSO Settings
+  route_name: netbenefits_sso.configuration
+  base_route: netbenefits_sso.configuration

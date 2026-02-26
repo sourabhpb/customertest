@@ -1,0 +1,20 @@
+uuid: bbf51f78-97a2-494a-be56-935ad7446ac5
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_asset
+  module:
+    - datetime
+id: media.acquia_dam_asset.scheduled_transition_date
+field_name: scheduled_transition_date
+entity_type: media
+bundle: acquia_dam_asset
+label: 'Scheduled transition date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

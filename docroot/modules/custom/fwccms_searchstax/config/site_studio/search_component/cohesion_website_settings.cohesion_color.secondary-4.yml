@@ -1,0 +1,28 @@
+uuid: 8b6e24c4-3f9e-44c5-8205-96e5c7688894
+langcode: en
+status: true
+dependencies: {  }
+label: 'Secondary 4'
+id: secondary-4
+json_values: |
+  {
+      "link": true,
+      "name": "Secondary 4",
+      "uid": "secondary-4",
+      "class": ".coh-color-secondary-4",
+      "variable": "$coh-color-secondary-4",
+      "value": {
+          "value": {
+              "hex": "#ff9998",
+              "rgba": "rgba(255, 153, 152, 1)"
+          }
+      },
+      "wysiwyg": false,
+      "inuse": true
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+weight: 31

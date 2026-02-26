@@ -1,0 +1,9 @@
+uuid: dc4b1580-ff13-4ecd-ac1c-6fc4164846d3
+langcode: en
+status: true
+dependencies: {  }
+name: Pages
+vid: page_ids
+description: 'Tag the content related to pages'
+weight: 0
+new_revision: false

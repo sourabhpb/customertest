@@ -1,0 +1,19 @@
+uuid: 6a8301ee-fbf5-45fd-b658-1743ab0ed1e3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_unique_id
+    - node.type.live_session
+id: node.live_session.field_event_unique_id
+field_name: field_event_unique_id
+entity_type: node
+bundle: live_session
+label: 'Event Unique Id'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

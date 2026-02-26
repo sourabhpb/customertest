@@ -1,0 +1,21 @@
+uuid: 4826021b-a010-4111-959f-1e16dd48744b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_content_blocks_computed
+    - node.type.basic_page
+  module:
+    - computed_field
+id: node.basic_page.field_content_blocks_computed
+field_name: field_content_blocks_computed
+entity_type: node
+bundle: basic_page
+label: 'Content Blocks Computed'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: computed_string_long

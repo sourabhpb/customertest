@@ -1,0 +1,4 @@
+trs_sso.configuration:
+  title: API Settings
+  route_name: trs_sso.configuration
+  base_route: trs_sso.configuration

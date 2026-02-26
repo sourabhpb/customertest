@@ -1,0 +1,19 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+    weight: 0
+    enabled: false
+    menu_options: {  }
+name: Stocks
+type: stocks
+description: 'Content type for stock information'
+help: null
+new_revision: false
+preview_mode: 0
+display_submitted: false

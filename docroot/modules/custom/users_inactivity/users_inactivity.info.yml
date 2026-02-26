@@ -1,0 +1,6 @@
+name: User Inactivity Mail
+type: module
+description: This Module is Used for to track User Last Access and Send Warning Email.
+core_version_requirement: ^8.8 || ^9 || ^10
+package: Custom
+configure: users_inactivity.email_messsage

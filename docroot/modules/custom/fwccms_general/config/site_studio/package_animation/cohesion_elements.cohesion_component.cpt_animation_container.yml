@@ -1,0 +1,629 @@
+uuid: d540a910-47ad-435f-9864-4bfc598d7682
+langcode: en
+status: true
+dependencies:
+  config:
+    - cohesion_custom_styles.cohesion_custom_style.8d7f46e7
+    - cohesion_custom_styles.cohesion_custom_style.e00d1ecc
+    - cohesion_elements.cohesion_component_category.cpt_cat_fidelity
+label: 'Animation Container '
+id: cpt_animation_container
+json_values: |
+  {
+      "canvas": [
+          {
+              "type": "container",
+              "uid": "container",
+              "title": "Container",
+              "status": {
+                  "collapsed": false
+              },
+              "uuid": "884f1a99-81c6-4838-bee5-ac47864367ea",
+              "parentUid": "root",
+              "children": [
+                  {
+                      "type": "item",
+                      "uid": "component-drop-zone-placeholder",
+                      "title": "Component drop zone",
+                      "status": {
+                          "collapsed": true
+                      },
+                      "uuid": "f3e93fcc-1323-4373-ad06-a56fad153b72",
+                      "parentUid": "container",
+                      "children": []
+                  }
+              ]
+          }
+      ],
+      "componentForm": [
+          {
+              "type": "form-container",
+              "uid": "form-tab-container",
+              "title": "Tab container",
+              "status": {
+                  "collapsed": false
+              },
+              "options": {
+                  "formBuilder": true
+              },
+              "iconColor": "formLayout",
+              "uuid": "823e470d-2a1d-44c0-983b-b0c72ac181ec",
+              "parentUid": "root",
+              "children": [
+                  {
+                      "type": "form-container",
+                      "uid": "form-tab-item",
+                      "title": "Tab item",
+                      "status": {
+                          "collapsed": false
+                      },
+                      "options": {
+                          "formBuilder": true
+                      },
+                      "iconColor": "formLayout",
+                      "uuid": "3b59213a-8a38-4f68-a631-65805b1d6a84",
+                      "parentUid": "form-tab-container",
+                      "children": [
+                          {
+                              "type": "form-field",
+                              "uid": "form-select",
+                              "title": "Select",
+                              "translate": false,
+                              "status": {
+                                  "collapsed": false
+                              },
+                              "iconColor": "formField",
+                              "uuid": "8dc81da0-bb7b-43ce-aa15-75cad22f18c3",
+                              "parentUid": "form-tab-item",
+                              "children": []
+                          },
+                          {
+                              "type": "form-field",
+                              "uid": "form-select",
+                              "title": "Select",
+                              "translate": false,
+                              "status": {
+                                  "collapsed": false
+                              },
+                              "iconColor": "formField",
+                              "uuid": "67b0a99e-3840-4e4d-a4e4-308b47b73dae",
+                              "parentUid": "form-tab-item",
+                              "children": []
+                          },
+                          {
+                              "type": "form-field",
+                              "uid": "form-select",
+                              "title": "Select",
+                              "translate": false,
+                              "status": {
+                                  "collapsed": false
+                              },
+                              "iconColor": "formField",
+                              "uuid": "315543e7-7847-4336-bdcc-64cfacaa3792",
+                              "parentUid": "form-tab-item",
+                              "children": []
+                          },
+                          {
+                              "type": "form-field",
+                              "uid": "form-select",
+                              "title": "Select",
+                              "translate": false,
+                              "status": {
+                                  "collapsed": false
+                              },
+                              "iconColor": "formField",
+                              "uuid": "e199284b-a4c0-4520-a3f2-da646dfd1b79",
+                              "parentUid": "form-tab-item",
+                              "children": []
+                          }
+                      ]
+                  },
+                  {
+                      "type": "form-container",
+                      "uid": "form-tab-item",
+                      "title": "Tab item",
+                      "status": {
+                          "collapsed": false
+                      },
+                      "options": {
+                          "formBuilder": true
+                      },
+                      "iconColor": "formLayout",
+                      "uuid": "c74f17e9-6d05-4277-9a8d-5ee6a075903e",
+                      "parentUid": "form-tab-container",
+                      "children": [
+                          {
+                              "type": "form-field",
+                              "uid": "form-colorpicker",
+                              "title": "Color picker",
+                              "status": {
+                                  "collapsed": false
+                              },
+                              "uuid": "0396a6e4-84f2-4052-8875-811978ad49bf",
+                              "parentUid": "form-tab-item",
+                              "children": []
+                          }
+                      ]
+                  },
+                  {
+                      "type": "form-container",
+                      "uid": "form-tab-item",
+                      "title": "Tab item",
+                      "status": {
+                          "collapsed": false
+                      },
+                      "options": {
+                          "formBuilder": true
+                      },
+                      "iconColor": "formLayout",
+                      "uuid": "3e983171-a6b9-4209-9340-da55ca5f5908",
+                      "parentUid": "form-tab-container",
+                      "children": [
+                          {
+                              "type": "form-help",
+                              "uid": "form-helptext",
+                              "title": "Help text",
+                              "status": {
+                                  "collapsed": false
+                              },
+                              "iconColor": "formHelp",
+                              "uuid": "a053c8eb-9f6b-4c65-b062-a3d8fbe5b528",
+                              "parentUid": "form-tab-item",
+                              "children": []
+                          }
+                      ]
+                  }
+              ]
+          }
+      ],
+      "mapper": {
+          "884f1a99-81c6-4838-bee5-ac47864367ea": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "container-settings",
+                          "children": [
+                              {
+                                  "formKey": "container-width",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "width",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "common-link-animation",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "animationType",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "common-link-modifier",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "modifierType",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "container-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": [],
+                  "title": "Default"
+              },
+              "markup": {
+                  "formDefinition": [
+                      {
+                          "formKey": "tab-markup-classes-and-ids",
+                          "children": [
+                              {
+                                  "formKey": "tab-markup-add-classes",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "classes",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "title": "Default",
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              },
+              "styles": {
+                  "formDefinition": [
+                      {
+                          "formKey": "background",
+                          "children": [
+                              {
+                                  "formKey": "background-color",
+                                  "activeFields": [
+                                      {
+                                          "name": "background-color",
+                                          "active": true
+                                      }
+                                  ],
+                                  "breakpoints": [
+                                      {
+                                          "name": "lg"
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "title": "Default",
+                  "selectorType": "topLevel",
+                  "items": []
+              },
+              "animateonview": {
+                  "formDefinition": [
+                      {
+                          "formKey": "tab-animateonview-animation",
+                          "children": [
+                              {
+                                  "formKey": "tab-animateonview-animation-attributes",
+                                  "activeFields": [
+                                      {
+                                          "name": "animationAttributes",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "title": "Default",
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              }
+          },
+          "f3e93fcc-1323-4373-ad06-a56fad153b72": {},
+          "0396a6e4-84f2-4052-8875-811978ad49bf": {},
+          "c74f17e9-6d05-4277-9a8d-5ee6a075903e": {},
+          "3b59213a-8a38-4f68-a631-65805b1d6a84": {},
+          "67b0a99e-3840-4e4d-a4e4-308b47b73dae": {},
+          "315543e7-7847-4336-bdcc-64cfacaa3792": {},
+          "e199284b-a4c0-4520-a3f2-da646dfd1b79": {},
+          "8dc81da0-bb7b-43ce-aa15-75cad22f18c3": {},
+          "3e983171-a6b9-4209-9340-da55ca5f5908": {},
+          "a053c8eb-9f6b-4c65-b062-a3d8fbe5b528": {}
+      },
+      "model": {
+          "884f1a99-81c6-4838-bee5-ac47864367ea": {
+              "settings": {
+                  "width": "fluid",
+                  "title": "Container",
+                  "customStyle": [
+                      {
+                          "customStyle": "[field.8dc81da0-bb7b-43ce-aa15-75cad22f18c3]"
+                      }
+                  ]
+              },
+              "markup": {
+                  "classes": ""
+              },
+              "styles": {
+                  "settings": {
+                      "class": "Default"
+                  },
+                  "styles": {
+                      "xs": {
+                          "position": {},
+                          "top": {},
+                          "margin": {
+                              "margin-top": {},
+                              "margin-bottom": {},
+                              "margin-left": {},
+                              "margin-right": {}
+                          },
+                          "transform": {
+                              "transformScaleX": {}
+                          },
+                          "background-color": {},
+                          "border-radius": {
+                              "value": ""
+                          },
+                          "border-top-left-radius": {},
+                          "border-top-right-radius": {}
+                      },
+                      "lg": {
+                          "margin": {
+                              "margin-top": {},
+                              "margin-bottom": {},
+                              "margin-left": {},
+                              "margin-right": {}
+                          },
+                          "position": {},
+                          "top": {},
+                          "border-top-left-radius": {},
+                          "border-top-right-radius": {},
+                          "transform": {
+                              "transformScaleX": {}
+                          },
+                          "background-color": {
+                              "value": "[field.0396a6e4-84f2-4052-8875-811978ad49bf]"
+                          }
+                      }
+                  }
+              },
+              "animateonview": {
+                  "group": "[field.e199284b-a4c0-4520-a3f2-da646dfd1b79]",
+                  "duration": 1000,
+                  "delay": 1000,
+                  "offset": null,
+                  "animation": "[field.315543e7-7847-4336-bdcc-64cfacaa3792][field.e199284b-a4c0-4520-a3f2-da646dfd1b79]"
+              }
+          },
+          "f3e93fcc-1323-4373-ad06-a56fad153b72": {
+              "settings": {
+                  "dropzoneHideSelector": ""
+              }
+          },
+          "823e470d-2a1d-44c0-983b-b0c72ac181ec": {
+              "settings": {
+                  "type": "cohTabContainer",
+                  "title": "Tab container",
+                  "responsiveMode": true
+              }
+          },
+          "3b59213a-8a38-4f68-a631-65805b1d6a84": {
+              "settings": {
+                  "type": "cohTabItem",
+                  "title": "Animation Settings",
+                  "breakpointIcon": ""
+              }
+          },
+          "8dc81da0-bb7b-43ce-aa15-75cad22f18c3": {
+              "settings": {
+                  "type": "cohSelect",
+                  "title": "Animated container type",
+                  "selectType": "custom",
+                  "machineName": "container-type",
+                  "options": [
+                      {
+                          "label": "Stack Container",
+                          "value": "coh-style-stack-container"
+                      },
+                      {
+                          "label": "Animated Stack Card",
+                          "value": "coh-style-stack-card"
+                      },
+                      {
+                          "label": "Animated card",
+                          "value": "coh-style-animated-card"
+                      }
+                  ],
+                  "tooltipPlacement": "auto right",
+                  "translate": true
+              },
+              "model": {
+                  "value": ""
+              }
+          },
+          "67b0a99e-3840-4e4d-a4e4-308b47b73dae": {
+              "settings": {
+                  "type": "cohSelect",
+                  "title": "Animation type",
+                  "selectType": "custom",
+                  "machineName": "animation-type",
+                  "options": [
+                      {
+                          "label": "None",
+                          "value": "None"
+                      },
+                      {
+                          "label": "Slide entrances",
+                          "value": "SlidingEntrances"
+                      },
+                      {
+                          "label": "Fading entrances",
+                          "value": "FadingEntrances"
+                      }
+                  ],
+                  "tooltipPlacement": "auto right",
+                  "translate": true,
+                  "showCondition": "[field.8dc81da0-bb7b-43ce-aa15-75cad22f18c3]=='coh-style-stack-card' OR [field.8dc81da0-bb7b-43ce-aa15-75cad22f18c3]=='coh-style-animated-card'"
+              },
+              "model": {
+                  "value": "None"
+              }
+          },
+          "315543e7-7847-4336-bdcc-64cfacaa3792": {
+              "settings": {
+                  "type": "cohSelect",
+                  "title": "Sliding animations",
+                  "selectType": "custom",
+                  "machineName": "sliding-animations",
+                  "options": [
+                      {
+                          "label": "Slide in up",
+                          "value": "slideInUp"
+                      },
+                      {
+                          "label": "Slide in down",
+                          "value": "slideInDown"
+                      }
+                  ],
+                  "tooltipPlacement": "auto right",
+                  "translate": true,
+                  "showCondition": "[field.67b0a99e-3840-4e4d-a4e4-308b47b73dae]=='SlidingEntrances'"
+              },
+              "model": {
+                  "value": ""
+              }
+          },
+          "e199284b-a4c0-4520-a3f2-da646dfd1b79": {
+              "settings": {
+                  "type": "cohSelect",
+                  "title": "Fading animations",
+                  "selectType": "custom",
+                  "machineName": "fading-animations",
+                  "options": [
+                      {
+                          "label": "Fade in",
+                          "value": "fadeIn"
+                      },
+                      {
+                          "label": "Fade in up",
+                          "value": "fadeInUp"
+                      },
+                      {
+                          "label": "Fade in down",
+                          "value": "fadeInDown"
+                      }
+                  ],
+                  "tooltipPlacement": "auto right",
+                  "translate": true,
+                  "showCondition": "[field.67b0a99e-3840-4e4d-a4e4-308b47b73dae]=='FadingEntrances'"
+              },
+              "model": {
+                  "value": ""
+              }
+          },
+          "c74f17e9-6d05-4277-9a8d-5ee6a075903e": {
+              "settings": {
+                  "type": "cohTabItem",
+                  "title": "Appearance",
+                  "breakpointIcon": ""
+              }
+          },
+          "0396a6e4-84f2-4052-8875-811978ad49bf": {
+              "settings": {
+                  "type": "cohColourPickerOpener",
+                  "title": "Background Color",
+                  "colourPickerOptions": {
+                      "flat": true,
+                      "showOnly": ""
+                  },
+                  "schema": {
+                      "type": "object"
+                  },
+                  "machineName": "background-color",
+                  "restrictBy": "none",
+                  "tooltipPlacement": "auto right"
+              }
+          },
+          "3e983171-a6b9-4209-9340-da55ca5f5908": {
+              "settings": {
+                  "type": "cohTabItem",
+                  "title": "Help",
+                  "breakpointIcon": ""
+              }
+          },
+          "a053c8eb-9f6b-4c65-b062-a3d8fbe5b528": {
+              "settings": {
+                  "title": "Help text",
+                  "type": "cohHelpText",
+                  "options": {
+                      "showClose": false,
+                      "helpType": "help",
+                      "helpText": "# Animated container type\n- Stack container: if you want to use stack cards which are animated cards that stick right below the previous stack card's title, these need to go into a \"Stack card container\". Use this option to set this component in stack card container mode.\n- Stack card: Sets the component into stack card container mode. These need to be added inside a \"stack container\".\n- Animated card: Allows for individual sliding and fading animations without stacking."
+                  }
+              }
+          }
+      },
+      "previewModel": {
+          "884f1a99-81c6-4838-bee5-ac47864367ea": {
+              "styles": {
+                  "styles": {
+                      "xs": {
+                          "margin": {
+                              "margin-top": {},
+                              "margin-bottom": {},
+                              "margin-left": {},
+                              "margin-right": {}
+                          },
+                          "position": {},
+                          "top": {},
+                          "transform": {
+                              "transformScaleX": {}
+                          },
+                          "border-top-left-radius": {},
+                          "border-top-right-radius": {}
+                      }
+                  }
+              },
+              "animateonview": {
+                  "group": "FadingEntrances"
+              },
+              "settings": {
+                  "customStyle": [
+                      {
+                          "customStyle": "coh-style-stack-card"
+                      }
+                  ]
+              }
+          },
+          "0396a6e4-84f2-4052-8875-811978ad49bf": {},
+          "c74f17e9-6d05-4277-9a8d-5ee6a075903e": {},
+          "3b59213a-8a38-4f68-a631-65805b1d6a84": {},
+          "67b0a99e-3840-4e4d-a4e4-308b47b73dae": {},
+          "315543e7-7847-4336-bdcc-64cfacaa3792": {},
+          "e199284b-a4c0-4520-a3f2-da646dfd1b79": {},
+          "8dc81da0-bb7b-43ce-aa15-75cad22f18c3": {},
+          "3e983171-a6b9-4209-9340-da55ca5f5908": {},
+          "a053c8eb-9f6b-4c65-b062-a3d8fbe5b528": {}
+      },
+      "variableFields": {
+          "884f1a99-81c6-4838-bee5-ac47864367ea": [
+              "animateonview.group",
+              "animateonview.animation",
+              "styles.styles.lg.background-color.value",
+              "settings.customStyle.0.customStyle"
+          ],
+          "0396a6e4-84f2-4052-8875-811978ad49bf": [],
+          "c74f17e9-6d05-4277-9a8d-5ee6a075903e": [],
+          "3b59213a-8a38-4f68-a631-65805b1d6a84": [],
+          "67b0a99e-3840-4e4d-a4e4-308b47b73dae": [],
+          "315543e7-7847-4336-bdcc-64cfacaa3792": [],
+          "e199284b-a4c0-4520-a3f2-da646dfd1b79": [],
+          "8dc81da0-bb7b-43ce-aa15-75cad22f18c3": [],
+          "3e983171-a6b9-4209-9340-da55ca5f5908": [],
+          "a053c8eb-9f6b-4c65-b062-a3d8fbe5b528": []
+      },
+      "disabledNodes": [],
+      "meta": {}
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+category: cpt_cat_fidelity
+tag: {  }
+preview_image: ''
+has_quick_edit: null
+entity_type_access: {  }
+bundle_access: {  }
+twig_template: component--cohesion-cpt-stack-animation-card
+weight: 0

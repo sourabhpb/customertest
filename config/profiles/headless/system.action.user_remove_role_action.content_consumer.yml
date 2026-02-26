@@ -1,0 +1,14 @@
+uuid: 057fcecb-d80f-45fd-85aa-2f55a4862314
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.content_consumer
+  module:
+    - user
+id: user_remove_role_action.content_consumer
+label: 'Remove the Content Consumer role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: content_consumer

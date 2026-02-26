@@ -1,0 +1,9 @@
+uuid: 75544973-1e63-4fa9-8f9e-5dd1073a9033
+langcode: en
+status: true
+dependencies: {  }
+name: Client
+vid: client
+description: 'Tag the pages related to Client'
+weight: 0
+new_revision: false

@@ -1,0 +1,36 @@
+uuid: 66334b28-9e17-403f-a57b-1da77894277a
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.conditional_text_blocks.field_client
+    - field.field.node.conditional_text_blocks.field_conditional_text
+    - field.field.node.conditional_text_blocks.field_is_searchable
+    - field.field.node.conditional_text_blocks.field_page_id
+    - field.field.node.conditional_text_blocks.field_tags
+    - field.field.node.conditional_text_blocks.field_text_block_id
+    - field.field.node.conditional_text_blocks.field_text_block_sort_order
+    - node.type.conditional_text_blocks
+  module:
+    - user
+id: node.conditional_text_blocks.teaser
+targetEntityType: node
+bundle: conditional_text_blocks
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_client: true
+  field_conditional_text: true
+  field_is_searchable: true
+  field_page_id: true
+  field_tags: true
+  field_text_block_id: true
+  field_text_block_sort_order: true
+  langcode: true
+  search_api_excerpt: true

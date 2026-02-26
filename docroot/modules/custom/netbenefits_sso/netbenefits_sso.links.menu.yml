@@ -1,0 +1,5 @@
+trs_sso.configuration:
+  title: NetBenefits SSO
+  description: 'Configure NetBenefits SSO settings.'
+  route_name: netbenefits_sso.configuration
+  parent: system.admin_config_services

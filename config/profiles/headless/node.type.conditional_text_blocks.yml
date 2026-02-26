@@ -1,0 +1,18 @@
+uuid: b44355a2-163c-4da9-b344-29f1c51312d2
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Conditional Text Blocks'
+type: conditional_text_blocks
+description: 'Text Blocks that will be displayed conditionally.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

@@ -1,0 +1,20 @@
+uuid: 37f205ff-67e1-455d-9374-4e5f8fccb5a4
+langcode: en
+status: true
+dependencies:
+  module:
+    - media_acquiadam
+_core:
+  default_config_hash: vnyMC_BcoVu-CE7hGW85rBVnWAlzU4yzGfelaqJodpg
+id: acquia_dam_image
+label: 'Acquia DAM Image'
+description: 'An image asset hosted on Acquia DAM.'
+source: acquiadam_asset
+queue_thumbnail_downloads: false
+new_revision: false
+source_configuration:
+  source_field: field_acquiadam_asset_id
+field_map:
+  description: field_acquiadam_asset_descrip
+  file: field_acquiadam_asset_image
+  filename: name

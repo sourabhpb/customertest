@@ -1,0 +1,38 @@
+uuid: 2b2447c8-d6b7-4cbc-a11c-74d528685f73
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.rich_text
+    - node.type.table
+    - workflows.workflow.editorial
+  module:
+    - content_moderation
+    - contextual
+    - field_permissions
+    - filter
+    - moderation_sidebar
+    - node
+    - path
+    - quickedit
+    - toolbar
+id: table_creator
+label: 'Table creator'
+weight: 20
+is_admin: false
+permissions:
+  - 'access contextual links'
+  - 'access in-place editing'
+  - 'access toolbar'
+  - 'create table content'
+  - 'create url aliases'
+  - 'edit own table content'
+  - 'use editorial transition create_new_draft'
+  - 'use editorial transition review'
+  - 'use moderation sidebar'
+  - 'use text format rich_text'
+  - 'view any unpublished content'
+  - 'view field_text_block_sort_order'
+  - 'view latest version'
+  - 'view own unpublished content'
+  - 'view table revisions'

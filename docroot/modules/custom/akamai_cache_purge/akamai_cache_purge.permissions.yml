@@ -1,0 +1,9 @@
+administer akamai settings:
+  title: 'Administer akamai settings'
+  description: 'Gives ability to add/update host, access token, client id, client secret and cpcode'
+  restrict access: true
+
+purge akamai cache by cp code:
+  title: 'Purge akamai cache'
+  description: 'Gives ability to purge akamai cache bu cpcode'
+  restrict access: true

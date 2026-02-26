@@ -1,0 +1,119 @@
+<?php
+
+/**
+ * @file
+ * Contains preprocess functions for the FWCCMS GeoIP module.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_page_top().
+ */
+function fwccms_geoip_page_top(array &$page_top) {
+  $config = \Drupal::config('fwccms_geoip.settings');
+
+  // Only show debug message if debug mode is enabled.
+  if (!$config->get('debug_mode')) {
+    return;
+  }
+
+  /** @var \Drupal\fwccms_geoip\GeoipLanguageResolver $resolver */
+  $resolver = \Drupal::service('fwccms_geoip.language_resolver');
+  $language_manager = \Drupal::languageManager();
+  $current_user = \Drupal::currentUser();
+
+  $country_code = $resolver->getCountryCode();
+  $resolved_language = $resolver->resolveLanguage($country_code);
+  $current_language = $language_manager->getCurrentLanguage()->getId();
+  $current_language_name = $language_manager->getCurrentLanguage()->getName();
+
+  // Get the header name for display.
+  $header_name = $config->get('geoip_header') ?: 'X-Geo-Country';
+
+  // Build debug message.
+  $message_parts = [];
+
+  if ($country_code) {
+    $message_parts[] = t('<strong>Detected Country:</strong> @country', ['@country' => $country_code]);
+  }
+  else {
+    $message_parts[] = t('<strong>Detected Country:</strong> None (Header: @header)', ['@header' => $header_name]);
+  }
+
+  $message_parts[] = t('<strong>Resolved Language:</strong> @lang', ['@lang' => $resolved_language]);
+  $message_parts[] = t('<strong>Current Language:</strong> @lang (@name)', [
+    '@lang' => $current_language,
+    '@name' => $current_language_name,
+  ]);
+
+  // Add warning if resolved and current don't match.
+  $status = 'warning';
+  if ($resolved_language !== $current_language) {
+    $message_parts[] = t('<em>⚠️ Language mismatch detected!</em>');
+    $status = 'error';
+  }
+
+  // Add settings link if user has permission.
+  $settings_link = '';
+  if ($current_user->hasPermission('administer site configuration')) {
+    $url = Url::fromRoute('fwccms_geoip.settings');
+    $settings_link = ' <a href="' . $url->toString() . '" style="color: #0073aa; text-decoration: underline;">' . t('Disable GeoIP Debug Mode') . '</a>';
+  }
+
+  $page_top['fwccms_geoip_debug'] = [
+    '#type' => 'container',
+    '#attributes' => [
+      'class' => ['fwccms-geoip-debug-banner'],
+      'style' => 'background: #fff3cd; border: 2px solid #ffc107; padding: 15px; margin: 10px; border-radius: 4px;',
+    ],
+    'message' => [
+      '#markup' => '<div style="font-family: monospace;">' .
+      '<strong>🔍 GeoIP Debug Mode:</strong> ' .
+      implode(' | ', $message_parts) .
+      $settings_link .
+      '</div>',
+    ],
+    '#weight' => -1000,
+  ];
+
+  // Build Drupal message with settings link.
+  $drupal_message = t('GeoIP Debug: Country=@country | Resolved=@resolved | Current=@current (@name)', [
+    '@country' => $country_code ?: 'None',
+    '@resolved' => $resolved_language,
+    '@current' => $current_language,
+    '@name' => $current_language_name,
+  ]);
+
+  if ($current_user->hasPermission('administer site configuration')) {
+    $url = Url::fromRoute('fwccms_geoip.settings');
+    $link = \Drupal::service('link_generator')->generate(
+      t('Disable GeoIP Debug Mode'),
+      $url
+    );
+    $drupal_message = t('@message | @link', [
+      '@message' => $drupal_message,
+      '@link' => $link,
+    ]);
+  }
+
+  // Also add as a Drupal message for better visibility.
+  \Drupal::messenger()->addMessage(
+    $drupal_message,
+    $status
+  );
+}
+
+/**
+ * Implements hook_help().
+ */
+function fwccms_geoip_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.fwccms_geoip':
+      return '<p>' . t('Configure GeoIP-based language detection and mapping.') . '</p>';
+
+    case 'fwccms_geoip.settings':
+      return '<p>' . t('Configure how country codes from GeoIP headers are mapped to Drupal languages.') . '</p>';
+  }
+}

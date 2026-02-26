@@ -1,0 +1,14 @@
+diff --git a/src/Batch/ResaveBatch.php b/src/Batch/ResaveBatch.php
+--- a/src/Batch/ResaveBatch.php
++++ b/src/Batch/ResaveBatch.php
+@@ -22,6 +22,10 @@
+       $entity = $entity_manager->getStorage($bundle[0])->load($id);
+       if (!empty($entity) && $entity instanceof EntityInterface) {
+         $entity->save();
++        foreach ($entity->getTranslationLanguages() as $language) {
++          $translatedEntity = $entity->getTranslation($language->getId());
++          $translatedEntity->save();
++        }
+       }
+ 
+       $context['results'][] = $id;

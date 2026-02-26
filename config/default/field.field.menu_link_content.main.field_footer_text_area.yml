@@ -1,0 +1,21 @@
+uuid: 929d7979-2145-473f-8ef7-6e0e1fc95683
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.menu_link_content.field_footer_text_area
+    - system.menu.main
+  module:
+    - text
+id: menu_link_content.main.field_footer_text_area
+field_name: field_footer_text_area
+entity_type: menu_link_content
+bundle: main
+label: 'Footer Text Area'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

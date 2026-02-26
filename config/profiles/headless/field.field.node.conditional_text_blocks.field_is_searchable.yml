@@ -1,0 +1,23 @@
+uuid: d3d80d13-a9e1-451d-ab5b-05236dd004d1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_is_searchable
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.field_is_searchable
+field_name: field_is_searchable
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Is Searchable'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'True'
+  off_label: 'False'
+field_type: boolean

@@ -1,0 +1,21 @@
+uuid: f3c7d06d-a5b2-4b15-a024-bb224a115e06
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_disclaimer_text
+    - node.type.shared_content_blocks
+  module:
+    - text
+id: node.shared_content_blocks.field_disclaimer_text
+field_name: field_disclaimer_text
+entity_type: node
+bundle: shared_content_blocks
+label: 'Disclaimer Text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

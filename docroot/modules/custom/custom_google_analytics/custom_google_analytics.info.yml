@@ -1,0 +1,7 @@
+name: 'Custom Google Analytics'
+type: module
+description: 'This module is to customize GA tracking'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - google_analytics:google_analytics

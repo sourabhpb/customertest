@@ -1,0 +1,12 @@
+uuid: cd9944b7-5c7b-43f6-b33c-10a2ce672932
+langcode: en
+status: true
+dependencies: {  }
+id: groups
+label: Groups
+description: ''
+new_revision: true
+creator_membership: true
+creator_wizard: false
+creator_roles:
+  - groups-admin

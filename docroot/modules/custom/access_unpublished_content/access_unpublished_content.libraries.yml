@@ -1,0 +1,17 @@
+copytoclipboard:
+  version: VERSION
+  js:
+    js/copytoclipboard.js: {}
+  dependencies:
+    - core/jquery
+
+confirmform:
+  version: VERSION
+  css:
+    theme:
+      css/confirmform.css: {}
+  js:
+    js/confirmform.js: {}
+  dependencies:
+    - core/jquery
+    - core/once

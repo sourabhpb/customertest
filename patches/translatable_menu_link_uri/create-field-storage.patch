@@ -1,0 +1,41 @@
+diff --git a/translatable_menu_link_uri.install b/translatable_menu_link_uri.install
+new file mode 100644
+index 0000000..9b15621
+--- /dev/null
++++ b/translatable_menu_link_uri.install
+@@ -0,0 +1,35 @@
++<?php
++
++use Drupal\Core\Database\Database;
++
++/**
++ * @file
++ * Contains install, uninstall, and update procedures for the module.
++ */
++
++/**
++ * Creates the field storage for link_override.
++ */
++function translatable_menu_link_uri_update_9005() {
++  // Add Field Storage for Translated Link fields.
++  $field_manager = \Drupal::service('entity_field.manager');
++  $field_storage_manager = \Drupal::service('field_storage_definition.listener');
++  $definition = $field_manager->getFieldStorageDefinitions('menu_link_content')['link_override'];
++  $field_storage_manager->onFieldStorageDefinitionCreate($definition);
++}
++
++
++/**
++ * Implements hook_uninstall().
++ */
++function translatable_menu_link_uri_uninstall() {
++  // The module cannot be uninstalled if there are data in it.
++  $db = Database::getConnection();
++  $db->update('menu_link_content_data')
++    ->fields([
++      'link_override__uri' => NULL,
++      'link_override__title' => NULL,
++      'link_override__options' => NULL,
++      ])
++    ->execute();
++}

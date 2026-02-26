@@ -1,0 +1,21 @@
+uuid: 7787c7f9-80ac-46f7-8902-87959539a38c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_start_date
+    - node.type.shared_content_blocks
+  module:
+    - datetime
+id: node.shared_content_blocks.field_start_date
+field_name: field_start_date
+entity_type: node
+bundle: shared_content_blocks
+label: 'Start Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

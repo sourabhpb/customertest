@@ -1,0 +1,11 @@
+uuid: daf34c85-740f-4d0d-a041-516652675d5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.live_session
+id: node.live_session
+target_entity_type_id: node
+target_bundle: live_session
+default_langcode: site_default
+language_alterable: false

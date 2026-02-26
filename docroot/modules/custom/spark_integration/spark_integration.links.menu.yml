@@ -1,0 +1,10 @@
+spark_integration.settings:
+  title: Spark Integration Settings
+  description: 'Spark API configuration page to add/update api endpoint, tenant name, synthetic key'
+  route_name: spark_integration.settings_form
+  parent: system.admin_config_services
+spark_integration.settings_token_form:
+  title: Spark Token Settings
+  description: 'Spark API synthetic key expose as global token'
+  route_name: spark_integration.settings_token_form
+  parent: system.admin_config_services

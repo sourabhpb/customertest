@@ -1,0 +1,64 @@
+uuid: 97b97a9c-0a71-4c50-91e4-80814aad7950
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.shared_content_blocks.field_client
+    - field.field.node.shared_content_blocks.field_disclaimer_text
+    - field.field.node.shared_content_blocks.field_dollar_amount
+    - field.field.node.shared_content_blocks.field_end_date
+    - field.field.node.shared_content_blocks.field_is_searchable
+    - field.field.node.shared_content_blocks.field_promo_block_unique_id
+    - field.field.node.shared_content_blocks.field_promo_image_widen_link
+    - field.field.node.shared_content_blocks.field_promo_image_widen_link_cla
+    - field.field.node.shared_content_blocks.field_promo_image_widen_link_rel
+    - field.field.node.shared_content_blocks.field_promo_image_widen_link_tar
+    - field.field.node.shared_content_blocks.field_promo_link
+    - field.field.node.shared_content_blocks.field_promo_link_class
+    - field.field.node.shared_content_blocks.field_promo_link_rel
+    - field.field.node.shared_content_blocks.field_promo_link_target
+    - field.field.node.shared_content_blocks.field_promo_text
+    - field.field.node.shared_content_blocks.field_promo_title
+    - field.field.node.shared_content_blocks.field_promo_title_tool_tip
+    - field.field.node.shared_content_blocks.field_sort_order
+    - field.field.node.shared_content_blocks.field_start_date
+    - field.field.node.shared_content_blocks.field_tags
+    - field.field.node.shared_content_blocks.field_validation_text
+    - node.type.shared_content_blocks
+  module:
+    - user
+id: node.shared_content_blocks.teaser
+targetEntityType: node
+bundle: shared_content_blocks
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_client: true
+  field_disclaimer_text: true
+  field_dollar_amount: true
+  field_end_date: true
+  field_is_searchable: true
+  field_promo_block_unique_id: true
+  field_promo_image_widen_link: true
+  field_promo_image_widen_link_cla: true
+  field_promo_image_widen_link_rel: true
+  field_promo_image_widen_link_tar: true
+  field_promo_link: true
+  field_promo_link_class: true
+  field_promo_link_rel: true
+  field_promo_link_target: true
+  field_promo_text: true
+  field_promo_title: true
+  field_promo_title_tool_tip: true
+  field_sort_order: true
+  field_start_date: true
+  field_tags: true
+  field_validation_text: true
+  langcode: true
+  search_api_excerpt: true

@@ -1,0 +1,156 @@
+<?php
+
+/**
+ * @file
+ * The module file implements custom work for Adobe Analytics.
+ */
+
+use Drupal\node\NodeInterface;
+use Drupal\user\Entity\User;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\menu_link_content\Entity\MenuLinkContent;
+
+/**
+ * @file
+ * The Module file.
+ */
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Attaches JS and page-level Adobe analytics settings.
+ */
+function adobe_analytics_tracker_page_attachments(array &$attachments) {
+
+  // Read from the Adobe module config.
+  // If the config is set, the load the users and values.
+  $config = \Drupal::config('adobe_analytics.settings');
+  if (!empty($config->get('extra_variables'))) {
+    $analytics_config = array_column($config->get('extra_variables'), 'value', 'name');
+
+    // If the MID value is set in config pick from the value.
+    $mid_value = $analytics_config['mid'];
+    // If the MID value is NOT set in config get MID of logged in user.
+    if (empty($mid_value)) {
+      // Get current logged in user details for SSO user.
+      $account = \Drupal::currentUser();
+      if ($account->isAuthenticated()) {
+        $user = User::load($account->id());
+        if ($user && $user->hasField('field_unique_id')
+        && !$user->get('field_unique_id')->isEmpty()) {
+          $mid_value = (string) $user->get('field_unique_id')->value;
+        }
+      }
+    }
+
+    // Complete path to Adobe Analytics Javascript file.
+    $script_path = [
+      '#tag' => 'script',
+      '#attributes' => [
+        'src' => adobe_analytics_tracker_get_bootstrap_js($config),
+      ],
+    ];
+
+    // Generate the inline script for the Ensighten Bootstrap.
+    $script = [
+      '#tag' => 'script',
+      '#value' =>
+      'window.ensightenDataSurface = window.ensightenDataSurface || {};' .
+      'window.ensightenDataSurface.client = ' . json_encode($analytics_config['client']) . ';' .
+      'window.ensightenDataSurface.mid = ' . json_encode($mid_value) . ';' .
+      'window.ensightenDataSurface.plan = ' . json_encode($analytics_config['plan']) . ';' .
+      'window.ensightenDataSurface.external = ' . $analytics_config['external'] . ';',
+    ];
+
+    // Attach the Adobe JS file and script to <head>.
+    $attachments['#attached']['html_head'][] = [$script, 'aa_tracking_ensighten_ds'];
+    $attachments['#attached']['html_head'][] = [$script_path, 'aa_tracking_container_head'];
+  }
+
+  $tags = [];
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface) {
+    $field_name = 'field_analytics_tags';
+    if ($node->hasField($field_name) && !$node->get($field_name)->isEmpty()) {
+      $raw = $node->get($field_name)->value ?? '';
+      $tags = adobe_analytics_tracker_parse_pipe_kv($raw);
+    }
+  }
+  $attachments['#attached']['drupalSettings']['analyticsTags'] = $tags;
+  $attachments['#attached']['library'][] = 'adobe_analytics_tracker/analytics';
+}
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Attaches JS and page-level Adobe analytics settings.
+ */
+function adobe_analytics_tracker_parse_pipe_kv(string $raw): array {
+  $tags_value = [];
+  foreach (preg_split("/\r?\n/", $raw) as $line) {
+    $line = trim($line);
+    if ($line === '') {
+      continue;
+    }
+
+    $parts = explode('|', $line, 2);
+    if (count($parts) !== 2) {
+      continue;
+    }
+
+    $k = trim($parts[0]);
+    $v = trim($parts[1]);
+    if ($k !== '' && $v !== '') {
+      $tags_value[$k] = $v;
+    }
+  }
+  return $tags_value;
+}
+
+/**
+ * Implements hook_entity_presave().
+ *
+ * Attaches the custom attributes values in the menu link to item.
+ */
+function adobe_analytics_tracker_entity_presave(EntityInterface $entity) {
+  if ($entity instanceof MenuLinkContent) {
+    if ($entity->get('link')->first()) {
+      if ($entity->get('link')->first()) {
+        $link_items = $entity->get('link')->first();
+        $options = $link_items->get('options')->getValue();
+
+        // Check if the analytics_tags value is added to the menu.
+        if (!empty($options['attributes']['analytics_tags'])) {
+          $attributes = $options['attributes'];
+
+          // Call the helper function to generate array from the Tags values.
+          $attributes_data = adobe_analytics_tracker_parse_pipe_kv($attributes['analytics_tags']);
+          $attributes_json_data = json_encode($attributes_data);
+          $attributes['data-analytics-value'] = $attributes_json_data;
+
+          $options['attributes'] = $attributes;
+          $link_items->set('options', $options);
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Helper function to get the environment Space ID.
+ *
+ * @param object $config
+ *   The adobe analytics config object.
+ *
+ * @return string
+ *   The Ensighten bootstrap full JS link.
+ */
+function adobe_analytics_tracker_get_bootstrap_js($config) {
+  if (isset($_ENV['AH_SITE_ENVIRONMENT']) && !empty($config->get('js_file_location'))) {
+    $path = $config->get('js_file_location');
+  }
+  else {
+    $path = 'https://dmt.fidelity.com/nbdev/meas/';
+  }
+  return $path;
+}

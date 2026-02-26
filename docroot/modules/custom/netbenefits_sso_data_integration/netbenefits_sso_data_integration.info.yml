@@ -1,0 +1,5 @@
+name: NetBenefits SSO Data Integration
+description: NetBenefits SSO Integration with User Data
+package: NetBenefits
+type: module
+core_version_requirement: ^8 || ^9 || ^10

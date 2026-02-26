@@ -1,0 +1,9 @@
+services:
+  spark_integration.coherent_spark_service:
+    class: Drupal\spark_integration\Service\CoherentSparkService
+    arguments: ['@http_client','@config.factory','@logger.factory', '@cache.default', '@entity_type.manager', '@token', '@renderer']
+  spark_integration.subscriber:
+    class: Drupal\spark_integration\EventSubscriber\SparkTokenSubscriber
+    tags:
+      - {name: event_subscriber}
+    arguments: ['@current_user', '@config.factory', '@spark_integration.coherent_spark_service']

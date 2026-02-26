@@ -1,0 +1,168 @@
+/**
+ * @file
+ * TRS Admin module css.
+ *
+ * CSS overrides for form using admin theme.
+ */
+.webform-submission-form .fieldset__label {
+  background:#eee;
+}
+div[id*="edit-tier-container"] {
+  border: 1px solid rgba(216,217,224,0.8);
+  padding:0 20px;
+  margin-top:10px;
+  width: 98%;
+}
+.webform-submission-form #edit-website-container {
+  border: 1px solid rgba(216,217,224,0.8);
+  padding:10px 20px;
+  margin-top:10px;
+}
+div[id*="edit-website-information-container-1"] {
+  border: 1px solid rgba(216,217,224,0.8);
+  padding: 10px 20px;
+  float: left;
+  min-width: 520px;
+  width: 30%;
+  margin: 10px 10px 20px 0;
+}
+div[id*="edit-website-information-container-2"] {
+  border: 1px solid rgba(216,217,224,0.8);
+  padding: 10px 20px;
+  float: left;
+  min-width: 520px;
+  width: 30%;
+  margin: 10px 10px 20px 0;
+}
+div[id*="edit-website-information-container-3"] {
+  border: 1px solid rgba(216,217,224,0.8);
+  padding: 10px 20px;
+  float: left;
+  min-width: 420px;
+  width: 26%;
+  margin: 10px 10px 20px 0;
+}
+
+.webform-submission-form .view-trs-pillars table th {
+  color:#fff; background:#777;
+}
+.webform-submission-form .view-trs-pillars tbody {
+  border: solid #ccc 1px;
+}
+.webform-submission-form .form-type-color {
+  max-width: 110px;
+}
+.webform-submission-form input[id*="-pillar-id"] {
+  display:none;
+}
+.webform-submission-form .trs_pillars-table--pillar_id.webform-multiple-table--pillar_id {
+  display: none;
+}
+[class*="pillar-parent-id-"] {
+  display: none;
+}
+.webform-multiple-table--pillar_name {
+  width:440px;
+}
+.webform-multiple-table--pillar_code,
+.webform-multiple-table--program_code {
+  width:150px;
+}
+.webform-multiple-table--pillar_color {
+  width:260px;
+}
+.webform-multiple-table--pillar_icon {
+  width:240px;
+}
+.webform-multiple-table--display_employee_costs {
+  width:200px;
+  text-align: center;
+}
+td div[class*="-pillar-name"] {
+  width: 420px;
+}
+td div[class*="-program-name"] {
+  min-width: 420px;
+}
+input[id*="-pillar-code"],
+input[id*="-program-code"] {
+  width: 100px;
+  max-width:100px;
+  text-transform: uppercase;
+}
+td div[class*="-pillar-color"] {
+  width: 240px;
+}
+td div[class*="-pillar-icon"] {
+  width: 220px;
+}
+div[id*="-display-plan-name"],
+div[id*="-employee-costs"],
+div[id*="-pay-program"],
+div[id*="-na-employee-cost"],
+div[id*="-na-employer-cost"],
+div[id*="-display-in-callout"],
+div[id*="-include-in-total"],
+div[id*="-display-option-coverage"],
+div[id*="-display-if-zero"] {
+  margin-left: 34%;
+}
+.form-type--boolean .form-boolean {
+  /*margin-left: 34%;*/
+}
+.webform-multiple-table--display_plan_name,
+.webform-multiple-table--display_na_employee_cost,
+.webform-multiple-table--display_na_employer_cost,
+.webform-multiple-table--display_in_callout,
+.webform-multiple-table--include_in_total,
+.webform-multiple-table--display_option_coverage,
+.webform-multiple-table--display_if_zero {
+  width:150px;
+  text-align: center;
+}
+.webform-submission-form .form-item__label.option {
+  margin-left: 10px;
+}
+div#edit-fmr-programs-0-items-0-display-pay-program {
+  width: 100px;
+  margin-left: 34%;
+}
+div#edit-fmr-programs-0-items-0-display-pay-program {
+  margin-left: 34%;
+}
+.webform-submission-form #edit-actions-reset {
+  position: absolute !important;
+  right: 0px;
+}
+.webform-element-help {
+  width:720px;
+}
+#edit-clone-from-this-site,
+#edit-client-name {
+  width: 600px;
+}
+.trs_admin_ids {
+  padding: 10px;
+  background: #e6e6e6;
+  width: 300px;
+  text-align: center;
+  border: solid 1px #777;
+}
+.trs_admin_siteid {
+  margin-left: 15px;
+}
+
+fieldset[id^="edit-client-file-"] span.fieldset__label {
+  width: 320px;
+  padding: 10px;
+}
+[id*="-composite-plan-selection-items"][id*="-checkbox"] {
+  margin-top: 16px;
+  margin-left: 10px;
+}
+
+.webform-readonly [id*="-composite-plan-selection-items"] {
+  border: 0 !important;
+  background: #fff !important;
+  color: #0d0d0d !important;
+}

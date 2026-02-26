@@ -1,0 +1,17 @@
+uuid: e76538ce-2798-4102-8125-359bd6e64bb4
+langcode: en
+status: true
+dependencies:
+  module:
+    - entity_share_server
+    - system
+_core:
+  default_config_hash: j5zLMOdJBqC0bMvSdth5UebkprJB8g_2FXHqhfpJzow
+id: anonymous
+label: 'Anonymous user'
+weight: 0
+is_admin: false
+permissions:
+  - 'access content'
+  - administer_channel_entity
+  - entity_share_server_access_channels

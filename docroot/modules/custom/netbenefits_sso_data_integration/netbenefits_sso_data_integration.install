@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * @file
+ * Installation actions for NetBenefits SSO Data Integration Module.
+ */
+
+/**
+ * Create the Role in the system if it doest not exist.
+ */
+function netbenefits_sso_data_integration_install() {
+  // Define the role ID you want to check.
+  $role_id = 'netbenefits_sso';
+  $role_label = 'NetBenefits SSO';
+
+  $role_storage = \Drupal::service('entity_type.manager')->getStorage('user_role');
+
+  $role = $role_storage->load($role_id);
+  if ($role) {
+    \Drupal::logger('netbenefits_sso_data_integration')->info('The role @role_name already exist.', ['@role_name' => $role->label()]);
+  }
+  else {
+    // Create a new role if the roles doesnt exists in system.
+    // @todo Check for the unique login field from the config form.
+    $role = $role_storage->create([
+      'id' => $role_id,
+      'label' => $role_label,
+    ]);
+    $role->save();
+    \Drupal::logger('netbenefits_sso_data_integration')->info('The role @role_name has been created.', ['@role_name' => $role_label]);
+  }
+}

@@ -1,0 +1,18 @@
+uuid: 91a0170a-2f91-47ab-99f1-d64b7f5373dd
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.global_metadata
+id: node.global_metadata.title
+field_name: title
+entity_type: node
+bundle: global_metadata
+label: Key
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

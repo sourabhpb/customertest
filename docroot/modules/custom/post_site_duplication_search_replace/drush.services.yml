@@ -1,0 +1,6 @@
+services:
+  post_site_duplication_search_replace.commands:
+    class: \Drupal\post_site_duplication_search_replace\Commands\PostSiteDuplicate
+    tags:
+      - { name: drush.command }
+    arguments: ['@database', '@entity_type.manager']

@@ -1,0 +1,7 @@
+users_inactivity.email_messsage:
+  path: 'admin/config/users_inactivity-email-message'
+  defaults:
+    _form: '\Drupal\users_inactivity\Form\UserEmailMessageForm'
+    _title:  'Email Remainder and User Idle Time Configuration'
+  requirements:
+    _permission: 'administer site configuration'

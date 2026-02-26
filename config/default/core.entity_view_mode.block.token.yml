@@ -1,0 +1,14 @@
+uuid: 79755fb5-8ae1-41fe-bb01-439fea9d2607
+langcode: en
+status: true
+dependencies:
+  module:
+    - block
+    - lightning_core
+third_party_settings:
+  lightning_core:
+    internal: true
+id: block.token
+label: Token
+targetEntityType: block
+cache: true

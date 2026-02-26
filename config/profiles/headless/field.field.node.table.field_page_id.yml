@@ -1,0 +1,29 @@
+uuid: bb40cf12-ac57-4b4e-b1de-b23101a40e12
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_page_id
+    - node.type.table
+    - taxonomy.vocabulary.page_ids
+id: node.table.field_page_id
+field_name: field_page_id
+entity_type: node
+bundle: table
+label: 'Select Page'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      page_ids: page_ids
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

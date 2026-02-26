@@ -1,0 +1,22 @@
+uuid: f6ef02cc-72ce-4363-b394-69e80f8e49e2
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.sticky
+field_name: sticky
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Sticky at top of lists'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

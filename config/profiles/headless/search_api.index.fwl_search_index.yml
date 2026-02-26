@@ -1,0 +1,243 @@
+uuid: a0618016-7aa9-4dce-8e01-9485ec692bea
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_card_type
+    - field.storage.node.field_client
+    - field.storage.node.field_disclaimer_text
+    - field.storage.node.field_dollar_amount
+    - field.storage.node.field_is_searchable
+    - field.storage.node.field_page_id
+    - field.storage.node.field_promo_block_unique_id
+    - field.storage.node.field_promo_image_widen_link
+    - field.storage.node.field_promo_link
+    - field.storage.node.field_promo_text
+    - field.storage.node.field_promo_title
+    - field.storage.node.field_promo_title_tool_tip
+    - field.storage.node.field_validation_text
+    - field.storage.taxonomy_term.field_client_id
+    - search_api.server.database
+  module:
+    - node
+    - search_api_solr
+    - taxonomy
+id: fwl_search_index
+name: 'FWL Search Index'
+description: 'An index of searchable content on the HPE site'
+read_only: false
+field_settings:
+  field_card_type:
+    label: 'Card Type'
+    datasource_id: 'entity:node'
+    property_path: field_card_type
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_card_type
+  field_client:
+    label: Client
+    datasource_id: 'entity:node'
+    property_path: field_client
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_client
+  field_client_id:
+    label: 'Client » Taxonomy term » Client ID'
+    datasource_id: 'entity:node'
+    property_path: 'field_client:entity:field_client_id'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_client
+        - field.storage.taxonomy_term.field_client_id
+      module:
+        - taxonomy
+  field_disclaimer_text:
+    label: 'Disclaimer Text'
+    datasource_id: 'entity:node'
+    property_path: field_disclaimer_text
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_disclaimer_text
+  field_dollar_amount:
+    label: 'Dollar Amount Token'
+    datasource_id: 'entity:node'
+    property_path: field_dollar_amount
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_dollar_amount
+  field_page_id:
+    label: 'Select Page'
+    datasource_id: 'entity:node'
+    property_path: field_page_id
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_page_id
+  field_promo_block_unique_id:
+    label: 'Promo Block Unique Id'
+    datasource_id: 'entity:node'
+    property_path: field_promo_block_unique_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_promo_block_unique_id
+  field_promo_image_widen_link:
+    label: 'Promo Image Widen Link'
+    datasource_id: 'entity:node'
+    property_path: field_promo_image_widen_link
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_promo_image_widen_link
+  field_promo_link_1:
+    label: 'Promo Link'
+    datasource_id: 'entity:node'
+    property_path: field_promo_link
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_link
+  field_promo_text:
+    label: 'Promo Text'
+    datasource_id: 'entity:node'
+    property_path: field_promo_text
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_text
+  field_promo_title:
+    label: 'Promo Title'
+    datasource_id: 'entity:node'
+    property_path: field_promo_title
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_promo_title
+  field_promo_title_tool_tip:
+    label: 'Promo Title Tool Tip'
+    datasource_id: 'entity:node'
+    property_path: field_promo_title_tool_tip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_title_tool_tip
+  field_validation_text:
+    label: 'Validation Text'
+    datasource_id: 'entity:node'
+    property_path: field_validation_text
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_validation_text
+  is_searchable:
+    label: 'Is Searchable'
+    datasource_id: 'entity:node'
+    property_path: field_is_searchable
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_is_searchable
+  nid:
+    label: ID
+    datasource_id: 'entity:node'
+    property_path: nid
+    type: integer
+    dependencies:
+      module:
+        - node
+  title:
+    label: 'Promo Image Widen Link » Link text'
+    datasource_id: 'entity:node'
+    property_path: 'field_promo_image_widen_link:title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_image_widen_link
+  title_1:
+    label: 'Promo Link » Link text'
+    datasource_id: 'entity:node'
+    property_path: 'field_promo_link:title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_link
+datasource_settings:
+  'entity:node':
+    bundles:
+      default: false
+      selected:
+        - basic_page
+        - conditional_text_blocks
+        - promo_blocks
+        - shared_content_blocks
+        - table
+        - table_row
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  entity_status: {  }
+  entity_type: {  }
+  html_filter:
+    weights:
+      preprocess_index: -15
+      preprocess_query: -15
+    all_fields: true
+    fields:
+      - field_card_type
+      - field_client_id
+      - field_disclaimer_text
+      - field_dollar_amount
+      - field_promo_block_unique_id
+      - field_promo_image_widen_link
+      - field_promo_link_1
+      - field_promo_text
+      - field_promo_title
+      - field_promo_title_tool_tip
+      - field_validation_text
+      - title
+      - title_1
+    title: true
+    alt: true
+    tags:
+      b: 2
+      h1: 5
+      h2: 3
+      h3: 2
+      strong: 2
+  ignorecase:
+    weights:
+      preprocess_index: -20
+      preprocess_query: -20
+    all_fields: true
+    fields:
+      - field_card_type
+      - field_client_id
+      - field_disclaimer_text
+      - field_dollar_amount
+      - field_promo_block_unique_id
+      - field_promo_image_widen_link
+      - field_promo_link_1
+      - field_promo_text
+      - field_promo_title
+      - field_promo_title_tool_tip
+      - field_validation_text
+      - title
+      - title_1
+  language_with_fallback: {  }
+  rendered_item: {  }
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  index_directly: true
+  track_changes_in_references: true
+server: database

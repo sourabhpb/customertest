@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the FWCCMS GeoIP module.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function fwccms_geoip_install() {
+  \Drupal::messenger()->addStatus(t('FWCCMS GeoIP module has been installed. Configure settings at <a href=":url">GeoIP Language Settings</a>.', [
+    ':url' => '/admin/config/regional/geoip',
+  ]));
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function fwccms_geoip_uninstall() {
+  \Drupal::configFactory()->getEditable('fwccms_geoip.settings')->delete();
+}

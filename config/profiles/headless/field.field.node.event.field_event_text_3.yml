@@ -1,0 +1,24 @@
+uuid: c9b7d9dc-c8e6-4eeb-af35-ef148c44f065
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_text_3
+    - filter.format.cohesion
+    - node.type.event
+  module:
+    - text
+id: node.event.field_event_text_3
+field_name: field_event_text_3
+entity_type: node
+bundle: event
+label: 'Event Text 3'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - cohesion
+field_type: text_long

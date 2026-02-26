@@ -1,0 +1,37 @@
+<?php
+
+/**
+ * @file
+ * Provides election modeling functionality.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function election_modeler_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.election_modeler':
+      return '<p>' . t('The Election Modeler module provides configuration for election settings and global tokens.') . '</p>';
+
+    case 'election_modeler.settings':
+      return '<p>' . t('Configure the settings for the Election Modeler module.') . '</p>';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for html templates.
+ */
+function election_modeler_preprocess_html(&$variables): void {
+  $config = \Drupal::config('election_modeler.settings');
+  $client_name = $config->get('client_name');
+
+  // Convert client name to a valid library name (lowercase, no spaces)
+  $library_name = strtolower(str_replace(' ', '_', $client_name));
+
+  // Check if the library exists.
+  if (\Drupal::service('library.discovery')->getLibraryByName('election_modeler', $library_name)) {
+    $variables['#attached']['library'][] = "election_modeler/$library_name";
+  }
+}

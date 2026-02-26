@@ -1,0 +1,20 @@
+uuid: ac2cdd46-7a24-4ab0-a46b-11249302bf51
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_asset
+  module:
+    - path
+id: media.acquia_dam_asset.path
+field_name: path
+entity_type: media
+bundle: acquia_dam_asset
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

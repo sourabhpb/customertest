@@ -1,0 +1,20 @@
+uuid: 8a911329-95fe-4fce-abee-338bc28efb8f
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_column_3
+field_name: field_column_3
+entity_type: node
+type: text
+settings:
+  max_length: 325
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

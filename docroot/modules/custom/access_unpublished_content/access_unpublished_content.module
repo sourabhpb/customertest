@@ -1,0 +1,273 @@
+<?php
+
+/**
+ * @file
+ * Contains access_unpublished_content.module.
+ */
+
+use Drupal\access_unpublished_content\Controller\NodeLatestRevisionViewController;
+use Drupal\access_unpublished_content\Form\AccessUnpublishedContentFormAlter;
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Element;
+use Drupal\Core\Url;
+use Drupal\group\Entity\GroupInterface;
+use Drupal\group\Entity\GroupRelationshipInterface;
+use Drupal\node\NodeInterface;
+
+/**
+ * @file
+ * Provides custom functionality for access unpublished content.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function access_unpublished_content_theme($existing, $type, $theme, $path)
+: array {
+  return [
+    'workflow_confirm_form' => [
+      'render element' => 'form',
+    ],
+    'group_relationship__override_uca' => [
+      'render element' => 'elements',
+      'base hook' => 'group_relationship',
+    ],
+    'group__override_uca' => [
+      'render element' => 'elements',
+      'base hook' => 'group',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_entity_view_alte().
+ */
+function access_unpublished_content_entity_view_alter(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display) {
+  $aucService = \Drupal::Service('access_unpublished_content.sync');
+  $configValues = $aucService->getSettings();
+  $cookieName = $configValues['cookieName'];
+
+  $request = \Drupal::request();
+  $latestRevisionAccess = $request->get('latestrevision');
+  $cookies = $request->cookies->get($cookieName);
+  if (!empty($cookies) && !empty($latestRevisionAccess)) {
+    $build['#cache']['contexts'][] = "cookies:$cookieName";
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function access_unpublished_content_preprocess_node(&$variables) {
+  $aucService = \Drupal::Service('access_unpublished_content.sync');
+  $configValues = $aucService->getSettings();
+  $cookieName = $configValues['cookieName'];
+
+  $request = \Drupal::request();
+  $cookies = $request->cookies->get($cookieName);
+  if (!empty($cookies)) {
+    $variables['#cache']['max-age'] = -1;
+  }
+}
+
+/**
+ * Implements hook_page_attachment().
+ */
+function access_unpublished_content_page_attachments(array &$page) {
+  $aucService = \Drupal::Service('access_unpublished_content.sync');
+  $configValues = $aucService->getSettings();
+  $cookieName = $configValues['cookieName'];
+
+  $frontUrl = Url::fromRoute('<front>')->setAbsolute()->toString();
+  $baseUrl = substr($frontUrl, 0, strrpos($frontUrl, "/"));
+  $pathAlias = \Drupal::service('path.current')->getPath();
+  $workflowStateRevokeUrl = $baseUrl . $pathAlias;
+
+  $cookieVal = \Drupal::request()->cookies->get($cookieName);
+  $page['#attached']['library'][] = 'access_unpublished_content/confirmform';
+
+  $page['#attached']['drupalSettings']['isCookieSet'] = $cookieVal ? TRUE : FALSE;
+  $page['#attached']['drupalSettings']['buttonLabel'] = $configValues['aucDraftButton'];
+  $page['#attached']['drupalSettings']['workflowStateRevokeUrl'] = $workflowStateRevokeUrl;
+  $page['#cache']['contexts'][] = "cookies:$cookieName";
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function access_unpublished_content_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  \Drupal::service('class_resolver')
+    ->getInstanceFromDefinition(AccessUnpublishedContentFormAlter::class)
+    ->formAlter($form, $form_state, $form_id);
+}
+
+/**
+ * Implements hook_theme_suggestions_group_relationship_alter().
+ */
+function access_unpublished_content_theme_suggestions_group_relationship_alter(array &$suggestions, array $variables) {
+  $suggestions[] = 'group_relationship__override_uca';
+}
+
+/**
+ * Implements hook_theme_suggestions_group_alter().
+ */
+function access_unpublished_content_theme_suggestions_group_alter(array &$suggestions, array $variables) {
+  $suggestions[] = 'group__override_uca';
+}
+
+/**
+ * Implements hook_theme_preprocess_group_relationship().
+ */
+function access_unpublished_content_preprocess_group_relationship(&$variables) {
+  $variables['#theme'] = 'group_relationship__override_uca';
+}
+
+/**
+ * Implements hook_theme_preprocess_group().
+ */
+function access_unpublished_content_preprocess_group(&$variables) {
+  $variables['#theme'] = 'group__override_uca';
+}
+
+/**
+ * Preprocesses variables for group relationship entities.
+ *
+ * This function overrides the default preprocessing for group relationship
+ * entities to ensure that the latest revision of an unpublished node is
+ * rendered when available. It uses the NodeLatestRevisionViewController
+ * to fetch the latest revision and replaces the default render array with
+ * the updated one.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - elements: A render array representing the group relationship entity.
+ *   It includes the node reference and metadata such as view mode and
+ *   group relationship object.
+ *
+ * @see \Drupal\access_unpublished_content\Controller\NodeLatestRevisionViewController
+ * @see \Drupal\group\Entity\GroupRelationshipInterface
+ */
+function access_unpublished_content_preprocess_group_relationship__override_uca(array &$variables) {
+  if (!empty($variables['elements']['entity_id'][0]['#node'])) {
+    $node = $variables['elements']['entity_id'][0]['#node'];
+
+    // Get the service container.
+    $container = \Drupal::getContainer();
+
+    // Use the static create() method to instantiate the controller.
+    /** @var \Drupal\access_unpublished_content\Controller\NodeLatestRevisionViewController $controller */
+    $controller = NodeLatestRevisionViewController::create($container);
+    // Call the view method and get the render array.
+    $render_array = $controller->view($node);
+
+    if ($render_array) {
+      // Replace the $variables['node'] with the latest version.
+      $variables['elements']['entity_id'][0] = $render_array;
+      $group_relationship = $variables['elements']['#group_relationship'];
+      assert($group_relationship instanceof GroupRelationshipInterface);
+
+      $variables['group_relationship'] = $group_relationship;
+      $variables['view_mode'] = $variables['elements']['#view_mode'];
+      $variables['label'] = $group_relationship->label();
+      $variables['url'] = $group_relationship->toUrl('canonical', ['language' => $group_relationship->language()]);
+
+      $variables['attributes']['class'][] = 'group-content';
+      $variables['attributes']['class'][] = Html::cleanCssIdentifier('group-content--' . $variables['view_mode']);
+
+      // See if we are rendering the group at its canonical route.
+      $route_match = \Drupal::routeMatch();
+      if ($route_match->getRouteName() == 'entity.group_relationship.canonical') {
+        $page_group_relationship = $route_match->getParameter('group_relationship');
+      }
+      $is_page = (!empty($page_group_relationship) ? $page_group_relationship->id() == $group_relationship->id() : FALSE);
+      $variables['page'] = $variables['view_mode'] == 'latest' && $is_page;
+
+      // Helpful $content variable for templates.
+      $variables += ['content' => []];
+      foreach (Element::children($variables['elements']) as $key) {
+        $variables['content'][$key] = $variables['elements'][$key];
+      }
+    }
+  }
+
+}
+
+/**
+ * Preprocesses variables for group entities.
+ *
+ * This function overrides the default preprocessing for group entities to
+ * ensure that the latest revision of an unpublished node within the group
+ * is rendered when available. It uses the NodeLatestRevisionViewController
+ * to retrieve the latest revision and replaces the default render array
+ * accordingly.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - elements: A render array representing the group entity and its content.
+ *   It includes the group object, view mode, and node reference.
+ *   - content: The rendered content of the group, keyed by plugin or field.
+ *
+ * @see \Drupal\access_unpublished_content\Controller\NodeLatestRevisionViewController
+ * @see \Drupal\group\Entity\GroupInterface
+ */
+function access_unpublished_content_preprocess_group__override_uca(&$variables) {
+
+  $group = $variables['elements']['#group'];
+  $group_page_key = array_key_first($variables['content']);
+  if (
+    isset($variables['elements'][$group_page_key][0]['#node']) &&
+    $variables['elements'][$group_page_key][0]['#node'] instanceof
+  NodeInterface) {
+    $node = $variables['elements'][$group_page_key]['0']['#node'];
+    // Get the service container.
+    $container = \Drupal::getContainer();
+
+    // Use the static create() method to instantiate the controller.
+    /** @var \Drupal\access_unpublished_content\Controller\NodeLatestRevisionViewController $controller */
+    $controller = NodeLatestRevisionViewController::create($container);
+    // Call the view method and get the render array.
+    $render_array = $controller->view($node);
+
+    if ($render_array) {
+      // Replace the $variables['node'] with the latest version.
+      $variables['elements'][$group_page_key]['0'] = $render_array;
+      assert($group instanceof GroupInterface);
+
+      $variables['group'] = $group;
+
+      $variables['view_mode'] = $variables['elements']['#view_mode'];
+      $variables['label'] = $group->label();
+
+      $variables['attributes']['class'][] = 'group';
+      $variables['attributes']['class'][] = Html::cleanCssIdentifier('group--' . $variables['view_mode']);
+      $variables['attributes']['class'][] = Html::cleanCssIdentifier('group--' . $variables['group']->bundle());
+
+      // Set variables that depend on the group being saved.
+      $variables['url'] = '';
+      $variables['page'] = FALSE;
+
+      if (!$group->isNew()) {
+        $variables['url'] = $group->toUrl('canonical', ['language' => $group->language()]);
+
+        // See if we are rendering the group at its canonical route.
+        $route_match = \Drupal::routeMatch();
+        if ($route_match->getRouteName() == 'entity.group.canonical') {
+          $page_group = $route_match->getParameter('group');
+        }
+        $is_page = !empty($page_group) && $page_group->id() == $group->id();
+        $variables['page'] = $variables['view_mode'] == 'latest' && $is_page;
+      }
+
+      // Helpful $content variable for templates.
+      $variables += ['content' => []];
+      foreach (Element::children($variables['elements']) as $key) {
+        $variables['content'][$key] = $variables['elements'][$key];
+      }
+    }
+
+  }
+
+}

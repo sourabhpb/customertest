@@ -1,0 +1,87 @@
+uuid: d0042fbd-3a0d-42cb-9c69-947febc4ae23
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.live_session.field_client
+    - field.field.node.live_session.field_event_unique_id
+    - field.field.node.live_session.field_live_session_link
+    - field.field.node.live_session.field_live_session_start_date
+    - field.field.node.live_session.field_live_session_start_time
+    - field.field.node.live_session.field_tags
+    - node.type.live_session
+  module:
+    - datetime
+    - link
+id: node.live_session.default
+targetEntityType: node
+bundle: live_session
+mode: default
+content:
+  field_client:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_event_unique_id:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_live_session_link:
+    type: link_default
+    weight: 6
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_live_session_start_date:
+    type: datetime_default
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_live_session_start_time:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_tags:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 7
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  langcode: true
+  path: true
+  promote: true
+  sticky: true
+  uid: true
+  url_redirects: true

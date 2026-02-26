@@ -1,0 +1,45 @@
+name: headless
+type: profile
+version: 8.x-dev
+description: 'Profile for fully decoupled Drupal.'
+core: 8.x
+core_version_requirement: '^8 || ^9 || ^10'
+base profile: minimal
+install:
+  - config_split
+  - config_ignore
+  - admin_toolbar
+  - admin_toolbar_tools
+  - autosave_form
+  - block
+  - ckeditor5
+  - config
+  - conflict
+  - datetime
+  - dblog
+  - diff
+  - editor
+  - entity_block
+  - field_ui
+  - file
+  - help
+  - image_widget_crop
+  - menu_link_content
+  - metatag
+  - moderation_dashboard
+  - moderation_sidebar
+  - node
+  - options
+  - page_cache
+  - path
+  - pathauto
+  - redirect
+  - shortcut
+  - taxonomy
+  - text
+  - toolbar
+  - views
+themes:
+  - bartik
+  - claro
+  - seven

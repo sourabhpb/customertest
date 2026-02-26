@@ -1,0 +1,20 @@
+uuid: 419794b7-d38d-49f2-9603-21cd7238f7fb
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.audio_file
+  module:
+    - path
+id: media.audio_file.path
+field_name: path
+entity_type: media
+bundle: audio_file
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

@@ -1,0 +1,25 @@
+uuid: 11a9b09a-e705-45eb-ac70-fed2d8d148bf
+langcode: en
+status: true
+dependencies:
+  module:
+    - file
+    - media
+_core:
+  default_config_hash: zGcX-BjLKd51hNkYIM-Q7cn60tCunMnfyNBqkXnOHWs
+id: media.field_acquiadam_asset_audio
+field_name: field_acquiadam_asset_audio
+entity_type: media
+type: file
+settings:
+  target_type: file
+  display_field: false
+  display_default: false
+  uri_scheme: public
+module: file
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,21 @@
+uuid: a2610846-65de-4fc0-aa55-11dde33bcfc5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_title_tool_tip
+    - node.type.shared_content_blocks
+  module:
+    - text
+id: node.shared_content_blocks.field_promo_title_tool_tip
+field_name: field_promo_title_tool_tip
+entity_type: node
+bundle: shared_content_blocks
+label: 'Promo Title Tool Tip'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

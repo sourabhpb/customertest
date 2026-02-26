@@ -1,0 +1,44 @@
+first_citizens:
+  version: VERSION
+  js:
+    js/first_citizens/webform_validation.js: {}
+    js/first_citizens/webform_accordion.js: {}
+    js/first_citizens/webform_pdf_print.js: {}
+    js/first_citizens/chart.js: { }
+    /libraries/highcharts/highcharts.js: { minified: true }
+    /libraries/highcharts_accessibility/accessibility.js: { minified: true }
+  dependencies:
+    - core/jquery
+    - core/once
+    - core/drupalSettings
+    - core/drupal.dialog
+    - charts_highcharts/charts_highcharts
+    - spark_integration/libraries.jquery.spark.select2
+
+dominos:
+  version: VERSION
+  js:
+    js/dominos/webform_validation.js: {}
+    js/dominos/charts.js: {}
+    /libraries/highcharts/highcharts.js: { minified: true }
+  dependencies:
+    - core/jquery
+    - core/once
+    - core/drupal
+    - core/drupalSettings
+    - core/drupal.dialog
+
+libraries.jquery.spark.select2:
+  remote: https://github.com/select2/select2
+  version: '4.0.x'
+  license:
+    name: MIT
+    url: https://github.com/select2/select2/blob/develop/LICENSE.md
+    gpl-compatible: true
+  js:
+    https://cdn.jsdelivr.net/npm/select2@4.0/dist/js/select2.min.js: { type: external, minified: true }
+  css:
+    component:
+      https://cdn.jsdelivr.net/npm/select2@4.0/dist/css/select2.min.css: { type: external, minified: true }
+  dependencies:
+    - core/jquery

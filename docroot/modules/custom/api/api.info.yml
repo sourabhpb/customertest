@@ -1,0 +1,5 @@
+name: 'api'
+type: module
+description: 'Module to get API data'
+core_version_requirement: ^9 || ^10
+package: 'Custom'

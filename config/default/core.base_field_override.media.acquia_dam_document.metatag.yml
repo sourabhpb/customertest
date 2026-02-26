@@ -1,0 +1,18 @@
+uuid: 7fc16988-4969-4c55-a23d-6473edc962db
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_document
+id: media.acquia_dam_document.metatag
+field_name: metatag
+entity_type: media
+bundle: acquia_dam_document
+label: 'Metatags (Hidden field for JSON support)'
+description: 'The meta tags for the entity.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: map

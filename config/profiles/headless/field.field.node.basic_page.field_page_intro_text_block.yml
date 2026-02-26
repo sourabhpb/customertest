@@ -1,0 +1,21 @@
+uuid: 2ed0806b-61a3-4447-bc38-76e043163551
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_page_intro_text_block
+    - node.type.basic_page
+  module:
+    - text
+id: node.basic_page.field_page_intro_text_block
+field_name: field_page_intro_text_block
+entity_type: node
+bundle: basic_page
+label: 'Page Intro Text Block'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

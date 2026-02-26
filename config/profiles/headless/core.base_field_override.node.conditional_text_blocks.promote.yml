@@ -1,0 +1,22 @@
+uuid: 75f1f1a5-4030-46ec-a859-d2dcb116aff6
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.promote
+field_name: promote
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

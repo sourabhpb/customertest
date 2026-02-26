@@ -1,0 +1,60 @@
+name: trs
+type: profile
+version: 8.x-dev
+description: 'Total Rewards'
+core: 8.x
+core_version_requirement: '^8 || ^9 || ^10'
+base profile: minimal
+install:
+  - admin_toolbar
+  - admin_toolbar_tools
+  - cohesion
+  - cohesion_base_styles
+  - cohesion_custom_styles
+  - cohesion_elements
+  - cohesion_style_helpers
+  - cohesion_sync
+  - cohesion_templates
+  - cohesion_website_settings
+  - config_split
+  - config_ignore
+  - autosave_form
+  - block_content
+  - breakpoint
+  - ckeditor5
+  - config
+  - conflict
+  - contextual
+  - menu_link_content
+  - datetime
+  - quickedit
+  - editor
+  - entity_block
+  - help
+  - history
+  - menu_ui
+  - node
+  - options
+  - path
+  - pathauto
+  - page_cache
+  - redirect
+  - taxonomy
+  - text
+  - dblog
+  - shortcut
+  - toolbar
+  - field_ui
+  - file
+  - rdf
+  - views
+  - views_ui
+  - diff
+  - image_widget_crop
+  - metatag
+  - moderation_dashboard
+  - moderation_sidebar
+themes:
+  - bartik
+  - seven
+  - claro

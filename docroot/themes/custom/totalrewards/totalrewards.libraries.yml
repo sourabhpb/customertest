@@ -1,0 +1,16 @@
+totalrewards-scripts:
+  js:
+    js/equal-height-header.js: {}
+    js/runtime.js: { attributes: { type: module } }
+    js/polyfills.js: { attributes: { type: module } }
+    js/scripts.js: { attributes: { defer: true } }
+    js/main.js: { attributes: { type: module } }
+  dependencies:
+    - core/jquery
+    - core/once
+
+totalrewards-styles:
+  css:
+    theme:
+      css/styles.css: {}
+      css/print.css: {}

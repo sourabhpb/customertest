@@ -1,0 +1,4 @@
+geoip_header: 'X-Geo-Country'
+default_language: 'en'
+debug_mode: false
+country_language_mappings: []

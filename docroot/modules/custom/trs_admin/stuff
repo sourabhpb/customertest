@@ -1,0 +1,121 @@
+// set unique pillar id's
+//    $i = 0;
+//    foreach($elements['trs_pillars']['#default_value'] as $pillar) {
+//      $elements['pillar_program_information']['pillar_' . $i]['pillar_parent_id_' . $i]['#default_value'] = $data['trs_pillars'][$i]['pillar_id'];
+//      if(strlen($elements['trs_pillars']['#default_value'][$i]['pillar_id']) < 1) {
+//        $elements['trs_pillars']['#default_value'][$i]['pillar_id'] = $elements['trs_pillars']['#default_value'][$i]['pillar_name'];
+////        $elements['pillar_program_information']['pillar_' . $i]['pillar_parent_id_' . $i]['#default_value'] = $data['trs_pillars'][$i]['pillar_id']['#default_value'];
+//      }
+//      $i++;
+//    }
+//    print '<pre>';
+//    print_r($elements['pillar_program_information']['pillar_1']);
+//    print '</pre>';
+
+// Set submission data. do I need this?
+$webform_submission->setData($data);
+
+// Save submission.
+//$webform_submission->save();
+
+//    // save all program elements
+//      $i = 0;
+//      $save_elements = array();
+//      foreach($elements['pillar_program_information'] as $program) {
+//        $save_elements[] = $elements['pillar_program_information']['pillar_' . $i];
+//        unset($elements['pillar_program_information']['pillar_' . $i]);
+//        $i++;
+//      }
+
+//      // reorder the pilaars and assign appropriate programs to each pillar
+//      $elements['pillar_program_information']['pillar_0'] = $save_elements[1];
+//      $elements['pillar_program_information']['pillar_1'] = $save_elements[0];
+
+//      // set fieldsets for program titles to the pillar names
+//      for ($i = 0; $i < 5; $i++) {
+//        if(isset($data['trs_pillars'][$i]['pillar_name'])) {
+//          $elements['pillar_program_information']['pillar_' . $i]['pillar_parent_id_' . $i]['#default_value'] = $data['trs_pillar'][$i]['pillar_id'];
+//          $elements['pillar_program_information']['pillar_' . $i]['#title'] = $data['trs_pillars'][$i]['pillar_name'] . ': ' . $data['trs_pillars'][$i]['pillar_id'];
+//         // print $data['trs_pillars'][$i]['pillar_id'];
+////          print '<pre>';
+////          print_r($save_elements[$i]['pillar_parent_id_' . $i]);
+////          print '</pre>';
+//
+//// print '<pre>';
+//// print_r($save_elements[0]['pillar_parent_id_0']);
+//// print '</pre>';
+//
+//          // render saved program elements in proper order
+//          if($data['trs_pillars'][$i]['pillar_id'] == $save_elements[$i]['pillar_parent_id_' . $i]['#default_value']) {
+//            $elements['pillar_program_information']['pillar_' . $i] = $save_elements[$i];
+////            print $elements['pillar_program_information']['pillar_' . $i];
+//          }
+//
+//        } else {
+//          $elements['pillar_program_information']['pillar_' . $i]['#access'] = FALSE;
+//        }
+//      }
+
+//      print $elements['pillar_program_information']['pillar_1'];
+//      print $elements['pillar_program_information']['pillar_0'];
+
+// set unique pillar id's
+//    $i = 0;
+//    foreach($elements['trs_pillars']['#default_value'] as $pillar) {
+//      $elements['pillar_program_information']['pillar_' . $i]['pillar_parent_id_' . $i]['#default_value'] = $data['trs_pillars'][$i]['pillar_id'];
+//      if(strlen($elements['trs_pillars']['#default_value'][$i]['pillar_id']) < 1) {
+//        $elements['trs_pillars']['#default_value'][$i]['pillar_id'] = $elements['trs_pillars']['#default_value'][$i]['pillar_name'];
+////        $elements['pillar_program_information']['pillar_' . $i]['pillar_parent_id_' . $i]['#default_value'] = $data['trs_pillars'][$i]['pillar_id']['#default_value'];
+//      }
+//      $i++;
+//    }
+//    print '<pre>';
+//    print_r($elements['pillar_program_information']['pillar_1']);
+//    print '</pre>';
+
+// Set submission data. do I need this?
+$webform_submission->setData($data);
+
+// Save submission.
+//$webform_submission->save();
+
+//    // save all program elements
+//      $i = 0;
+//      $save_elements = array();
+//      foreach($elements['pillar_program_information'] as $program) {
+//        $save_elements[] = $elements['pillar_program_information']['pillar_' . $i];
+//        unset($elements['pillar_program_information']['pillar_' . $i]);
+//        $i++;
+//      }
+
+//      // reorder the pilaars and assign appropriate programs to each pillar
+//      $elements['pillar_program_information']['pillar_0'] = $save_elements[1];
+//      $elements['pillar_program_information']['pillar_1'] = $save_elements[0];
+
+//      // set fieldsets for program titles to the pillar names
+//      for ($i = 0; $i < 5; $i++) {
+//        if(isset($data['trs_pillars'][$i]['pillar_name'])) {
+//          $elements['pillar_program_information']['pillar_' . $i]['pillar_parent_id_' . $i]['#default_value'] = $data['trs_pillar'][$i]['pillar_id'];
+//          $elements['pillar_program_information']['pillar_' . $i]['#title'] = $data['trs_pillars'][$i]['pillar_name'] . ': ' . $data['trs_pillars'][$i]['pillar_id'];
+//         // print $data['trs_pillars'][$i]['pillar_id'];
+////          print '<pre>';
+////          print_r($save_elements[$i]['pillar_parent_id_' . $i]);
+////          print '</pre>';
+//
+//// print '<pre>';
+//// print_r($save_elements[0]['pillar_parent_id_0']);
+//// print '</pre>';
+//
+//          // render saved program elements in proper order
+//          if($data['trs_pillars'][$i]['pillar_id'] == $save_elements[$i]['pillar_parent_id_' . $i]['#default_value']) {
+//            $elements['pillar_program_information']['pillar_' . $i] = $save_elements[$i];
+////            print $elements['pillar_program_information']['pillar_' . $i];
+//          }
+//
+//        } else {
+//          $elements['pillar_program_information']['pillar_' . $i]['#access'] = FALSE;
+//        }
+//      }
+
+//      print $elements['pillar_program_information']['pillar_1'];
+//      print $elements['pillar_program_information']['pillar_0'];

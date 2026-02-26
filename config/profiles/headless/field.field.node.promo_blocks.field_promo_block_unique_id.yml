@@ -1,0 +1,19 @@
+uuid: 8b0349bb-dfa9-4123-9252-91ebe8c4f478
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_block_unique_id
+    - node.type.promo_blocks
+id: node.promo_blocks.field_promo_block_unique_id
+field_name: field_promo_block_unique_id
+entity_type: node
+bundle: promo_blocks
+label: 'Promo Block Unique Id'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

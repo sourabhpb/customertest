@@ -1,0 +1,21 @@
+uuid: dce54fdf-0719-4c5a-a78f-19c1bce88b2e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.menu_link_content.field_menu_item_group
+    - system.menu.main
+  module:
+    - options
+id: menu_link_content.main.field_menu_item_group
+field_name: field_menu_item_group
+entity_type: menu_link_content
+bundle: main
+label: 'Menu Item Group'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

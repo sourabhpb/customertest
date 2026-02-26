@@ -1,0 +1,107 @@
+uuid: ea03bb53-1bf4-4641-8e6a-6afe584ef687
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.cohesion
+    - filter.format.plain_text_2
+    - filter.format.rich_text
+    - media.type.acquia_dam_asset
+    - media.type.acquia_dam_audio
+    - node.type.accordion_container
+    - node.type.accordion_item
+    - node.type.article
+    - node.type.basic_page
+    - node.type.conditional_text_blocks
+    - node.type.custom_menu
+    - node.type.event
+    - node.type.global_metadata
+    - node.type.live_session
+    - node.type.promo_blocks
+    - node.type.shared_content_blocks
+    - node.type.table
+    - node.type.table_row
+  module:
+    - akamai_cache_purge
+    - content_moderation
+    - entity_browser
+    - field_permissions
+    - filter
+    - lightning_core
+    - media
+    - node
+    - shortcut
+    - system
+    - token_custom
+    - toolbar
+    - userprotect
+third_party_settings:
+  lightning_core:
+    description: ''
+id: content_editor
+label: 'Content Editor'
+weight: 26
+is_admin: null
+permissions:
+  - 'access accordion_container_eb entity browser pages'
+  - 'access accordion_item_eb entity browser pages'
+  - 'access conditional_text_block_eb entity browser pages'
+  - 'access content'
+  - 'access content overview'
+  - 'access content_block_eb entity browser pages'
+  - 'access custom_menu_eb entity browser pages'
+  - 'access shared_content_block_eb entity browser pages'
+  - 'access shortcuts'
+  - 'access table_eb entity browser pages'
+  - 'access table_row_eb entity browser pages'
+  - 'access toolbar'
+  - 'administer custom token types'
+  - 'administer custom tokens'
+  - 'create acquia_dam_asset media'
+  - 'create acquia_dam_audio media'
+  - 'edit any accordion_container content'
+  - 'edit any accordion_item content'
+  - 'edit any article content'
+  - 'edit any basic_page content'
+  - 'edit any conditional_text_blocks content'
+  - 'edit any custom_menu content'
+  - 'edit any event content'
+  - 'edit any global_metadata content'
+  - 'edit any live_session content'
+  - 'edit any promo_blocks content'
+  - 'edit any shared_content_blocks content'
+  - 'edit any table content'
+  - 'edit any table_row content'
+  - 'edit own shared_content_blocks content'
+  - 'purge akamai cache by cp code'
+  - 'use text format cohesion'
+  - 'use text format plain_text_2'
+  - 'use text format rich_text'
+  - userprotect.account.edit
+  - userprotect.mail.edit
+  - userprotect.pass.edit
+  - 'view any unpublished content'
+  - 'view field_accordion_container_id'
+  - 'view field_accordion_item_unique_id'
+  - 'view field_card_type'
+  - 'view field_column_10_id'
+  - 'view field_column_1_id'
+  - 'view field_column_2_id'
+  - 'view field_column_4_'
+  - 'view field_column_5_id'
+  - 'view field_column_6_id'
+  - 'view field_column_7_id'
+  - 'view field_column_8_id'
+  - 'view field_column_9_id'
+  - 'view field_dollar_amount'
+  - 'view field_event_unique_id'
+  - 'view field_is_sub_header'
+  - 'view field_page_id'
+  - 'view field_promo_block_unique_id'
+  - 'view field_row_sort_order'
+  - 'view field_row_unique_id'
+  - 'view field_sort_order'
+  - 'view field_table_columns'
+  - 'view field_table_unique_id'
+  - 'view field_text_block_id'
+  - 'view field_text_block_sort_order'

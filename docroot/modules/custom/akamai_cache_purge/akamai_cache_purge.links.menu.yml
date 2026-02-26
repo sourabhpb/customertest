@@ -1,0 +1,12 @@
+akamai_cache_purge.settings:
+  title: Akamai Cache Settings
+  description: 'Akamai configuration page to add/update host, access token, client id, client secret and cpcode'
+  route_name: akamai_cache_purge.settings_form
+  parent: system.admin_config_services
+
+akamai_cache_purge.purge:
+  title: Purge akamai cache
+  description: 'Akamai configuration page to add/update host, access token, client id, client secret and cpcode'
+  route_name: akamai_cache_purge.confirmation_form
+  weight: -10
+  parent: admin_toolbar_tools.help

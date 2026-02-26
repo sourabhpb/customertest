@@ -1,0 +1,84 @@
+<?php
+
+/**
+ * @file
+ * Custom Entity Share Log module file.
+ */
+
+use Drupal\Core\Entity\EntityInterface;
+
+/**
+ * Implements hook_entity_insert().
+ *
+ * Logs created entities during an Entity Share pull run (UI request).
+ */
+function entity_share_audit_entity_insert(EntityInterface $entity) {
+  _entity_share_audit_log_entity('CREATED', $entity);
+}
+
+/**
+ * Implements hook_entity_update().
+ *
+ * Logs updated entities during an Entity Share pull run (UI request).
+ */
+function entity_share_audit_entity_update(EntityInterface $entity) {
+  _entity_share_audit_log_entity('UPDATED', $entity);
+}
+
+/**
+ * Private helper function for creating logs of entity share.
+ *
+ * The logs are created for client channels when user creates
+ * or updates the entity from Test to prodction using
+ * entity share functionality.
+ *
+ * @param string $op
+ *   Create or update operation performed by user on entity.
+ * @param \Drupal\Core\Entity\EntityInterface $entity
+ *   The EntityInterface object.
+ */
+function _entity_share_audit_log_entity(string $op, EntityInterface $entity) {
+
+  // Check the Entity Type ID of the entity share module.
+  // This check make sures the log are capture only when content
+  // are created using entity share.
+  if ($entity->getEntityTypeId() == 'entity_import_status') {
+    if ($entity->hasField('entity_type_id') || $entity->hasField('entity_uuid')) {
+
+      // Get the Metadata of entity imported by the user.
+      // Get the entity ID, type, UUID and label.
+      try {
+        $entity_type = $entity->get('entity_type_id')->value;
+        $entity_uuid = $entity->get('entity_uuid')->value;
+        $storage = \Drupal::entityTypeManager()->getStorage($entity_type);
+        $storage_item = $storage->loadByProperties(['uuid' => $entity_uuid]);
+        $imported_item = $storage_item ? reset($storage_item) : NULL;
+      }
+      catch (\Throwable $e) {
+        \Drupal::logger('entity_share_audit')->warning('Entity Share audit failed to load entity type={type} uuid={uuid}', [
+          'type' => $entity_type,
+          'uuid' => $entity_uuid,
+        ]);
+        return;
+      }
+
+      if ($imported_item) {
+
+        // Get the information of the logged in user running entity share.
+        $account = \Drupal::currentUser();
+        $account_name = $account->getAccountName();
+
+        \Drupal::logger('entity_share_audit')->notice(
+        'ENTITY SHARE operation={operation}  uid={uid} user={user} ID={id} type={type} label={label} time={time}', [
+          'operation' => $op,
+          'uid' => $account->id(),
+          'user' => $account_name,
+          'id' => $imported_item->id(),
+          'type' => $entity_type,
+          'label' => $imported_item->label(),
+          'time' => (new \DateTimeImmutable('now'))->format(DATE_ATOM),
+        ]);
+      }
+    }
+  }
+}

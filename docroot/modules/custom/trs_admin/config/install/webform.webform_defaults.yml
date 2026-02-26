@@ -1,0 +1,14 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - webform
+id: pillar_categories
+label: Pillar Categories
+category: General
+likert: false
+options: |
+  health: Health
+  retirement: Retirement
+  compensation: Compensation

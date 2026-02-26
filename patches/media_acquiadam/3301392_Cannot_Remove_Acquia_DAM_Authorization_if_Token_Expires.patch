@@ -1,0 +1,37 @@
+diff --git a/media_acquiadam.module b/media_acquiadam.module
+index 97e9b9c..c9e7a76 100644
+--- a/media_acquiadam.module
++++ b/media_acquiadam.module
+@@ -82,7 +82,31 @@ function media_acquiadam_unauthorize($form, FormStateInterface $form_state) {
+       ->get('media_acquiadam', $user->id(), 'account');
+ 
+     // Cancel the user token on Acquia DAM.
+-    $cancelled = AcquiadamAuthService::cancel($acquiadam_account['acquiadam_token']);
++    try {
++      $cancelled = AcquiadamAuthService::cancel($acquiadam_account['acquiadam_token']);
++    }
++    catch (exception $e) {
++
++      // Check if we got an 'Unauthorized' response.
++      if ($e->getCode() == '401') {
++
++        // The access token we are trying to cancel is the same token used to
++        // make the cancel() call to the API. If the token is already cancelled
++        // elsewhere, or has expired, our cancel call will throw this error.
++        // If we receive a 401 here, we should note the token as cancelled and
++        // proceed to the code below so the token is still removed from the
++        // database.
++        // If uncaught, this error will cause a WSOD and prevent us from
++        // unlinking tokens that produce a 401.
++        $cancelled = TRUE;
++
++      }
++      else {
++        // If this was any other error, rethrow it.
++        throw $e;
++      }
++
++    }
+ 
+     // Remove the Acquia DAM data (mainly the token) from the user account.
+     if ($cancelled) {

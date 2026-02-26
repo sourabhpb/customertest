@@ -1,0 +1,31 @@
+uuid: 492a8d35-b04f-4b54-935f-9c00d9cb7889
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.content_entity_browser
+  module:
+    - views
+name: table_row_eb
+label: 'Table Row EB'
+display: iframe
+display_configuration:
+  width: '650'
+  height: '500'
+  link_text: 'Select Table Rows'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: single
+widget_selector_configuration: {  }
+widgets:
+  39f11cb0-87d1-49f0-83fa-68a855127d9a:
+    id: view
+    uuid: 39f11cb0-87d1-49f0-83fa-68a855127d9a
+    label: view
+    weight: 1
+    settings:
+      submit_text: 'Select Table Rows'
+      auto_select: false
+      view: content_entity_browser
+      view_display: entity_browser_4

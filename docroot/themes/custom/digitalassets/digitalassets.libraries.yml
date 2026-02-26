@@ -1,0 +1,7 @@
+digitalassets-scripts:
+  js:
+    js/custom.js: {}
+    js/login-form.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal.dialog.ajax

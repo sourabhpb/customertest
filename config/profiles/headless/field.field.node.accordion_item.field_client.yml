@@ -1,0 +1,29 @@
+uuid: 32fcea51-467c-4e01-85b2-4fb688d779e0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_client
+    - node.type.accordion_item
+    - taxonomy.vocabulary.client
+id: node.accordion_item.field_client
+field_name: field_client
+entity_type: node
+bundle: accordion_item
+label: Client
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      client: client
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

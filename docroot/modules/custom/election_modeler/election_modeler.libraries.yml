@@ -1,0 +1,12 @@
+iron_mountain:
+  version: VERSION
+  css:
+    theme:
+      css/iron_mountain/iron_mountain.css: {}
+  js:
+    js/iron_mountain/iron_mountain.js: {}
+  dependencies:
+    - core/jquery
+    - core/once
+    - core/drupalSettings
+    - core/drupal.dialog

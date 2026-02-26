@@ -1,0 +1,17 @@
+_core:
+  default_config_hash: xY2pxVgSDecUqJ6WDAhrrRzsOYtWB_z59gKaGK6x7NY
+block_inactive_users_send_email: false
+block_inactive_users_idle_time: '3'
+block_inactive_users_from_email: noreply@acquia.fidelitymicrosite.com
+block_inactive_users_email_content: "Dear User,\r\n\r\nYour user account on [site:name] [site:base-url] has been disabled due to 90 days of Inactivity. Click here to reactivate [activation-link].\r\n\r\nIf you have any questions please free to reach out X-Force Squad.\r\n\r\nThank you!"
+block_inactive_users_email_subject: 'User disabled due to 90 days of Inactivity.'
+block_inactive_users_warn_send_email: 1
+block_inactive_users_days_until_blocked: 30
+block_inactive_users_warn_from_email: '[site:mail]'
+block_inactive_users_warn_email_subject: 'Acquia Content Management System Access Removal Notice Use It or Lose It'
+block_inactive_users_warn_email_content: '<p>Our records indicate that you have an active role in this Content Management System (CMS) and have not logged in for at least 60 days. If you have a business need to maintain CMS access, please login to this <a href="[site:url]/user/login">[site:name]</a> to ensure your access is retained. </p><p>Additional Information: Use It or Lose It </p><p>Managing systems access effectively and efficiently is important to reduce risk across the firm. Unused accounts and access can be leveraged to compromise applications and pose security threats. “Use It or Lose It” (UIoLI) processes remove CMS access for any Associate who has not used the CMS for 90 days. If a need for access re-emerges at a later date, Associates can submit a new Access/Permissions request via <a href="https://confluence.fmr.com/x/jgEOXg">X-Force Intake</a> process. For additional information and FAQs please see: <a href="https://confluence.fmr.com/x/pyI9aw">Use It or Lose It</a>. </p><p>Please do not reply to this email. This inbox is not managed.</p>'
+block_inactive_users_include_never_accessed: true
+block_inactive_users_exclude_roles:
+  authenticated: authenticated
+  administrator: administrator
+  content_consumer: content_consumer

@@ -1,0 +1,18 @@
+uuid: 487b265d-09d0-4625-ae08-e09a2c2b5792
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.document
+id: media.document.scheduled_transition_state
+field_name: scheduled_transition_state
+entity_type: media
+bundle: document
+label: 'Scheduled transition state'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,4 @@
+services:
+  common_services.common_services_service:
+    class: Drupal\common_services\Service\CommonServicesService
+    arguments: ['@entity_type.manager','@config.factory','@logger.factory']

@@ -1,0 +1,19 @@
+uuid: 9e35c64b-7aa0-4cad-ba9d-95eee20b16c3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_attribute_4
+    - node.type.custom_menu
+id: node.custom_menu.field_attribute_4
+field_name: field_attribute_4
+entity_type: node
+bundle: custom_menu
+label: 'Attribute 4'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

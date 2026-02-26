@@ -1,0 +1,267 @@
+uuid: 11d91130-754b-4e79-bd76-a0c4733a1788
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.cohesion
+    - filter.format.plain_text_2
+    - filter.format.rich_text
+    - media.type.acquia_dam_asset
+    - media.type.acquia_dam_audio
+    - node.type.accordion_container
+    - node.type.accordion_item
+    - node.type.article
+    - node.type.basic_page
+    - node.type.conditional_text_blocks
+    - node.type.custom_menu
+    - node.type.event
+    - node.type.global_metadata
+    - node.type.live_session
+    - node.type.promo_blocks
+    - node.type.shared_content_blocks
+    - node.type.table
+    - node.type.table_row
+    - rest.resource.rest_menu_item
+    - taxonomy.vocabulary.article_category
+    - taxonomy.vocabulary.asset_type
+    - taxonomy.vocabulary.client
+    - taxonomy.vocabulary.event_category
+    - taxonomy.vocabulary.page_ids
+  module:
+    - akamai_cache_purge
+    - consumers
+    - content_moderation
+    - entity_browser
+    - entity_share
+    - entity_share_client
+    - entity_share_server
+    - field_permissions
+    - file
+    - filter
+    - lightning_core
+    - media
+    - menu_link_attributes
+    - node
+    - openapi
+    - path
+    - pathauto
+    - permissions_by_term
+    - rest
+    - rest_menu_items
+    - role_delegation
+    - shortcut
+    - system
+    - taxonomy
+    - token_custom
+    - toolbar
+    - update
+    - userprotect
+    - views_ui
+third_party_settings:
+  lightning_core:
+    description: ''
+id: site_builder
+label: 'Site Builder'
+weight: 27
+is_admin: null
+permissions:
+  - 'access accordion_container_eb entity browser pages'
+  - 'access accordion_item_eb entity browser pages'
+  - 'access administration pages'
+  - 'access conditional_text_block_eb entity browser pages'
+  - 'access content'
+  - 'access content overview'
+  - 'access content_block_eb entity browser pages'
+  - 'access custom_menu_eb entity browser pages'
+  - 'access files overview'
+  - 'access openapi api docs'
+  - 'access shared_content_block_eb entity browser pages'
+  - 'access shortcuts'
+  - 'access table_eb entity browser pages'
+  - 'access table_row_eb entity browser pages'
+  - 'access taxonomy overview'
+  - 'access toolbar'
+  - 'access user profiles'
+  - 'add consumer entities'
+  - 'administer account settings'
+  - 'administer consumer entities'
+  - 'administer custom token types'
+  - 'administer custom tokens'
+  - 'administer menu'
+  - 'administer menu link attributes'
+  - 'administer nodes'
+  - 'administer pathauto'
+  - 'administer rest menu items'
+  - 'administer rest resources'
+  - 'administer site configuration'
+  - 'administer url aliases'
+  - 'administer users'
+  - 'administer views'
+  - administer_channel_entity
+  - administer_import_config_entity
+  - administer_import_status_entities
+  - administer_remote_entity
+  - 'assign content_consumer role'
+  - 'assign content_editor role'
+  - 'assign content_manager role'
+  - 'assign content_publisher role'
+  - 'assign site_builder role'
+  - 'create accordion_container content'
+  - 'create accordion_item content'
+  - 'create acquia_dam_asset media'
+  - 'create acquia_dam_audio media'
+  - 'create article content'
+  - 'create basic_page content'
+  - 'create conditional_text_blocks content'
+  - 'create custom_menu content'
+  - 'create event content'
+  - 'create field_accordion_container_id'
+  - 'create field_accordion_item_unique_id'
+  - 'create field_card_type'
+  - 'create field_co'
+  - 'create field_column_10_id'
+  - 'create field_column_1_id'
+  - 'create field_column_2_id'
+  - 'create field_column_4_'
+  - 'create field_column_5_id'
+  - 'create field_column_6_id'
+  - 'create field_column_7_id'
+  - 'create field_column_8_id'
+  - 'create field_column_9_id'
+  - 'create field_dollar_amount'
+  - 'create field_event_unique_id'
+  - 'create field_is_sub_header'
+  - 'create field_page_id'
+  - 'create field_promo_block_unique_id'
+  - 'create field_row_sort_order'
+  - 'create field_row_unique_id'
+  - 'create field_sort_order'
+  - 'create field_table_columns'
+  - 'create field_table_unique_id'
+  - 'create field_text_block_id'
+  - 'create field_text_block_sort_order'
+  - 'create global_metadata content'
+  - 'create live_session content'
+  - 'create promo_blocks content'
+  - 'create shared_content_blocks content'
+  - 'create table content'
+  - 'create table_row content'
+  - 'create terms in article_category'
+  - 'create terms in asset_type'
+  - 'create terms in client'
+  - 'create terms in event_category'
+  - 'create terms in page_ids'
+  - 'create url aliases'
+  - 'delete any accordion_container content'
+  - 'delete any accordion_item content'
+  - 'delete any article content'
+  - 'delete any basic_page content'
+  - 'delete any conditional_text_blocks content'
+  - 'delete any custom_menu content'
+  - 'delete any event content'
+  - 'delete any global_metadata content'
+  - 'delete any live_session content'
+  - 'delete any promo_blocks content'
+  - 'delete any shared_content_blocks content'
+  - 'delete any table content'
+  - 'delete any table_row content'
+  - 'delete own consumer entities'
+  - 'delete own shared_content_blocks content'
+  - 'delete shared_content_blocks revisions'
+  - 'delete terms in article_category'
+  - 'delete terms in asset_type'
+  - 'delete terms in client'
+  - 'delete terms in event_category'
+  - 'delete terms in page_ids'
+  - 'edit any accordion_container content'
+  - 'edit any accordion_item content'
+  - 'edit any article content'
+  - 'edit any basic_page content'
+  - 'edit any conditional_text_blocks content'
+  - 'edit any custom_menu content'
+  - 'edit any event content'
+  - 'edit any global_metadata content'
+  - 'edit any live_session content'
+  - 'edit any promo_blocks content'
+  - 'edit any shared_content_blocks content'
+  - 'edit any table content'
+  - 'edit any table_row content'
+  - 'edit field_accordion_container_id'
+  - 'edit field_accordion_item_unique_id'
+  - 'edit field_card_type'
+  - 'edit field_co'
+  - 'edit field_column_10_id'
+  - 'edit field_column_1_id'
+  - 'edit field_column_2_id'
+  - 'edit field_column_4_'
+  - 'edit field_column_5_id'
+  - 'edit field_column_6_id'
+  - 'edit field_column_7_id'
+  - 'edit field_column_8_id'
+  - 'edit field_column_9_id'
+  - 'edit field_dollar_amount'
+  - 'edit field_event_unique_id'
+  - 'edit field_is_sub_header'
+  - 'edit field_page_id'
+  - 'edit field_promo_block_unique_id'
+  - 'edit field_row_sort_order'
+  - 'edit field_row_unique_id'
+  - 'edit field_sort_order'
+  - 'edit field_table_columns'
+  - 'edit field_table_unique_id'
+  - 'edit field_text_block_id'
+  - 'edit field_text_block_sort_order'
+  - 'edit own shared_content_blocks content'
+  - 'edit terms in article_category'
+  - 'edit terms in asset_type'
+  - 'edit terms in client'
+  - 'edit terms in event_category'
+  - 'edit terms in page_ids'
+  - entity_share_access_config_pages
+  - entity_share_client_display_errors
+  - entity_share_client_pull_content
+  - entity_share_server_access_channels
+  - 'purge akamai cache by cp code'
+  - 'restful get rest_menu_item'
+  - 'revert shared_content_blocks revisions'
+  - 'show term permission form on term page'
+  - 'show term permissions on user edit page'
+  - 'update own consumer entities'
+  - 'use text format cohesion'
+  - 'use text format plain_text_2'
+  - 'use text format rich_text'
+  - userprotect.account.edit
+  - userprotect.mail.edit
+  - userprotect.pass.edit
+  - 'view any unpublished content'
+  - 'view field_accordion_container_id'
+  - 'view field_accordion_item_unique_id'
+  - 'view field_card_type'
+  - 'view field_co'
+  - 'view field_column_10_id'
+  - 'view field_column_1_id'
+  - 'view field_column_2_id'
+  - 'view field_column_4_'
+  - 'view field_column_5_id'
+  - 'view field_column_6_id'
+  - 'view field_column_7_id'
+  - 'view field_column_8_id'
+  - 'view field_column_9_id'
+  - 'view field_dollar_amount'
+  - 'view field_event_unique_id'
+  - 'view field_is_sub_header'
+  - 'view field_page_id'
+  - 'view field_promo_block_unique_id'
+  - 'view field_row_sort_order'
+  - 'view field_row_unique_id'
+  - 'view field_sort_order'
+  - 'view field_table_columns'
+  - 'view field_table_unique_id'
+  - 'view field_text_block_id'
+  - 'view field_text_block_sort_order'
+  - 'view own consumer entities'
+  - 'view own unpublished content'
+  - 'view shared_content_blocks revisions'
+  - 'view the administration theme'
+  - 'view update notifications'
+  - 'view user email addresses'

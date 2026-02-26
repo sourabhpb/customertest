@@ -1,0 +1,18 @@
+uuid: bf8d58d8-d8f2-43a3-a7f0-55dd558a554c
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_asset
+id: media.acquia_dam_asset.created
+field_name: created
+entity_type: media
+bundle: acquia_dam_asset
+label: 'Authored on'
+description: 'The time the media item was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: 'Drupal\media\Entity\Media::getRequestTime'
+settings: {  }
+field_type: created

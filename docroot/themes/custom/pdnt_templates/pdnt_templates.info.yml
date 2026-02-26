@@ -1,0 +1,29 @@
+name: Fidelity PDNT Template 1.0.0
+type: theme
+description: Fidelity PDNT Template theme
+core: 8.x
+core_version_requirement: ^8 || ^9 || ^10
+
+# Defines the base theme.
+base theme: cohesion_theme
+
+libraries:
+  - pdnt_templates/fidelity-pdnt-template-scripts
+  - pdnt_templates/pdnt-templates-styles
+
+libraries-override:
+  charts_c3/charts_c3:
+    js:
+      js/charts_c3.js: js/charts_c3.js
+
+cohesion: true
+
+# Defines theme regions available.
+regions:
+  header: Header
+  featured: Featured
+  content: Content
+  sidebar_first: First sidebar
+  sidebar_second: Second sidebar
+  footer: Footer
+  dx8_hidden: DX8 hidden region

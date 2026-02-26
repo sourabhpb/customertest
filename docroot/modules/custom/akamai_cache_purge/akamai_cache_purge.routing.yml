@@ -1,0 +1,23 @@
+akamai_cache_purge.settings_form:
+  path: "/admin/config/services/akamai_cache_settings"
+  defaults:
+    _title: "Akamai Cache Settings"
+    _form: 'Drupal\akamai_cache_purge\Form\AkamaiCachePurgeSettingsForm'
+  requirements:
+    _permission: "administer akamai settings"
+
+akamai_cache_purge.confirmation_form:
+  path: "/admin/akamai_purge_confirm"
+  defaults:
+    _title: "Akamai Purge Confirmation"
+    _form: 'Drupal\akamai_cache_purge\Form\AkamaiCachePurgeConfirmForm'
+  requirements:
+    _permission: "purge akamai cache by cp code"
+
+akamai_cache_purge.purge_akamai_cache:
+  path: '/admin/purge_akamai_cache'
+  defaults:
+    _controller: 'Drupal\akamai_cache_purge\Controller\AkamaiCachePurgeController::purgeCacheByCpcode'
+    _title: 'Administration'
+  requirements:
+    _permission: 'purge akamai cache by cp code'

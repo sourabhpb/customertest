@@ -1,0 +1,22 @@
+uuid: 21b19e54-a2ad-4ead-994b-b2f59385940f
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_audio
+id: media.acquia_dam_audio.status
+field_name: status
+entity_type: media
+bundle: acquia_dam_audio
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

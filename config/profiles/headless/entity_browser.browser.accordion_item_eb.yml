@@ -1,0 +1,31 @@
+uuid: 645a1c33-d953-4310-bf02-839dfe48d9e6
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.content_entity_browser
+  module:
+    - views
+name: accordion_item_eb
+label: 'Accordion Item EB'
+display: iframe
+display_configuration:
+  width: '650'
+  height: '500'
+  link_text: 'Select Accordion Items'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: single
+widget_selector_configuration: {  }
+widgets:
+  dfd39e99-3251-4fde-a9ed-cf566ef473d9:
+    id: view
+    uuid: dfd39e99-3251-4fde-a9ed-cf566ef473d9
+    label: view
+    weight: 1
+    settings:
+      submit_text: 'Select Accordion Items'
+      auto_select: false
+      view: content_entity_browser
+      view_display: entity_browser_6

@@ -1,0 +1,18 @@
+uuid: d583968f-097e-4da3-96ea-738ad798378d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.moderation_state
+field_name: moderation_state
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Moderation state'
+description: 'The moderation state of this piece of content.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,23 @@
+uuid: b68ed1aa-6ec0-4a2f-be1c-3d43098842bc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_media_in_library
+    - media.type.acquia_dam_image
+id: media.acquia_dam_image.field_media_in_library
+field_name: field_media_in_library
+entity_type: media
+bundle: acquia_dam_image
+label: 'Show in media library'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'Shown in media library'
+  off_label: 'Hidden in media library'
+field_type: boolean

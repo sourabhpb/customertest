@@ -1,0 +1,905 @@
+uuid: 94436845-7c91-47be-bee2-cca9b8bc4682
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_accordion_container_id
+    - field.storage.node.field_accordion_item_unique_id
+    - field.storage.node.field_article_content_1
+    - field.storage.node.field_article_content_2
+    - field.storage.node.field_article_content_3
+    - field.storage.node.field_article_content_4
+    - field.storage.node.field_article_description
+    - field.storage.node.field_article_unique_id
+    - field.storage.node.field_asset_type
+    - field.storage.node.field_card_type
+    - field.storage.node.field_client
+    - field.storage.node.field_co
+    - field.storage.node.field_column_1
+    - field.storage.node.field_column_10
+    - field.storage.node.field_column_10_id
+    - field.storage.node.field_column_10_tooltip
+    - field.storage.node.field_column_1_id
+    - field.storage.node.field_column_1_tooltip
+    - field.storage.node.field_column_2
+    - field.storage.node.field_column_2_id
+    - field.storage.node.field_column_2_tooltip
+    - field.storage.node.field_column_3
+    - field.storage.node.field_column_3_tooltip
+    - field.storage.node.field_column_4
+    - field.storage.node.field_column_4_
+    - field.storage.node.field_column_4_tooltip
+    - field.storage.node.field_column_5
+    - field.storage.node.field_column_5_id
+    - field.storage.node.field_column_5_tooltip
+    - field.storage.node.field_column_6
+    - field.storage.node.field_column_6_id
+    - field.storage.node.field_column_6_tooltip
+    - field.storage.node.field_column_7
+    - field.storage.node.field_column_7_id
+    - field.storage.node.field_column_8
+    - field.storage.node.field_column_8_id
+    - field.storage.node.field_column_8_tooltip
+    - field.storage.node.field_column_9
+    - field.storage.node.field_column_9_id
+    - field.storage.node.field_column_9_tooltip
+    - field.storage.node.field_column_tooltip
+    - field.storage.node.field_conditional_text
+    - field.storage.node.field_disclaimer_text
+    - field.storage.node.field_dollar_amount
+    - field.storage.node.field_event_category
+    - field.storage.node.field_event_description
+    - field.storage.node.field_event_label_1
+    - field.storage.node.field_event_label_2
+    - field.storage.node.field_event_label_3
+    - field.storage.node.field_event_text_1
+    - field.storage.node.field_event_text_2
+    - field.storage.node.field_event_text_3
+    - field.storage.node.field_event_unique_id
+    - field.storage.node.field_is_searchable
+    - field.storage.node.field_page_id
+    - field.storage.node.field_promo_block_unique_id
+    - field.storage.node.field_promo_image_widen_link
+    - field.storage.node.field_promo_link
+    - field.storage.node.field_promo_text
+    - field.storage.node.field_promo_title
+    - field.storage.node.field_promo_title_tool_tip
+    - field.storage.node.field_row_unique_id
+    - field.storage.node.field_table_title
+    - field.storage.node.field_table_unique_id
+    - field.storage.node.field_tags
+    - field.storage.node.field_text_block_id
+    - field.storage.node.field_validation_text
+    - field.storage.taxonomy_term.field_client_id
+    - search_api.server.acquia_search_server
+  module:
+    - acquia_search
+    - node
+    - search_api_solr
+    - taxonomy
+third_party_settings:
+  acquia_search:
+    use_edismax: 0
+  search_api_solr:
+    finalize: false
+    commit_before_finalize: false
+    commit_after_finalize: false
+    debug_finalize: false
+    highlighter:
+      maxAnalyzedChars: 51200
+      fragmenter: gap
+      usePhraseHighlighter: true
+      highlightMultiTerm: true
+      preserveMulti: false
+      regex:
+        slop: 0.5
+        pattern: blank
+        maxAnalyzedChars: 10000
+      highlight:
+        mergeContiguous: false
+        requireFieldMatch: false
+        snippets: 3
+        fragsize: 0
+    mlt:
+      mintf: 1
+      mindf: 1
+      maxdf: 0
+      maxdfpct: 0
+      minwl: 0
+      maxwl: 0
+      maxqt: 100
+      maxntp: 2000
+      boost: false
+      interestingTerms: none
+    term_modifiers:
+      slop: 3
+      fuzzy: 1
+    advanced:
+      index_prefix: ''
+      collection: ''
+      timezone: ''
+    multilingual:
+      limit_to_content_language: false
+      include_language_independent: true
+      use_language_undefined_as_fallback_language: false
+      specific_languages:
+        en: '0'
+      use_universal_collation: false
+_core:
+  default_config_hash: m3BA7ry9oerhED2EXWWHra57A4vZj7Eobsr5-29dq4M
+id: acquia_search_index
+name: 'Acquia Search Solr Index'
+description: ''
+read_only: false
+field_settings:
+  field_accordion_container_id:
+    label: 'Acquia Search: Accordion Container Id'
+    datasource_id: 'entity:node'
+    property_path: field_accordion_container_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_accordion_container_id
+  field_accordion_item_unique_id_1:
+    label: 'Acquia Search: Accordion Item Unique Id'
+    datasource_id: 'entity:node'
+    property_path: field_accordion_item_unique_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_accordion_item_unique_id
+  field_article_content_1:
+    label: 'Acquia Search: Article Content 1'
+    datasource_id: 'entity:node'
+    property_path: field_article_content_1
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_article_content_1
+  field_article_content_2:
+    label: 'Acquia Search: Article Content 2'
+    datasource_id: 'entity:node'
+    property_path: field_article_content_2
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_article_content_2
+  field_article_content_3:
+    label: 'Acquia Search: Article Content 3'
+    datasource_id: 'entity:node'
+    property_path: field_article_content_3
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_article_content_3
+  field_article_content_4:
+    label: 'Acquia Search: Article Content 4'
+    datasource_id: 'entity:node'
+    property_path: field_article_content_4
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_article_content_4
+  field_article_description:
+    label: 'Acquia Search: Article Description'
+    datasource_id: 'entity:node'
+    property_path: field_article_description
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_article_description
+  field_article_unique_id:
+    label: 'Acquia Search: Article Unique Id'
+    datasource_id: 'entity:node'
+    property_path: field_article_unique_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_article_unique_id
+  field_card_type:
+    label: 'Acquia Search: Card Type'
+    datasource_id: 'entity:node'
+    property_path: field_card_type
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_card_type
+  field_client:
+    label: 'Acquia Search: Client'
+    datasource_id: 'entity:node'
+    property_path: field_client
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_client
+  field_client_id:
+    label: 'Acquia Search: Client » Taxonomy term » Client ID'
+    datasource_id: 'entity:node'
+    property_path: 'field_client:entity:field_client_id'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_client
+        - field.storage.taxonomy_term.field_client_id
+      module:
+        - taxonomy
+  field_co:
+    label: 'Acquia Search: Column 3 ID'
+    datasource_id: 'entity:node'
+    property_path: field_co
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_co
+  field_column_1:
+    label: 'Acquia Search: Column 1'
+    datasource_id: 'entity:node'
+    property_path: field_column_1
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_1
+  field_column_10:
+    label: 'Acquia Search: Column 10'
+    datasource_id: 'entity:node'
+    property_path: field_column_10
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_10
+  field_column_10_id:
+    label: 'Acquia Search: Column 10 ID'
+    datasource_id: 'entity:node'
+    property_path: field_column_10_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_column_10_id
+  field_column_10_tooltip:
+    label: 'Acquia Search: Column 10 Tooltip'
+    datasource_id: 'entity:node'
+    property_path: field_column_10_tooltip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_10_tooltip
+  field_column_1_id:
+    label: 'Acquia Search: Column 1 ID'
+    datasource_id: 'entity:node'
+    property_path: field_column_1_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_column_1_id
+  field_column_1_tooltip:
+    label: 'Acquia Search: Column 1 Tooltip'
+    datasource_id: 'entity:node'
+    property_path: field_column_1_tooltip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_1_tooltip
+  field_column_2:
+    label: 'Acquia Search: Column 2'
+    datasource_id: 'entity:node'
+    property_path: field_column_2
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_2
+  field_column_2_id:
+    label: 'Acquia Search: Column 2 ID'
+    datasource_id: 'entity:node'
+    property_path: field_column_2_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_column_2_id
+  field_column_2_tooltip:
+    label: 'Acquia Search: Column 2 Tooltip'
+    datasource_id: 'entity:node'
+    property_path: field_column_2_tooltip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_2_tooltip
+  field_column_3:
+    label: 'Acquia Search: Column 3'
+    datasource_id: 'entity:node'
+    property_path: field_column_3
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_3
+  field_column_3_tooltip:
+    label: 'Acquia Search: Column 3 Tooltip'
+    datasource_id: 'entity:node'
+    property_path: field_column_3_tooltip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_3_tooltip
+  field_column_4:
+    label: 'Acquia Search: Column 4'
+    datasource_id: 'entity:node'
+    property_path: field_column_4
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_4
+  field_column_4_:
+    label: 'Acquia Search: Column 4 ID'
+    datasource_id: 'entity:node'
+    property_path: field_column_4_
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_column_4_
+  field_column_4_tooltip:
+    label: 'Acquia Search: Column 4 Tooltip'
+    datasource_id: 'entity:node'
+    property_path: field_column_4_tooltip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_4_tooltip
+  field_column_5:
+    label: 'Acquia Search: Column 5'
+    datasource_id: 'entity:node'
+    property_path: field_column_5
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_5
+  field_column_5_id:
+    label: 'Acquia Search: Column 5 ID'
+    datasource_id: 'entity:node'
+    property_path: field_column_5_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_column_5_id
+  field_column_5_tooltip:
+    label: 'Acquia Search: Column 5 Tooltip'
+    datasource_id: 'entity:node'
+    property_path: field_column_5_tooltip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_5_tooltip
+  field_column_6:
+    label: 'Acquia Search: Column 6'
+    datasource_id: 'entity:node'
+    property_path: field_column_6
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_6
+  field_column_6_id:
+    label: 'Acquia Search: Column 6 ID'
+    datasource_id: 'entity:node'
+    property_path: field_column_6_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_column_6_id
+  field_column_6_tooltip:
+    label: 'Acquia Search: Column 6 Tooltip'
+    datasource_id: 'entity:node'
+    property_path: field_column_6_tooltip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_6_tooltip
+  field_column_7:
+    label: 'Acquia Search: Column 7'
+    datasource_id: 'entity:node'
+    property_path: field_column_7
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_7
+  field_column_7_id:
+    label: 'Acquia Search: Column 7 ID'
+    datasource_id: 'entity:node'
+    property_path: field_column_7_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_column_7_id
+  field_column_8:
+    label: 'Acquia Search: Column 8'
+    datasource_id: 'entity:node'
+    property_path: field_column_8
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_8
+  field_column_8_id:
+    label: 'Acquia Search: Column 8 ID'
+    datasource_id: 'entity:node'
+    property_path: field_column_8_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_column_8_id
+  field_column_8_tooltip:
+    label: 'Acquia Search: Column 8 Tooltip'
+    datasource_id: 'entity:node'
+    property_path: field_column_8_tooltip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_8_tooltip
+  field_column_9:
+    label: 'Acquia Search: Column 9'
+    datasource_id: 'entity:node'
+    property_path: field_column_9
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_9
+  field_column_9_id:
+    label: 'Acquia Search: Column 9 ID'
+    datasource_id: 'entity:node'
+    property_path: field_column_9_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_column_9_id
+  field_column_9_tooltip:
+    label: 'Acquia Search: Column 9 Tooltip'
+    datasource_id: 'entity:node'
+    property_path: field_column_9_tooltip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_9_tooltip
+  field_column_tooltip:
+    label: 'Acquia Search: Column 7 Tooltip'
+    datasource_id: 'entity:node'
+    property_path: field_column_tooltip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_column_tooltip
+  field_conditional_text:
+    label: 'Acquia Search: Conditional Text'
+    datasource_id: 'entity:node'
+    property_path: field_conditional_text
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_conditional_text
+  field_disclaimer_text:
+    label: 'Acquia Search: Disclaimer Text'
+    datasource_id: 'entity:node'
+    property_path: field_disclaimer_text
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_disclaimer_text
+  field_dollar_amount:
+    label: 'Acquia Search: Dollar Amount Token'
+    datasource_id: 'entity:node'
+    property_path: field_dollar_amount
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_dollar_amount
+  field_event_category:
+    label: 'Acquia Search: Event Category'
+    datasource_id: 'entity:node'
+    property_path: field_event_category
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_event_category
+  field_event_description:
+    label: 'Acquia Search: Event Description'
+    datasource_id: 'entity:node'
+    property_path: field_event_description
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_event_description
+  field_event_label_1:
+    label: 'Acquia Search: Event Label 1'
+    datasource_id: 'entity:node'
+    property_path: field_event_label_1
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_event_label_1
+  field_event_label_2:
+    label: 'Acquia Search: Event Label 2'
+    datasource_id: 'entity:node'
+    property_path: field_event_label_2
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_event_label_2
+  field_event_label_3:
+    label: 'Acquia Search: Event Label 3'
+    datasource_id: 'entity:node'
+    property_path: field_event_label_3
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_event_label_3
+  field_event_text_1:
+    label: 'Acquia Search: Event Text 1'
+    datasource_id: 'entity:node'
+    property_path: field_event_text_1
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_event_text_1
+  field_event_text_2:
+    label: 'Acquia Search: Event Text 2'
+    datasource_id: 'entity:node'
+    property_path: field_event_text_2
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_event_text_2
+  field_event_text_3:
+    label: 'Acquia Search: Event Text 3'
+    datasource_id: 'entity:node'
+    property_path: field_event_text_3
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_event_text_3
+  field_event_unique_id:
+    label: 'Acquia Search: Event Unique Id'
+    datasource_id: 'entity:node'
+    property_path: field_event_unique_id
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_event_unique_id
+  field_page_id:
+    label: 'Acquia Search: Select Page'
+    datasource_id: 'entity:node'
+    property_path: field_page_id
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_page_id
+  field_promo_block_unique_id:
+    label: 'Acquia Search: Promo Block Unique Id'
+    datasource_id: 'entity:node'
+    property_path: field_promo_block_unique_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_promo_block_unique_id
+  field_promo_image_widen_link:
+    label: 'Acquia Search: Promo Image Widen Link'
+    datasource_id: 'entity:node'
+    property_path: field_promo_image_widen_link
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_promo_image_widen_link
+  field_promo_link:
+    label: 'Acquia Search: Promo Link'
+    datasource_id: 'entity:node'
+    property_path: field_promo_link
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_promo_link
+  field_promo_text:
+    label: 'Acquia Search: Promo Text'
+    datasource_id: 'entity:node'
+    property_path: field_promo_text
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_text
+  field_promo_title:
+    label: 'Acquia Search: Promo Title'
+    datasource_id: 'entity:node'
+    property_path: field_promo_title
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_title
+  field_promo_title_tool_tip:
+    label: 'Acquia Search: Promo Title Tool Tip'
+    datasource_id: 'entity:node'
+    property_path: field_promo_title_tool_tip
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_title_tool_tip
+  field_row_unique_id:
+    label: 'Acquia Search: Row Unique Id'
+    datasource_id: 'entity:node'
+    property_path: field_row_unique_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_row_unique_id
+  field_table_title:
+    label: 'Acquia Search: Table Title'
+    datasource_id: 'entity:node'
+    property_path: field_table_title
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_table_title
+  field_table_unique_id:
+    label: 'Acquia Search: Table Unique Id'
+    datasource_id: 'entity:node'
+    property_path: field_table_unique_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_table_unique_id
+  field_tags:
+    label: 'Acquia Search: Tags'
+    datasource_id: 'entity:node'
+    property_path: field_tags
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_tags
+  field_text_block_id:
+    label: 'Acquia Search: Text Block Id'
+    datasource_id: 'entity:node'
+    property_path: field_text_block_id
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_text_block_id
+  field_validation_text:
+    label: 'Acquia Search: Validation Text'
+    datasource_id: 'entity:node'
+    property_path: field_validation_text
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_validation_text
+  is_searchable:
+    label: 'Acquia Search: Is Searchable'
+    datasource_id: 'entity:node'
+    property_path: field_is_searchable
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_is_searchable
+  name:
+    label: 'Acquia Search: Asset Type » Tt'
+    datasource_id: 'entity:node'
+    property_path: 'field_asset_type:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_asset_type
+      module:
+        - taxonomy
+  name_1:
+    label: 'Acquia Search: Event Category » Taxonomy term » Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_event_category:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_event_category
+      module:
+        - taxonomy
+  nid:
+    label: 'Acquia Search: ID'
+    datasource_id: 'entity:node'
+    property_path: nid
+    type: integer
+    dependencies:
+      module:
+        - node
+  node_grants:
+    label: 'Node access information'
+    property_path: search_api_node_grants
+    type: string
+    indexed_locked: true
+    type_locked: true
+    hidden: true
+  status:
+    label: 'Acquia Search: status'
+    datasource_id: 'entity:node'
+    property_path: status
+    type: boolean
+    indexed_locked: true
+    type_locked: true
+    dependencies:
+      module:
+        - node
+  tid:
+    label: 'Acquia Search: Select Page » Taxonomy term » Term ID'
+    datasource_id: 'entity:node'
+    property_path: 'field_page_id:entity:tid'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_page_id
+      module:
+        - taxonomy
+  title:
+    label: 'Acquia Search: Title'
+    datasource_id: 'entity:node'
+    property_path: title
+    type: text
+    dependencies:
+      module:
+        - node
+  title_1:
+    label: 'Acquia Search: Promo Image Widen Link » Link text'
+    datasource_id: 'entity:node'
+    property_path: 'field_promo_image_widen_link:title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_image_widen_link
+  title_2:
+    label: 'Acquia Search: Promo Link » Link text'
+    datasource_id: 'entity:node'
+    property_path: 'field_promo_link:title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_promo_link
+  type:
+    label: 'Acquia Search: Content type'
+    datasource_id: 'entity:node'
+    property_path: type
+    type: string
+    dependencies:
+      module:
+        - node
+  uid:
+    label: 'Acquia Search: uid'
+    datasource_id: 'entity:node'
+    property_path: uid
+    type: integer
+    indexed_locked: true
+    type_locked: true
+    dependencies:
+      module:
+        - node
+datasource_settings:
+  'entity:node':
+    bundles:
+      default: true
+      selected: {  }
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  auto_aggregated_fulltext_field: {  }
+  content_access:
+    weights:
+      preprocess_query: -30
+  custom_value: {  }
+  entity_status: {  }
+  entity_type: {  }
+  highlight:
+    weights:
+      postprocess_query: 0
+    prefix: '<strong>'
+    suffix: '</strong>'
+    excerpt: true
+    excerpt_always: false
+    excerpt_length: 400
+    exclude_fields:
+      - title
+    highlight: server
+    highlight_partial: false
+  html_filter:
+    weights:
+      preprocess_index: -15
+      preprocess_query: -15
+    all_fields: true
+    fields:
+      - field_accordion_container_id
+      - field_accordion_item_unique_id_1
+      - field_article_content_1
+      - field_article_content_2
+      - field_article_content_3
+      - field_article_content_4
+      - field_article_description
+      - field_article_unique_id
+      - field_card_type
+      - field_client_id
+      - field_co
+      - field_column_1
+      - field_column_10
+      - field_column_10_id
+      - field_column_10_tooltip
+      - field_column_1_id
+      - field_column_1_tooltip
+      - field_column_2
+      - field_column_2_id
+      - field_column_2_tooltip
+      - field_column_3
+      - field_column_3_tooltip
+      - field_column_4
+      - field_column_4_
+      - field_column_4_tooltip
+      - field_column_5
+      - field_column_5_id
+      - field_column_5_tooltip
+      - field_column_6
+      - field_column_6_id
+      - field_column_6_tooltip
+      - field_column_7
+      - field_column_7_id
+      - field_column_8
+      - field_column_8_id
+      - field_column_8_tooltip
+      - field_column_9
+      - field_column_9_id
+      - field_column_9_tooltip
+      - field_column_tooltip
+      - field_conditional_text
+      - field_disclaimer_text
+      - field_dollar_amount
+      - field_event_category
+      - field_event_description
+      - field_event_label_1
+      - field_event_label_2
+      - field_event_label_3
+      - field_event_text_1
+      - field_event_text_2
+      - field_event_text_3
+      - field_event_unique_id
+      - field_promo_block_unique_id
+      - field_promo_image_widen_link
+      - field_promo_link
+      - field_promo_text
+      - field_promo_title
+      - field_promo_title_tool_tip
+      - field_row_unique_id
+      - field_table_title
+      - field_table_unique_id
+      - field_tags
+      - field_text_block_id
+      - field_validation_text
+      - name
+      - name_1
+      - title
+      - title_1
+      - title_2
+      - type
+    title: true
+    alt: true
+    tags:
+      b: 2
+      em: 1
+      h1: 5
+      h2: 3
+      h3: 2
+      strong: 2
+      u: 1
+  language_with_fallback: {  }
+  rendered_item: {  }
+  solr_date_range:
+    weights:
+      preprocess_index: 0
+  type_boost:
+    weights:
+      preprocess_index: 0
+    boosts:
+      'entity:node':
+        datasource_boost: 1.0
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  index_directly: false
+  track_changes_in_references: true
+server: acquia_search_server

@@ -1,0 +1,6 @@
+name: Custom CSV Importer
+type: module
+description: 'Import content from CSV.'
+package: CSV
+core_version_requirement: ^9 || ^10
+configure: custom_csv_importer.settings

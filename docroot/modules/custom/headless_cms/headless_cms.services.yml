@@ -1,0 +1,10 @@
+services:
+  headless_cms.headless_cms_subscriber:
+    class: Drupal\headless_cms\EventSubscriber\KernelResponseEventSubscriber
+    arguments: ['@request_stack','@current_route_match','@config.factory','@language_manager']
+    tags:
+      - { name: event_subscriber }
+  headless_cms.route_subscriber:
+    class: Drupal\headless_cms\Routing\RouteSubscriber
+    tags:
+      - { name: event_subscriber }

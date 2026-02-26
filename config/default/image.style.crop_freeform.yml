@@ -1,0 +1,17 @@
+uuid: 17d3f2dc-45f1-4c1c-9285-2763b82d4056
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.freeform
+  module:
+    - crop
+name: crop_freeform
+label: 'Cropped: Freeform'
+effects:
+  e260b16e-d789-4ae4-b165-abb27995c154:
+    uuid: e260b16e-d789-4ae4-b165-abb27995c154
+    id: crop_crop
+    weight: null
+    data:
+      crop_type: freeform

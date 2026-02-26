@@ -1,0 +1,14 @@
+uuid: 7b22058c-2a79-4914-8db1-62ab4a51759c
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.basic_page_reviewer
+  module:
+    - user
+id: user_remove_role_action.basic_page_reviewer
+label: 'Remove the Basic Page reviewer role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: basic_page_reviewer

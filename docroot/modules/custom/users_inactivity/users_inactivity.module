@@ -1,0 +1,156 @@
+<?php
+
+/**
+ * @file
+ * This File Contains Hook Alters.
+ */
+
+use Drupal\user\Entity\User;
+
+/**
+ * Implements hook_cron().
+ */
+function users_inactivity_cron() {
+  // Methods to Triiger for Each Cron Run.
+  users_inactivity_inactive_users_block_list();
+  users_inactivity_neveraccess_users_block_list();
+}
+
+/**
+ * Get inactive users based on User Last Access Date.
+ */
+function users_inactivity_inactive_users_block_list() {
+  $query = \Drupal::entityQuery('user')->condition('status', 1);
+  $query->accessCheck(TRUE);
+  // Don't Include the the admin account.
+  $query->condition('uid', 1, '!=');
+  $user_ids = $query->execute();
+  $users = User::loadMultiple($user_ids);
+  foreach ($users as $user) {
+    $last_access = $user->getLastAccessedTime();
+    $username = $user->get('name')->value;
+    $current_time = time();
+    $config = \Drupal::configFactory()->get('users_inactivity.email_message');
+    $email_subject = $config->get('email_message_subject');
+    $email_message = $config->get('email_message_body');
+    $inactive_users_idle_time = $config->get('inactive_users_idle_time');
+    // User Idle Days Conditon Check and then Trigger Email.
+    if (users_inactivity_timestampdiff($last_access, $current_time) == $inactive_users_idle_time) {
+      $mailManager = \Drupal::service('plugin.manager.mail');
+      $module = 'users_inactivity';
+      $key = 'inactive_users_email_form';
+      $to = $user->getEmail();
+      $siteName = \Drupal::config('system.site')->get('name');
+      $host = \Drupal::request()->getSchemeAndHttpHost();
+      $login_url = $host . '/user/login';
+      $params['sitename'] = $siteName;
+      $params['login_url'] = $login_url;
+      $params['username'] = $username;
+      $params['message'] = $email_message;
+      $params['subject'] = $email_subject;
+      $langcode = 'en';
+      $send = TRUE;
+      $result = $mailManager->mail($module, $key, $to, $langcode, $params, NULL, $send);
+      if ($result['result'] == TRUE) {
+        \Drupal::logger('email_remainder_last_access')->notice('email successfully sent to.' . $username);
+      }
+      else {
+        \Drupal::logger('email_remainder_last_access')->notice('Sending email message failed.' . $username);
+      }
+    }
+  }
+}
+
+/**
+ * Get users who have never accessed based on their User Last Access Date.
+ */
+function users_inactivity_neveraccess_users_block_list() {
+  $query = \Drupal::entityQuery('user')->condition('status', 1);
+  $query->accessCheck(TRUE);
+  // Don't block the admin account.
+  $query->condition('uid', 1, '!=');
+  $user_ids = $query->execute();
+  $users = User::loadMultiple($user_ids);
+  foreach ($users as $user) {
+    $last_access = $user->getLastAccessedTime();
+    $user_created = $user->getCreatedTime();
+    $username = $user->get('name')->value;
+    $current_time = time();
+    $config = \Drupal::configFactory()->get('users_inactivity.email_message');
+    $email_subject = $config->get('email_message_subject');
+    $email_message = $config->get('email_message_body');
+    $inactive_users_idle_time = $config->get('inactive_users_idle_time');
+    // User Idle Days Conditon Check and then Trigger Email.
+    if ($last_access == 0 || users_inactivity_timestampdiff_created($user_created, $current_time) == $inactive_users_idle_time) {
+      $mailManager = \Drupal::service('plugin.manager.mail');
+      $module = 'users_inactivity';
+      $key = 'inactive_users_email_form';
+      $to = $user->getEmail();
+      $siteName = \Drupal::config('system.site')->get('name');
+      $host = \Drupal::request()->getSchemeAndHttpHost();
+      $login_url = $host . '/user/login';
+      $params['sitename'] = $siteName;
+      $params['login_url'] = $login_url;
+      $params['username'] = $username;
+      $params['message'] = $email_message;
+      $params['subject'] = $email_subject;
+      $langcode = 'en';
+      $send = TRUE;
+      $result = $mailManager->mail($module, $key, $to, $langcode, $params, NULL, $send);
+
+      if ($result['result'] == TRUE) {
+        \Drupal::logger('email_remainder_never_access_users')->notice('email successfully sent to.' . $username);
+      }
+      else {
+        \Drupal::logger('email_remainder_never_access_users')->notice('Sending email message failed.' . $username);
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_mail().
+ */
+function users_inactivity_mail($key, &$message, $params) {
+  $token_replacements = [
+    '[user:name]' => $params['username'],
+    '[site:name]' => $params['sitename'],
+    '[site:login-url]' => $params['login_url'],
+  ];
+
+  switch ($key) {
+    case 'inactive_users_email_form':
+      $message['headers']['Content-Type'] = 'text/html; charset=UTF-8; format=flowed; delsp=yes';
+      $message['from'] = \Drupal::configFactory()->get('system.site')->get('mail');
+      $message['headers']['From'] = \Drupal::configFactory()->get('system.site')->get('mail');
+      $message['subject'] = strtr($params['subject'], $token_replacements);
+      $message['body'][0] = strtr($params['message'], $token_replacements);
+
+      break;
+  }
+}
+
+/**
+ * Get Time Differnces b/w User Last access Date and Current Time.
+ */
+function users_inactivity_timestampdiff($last_access, $current_time) {
+  if ($last_access != 0) {
+    $totalSecondsDiff = abs($last_access - $current_time);
+    $totalDaysDiff = $totalSecondsDiff / 60 / 60 / 24;
+    return $totalDaysDiff;
+
+  }
+  else {
+    return 0;
+  }
+}
+
+/**
+ * Get Time Differnces b/w User User Created Date and Current Time.
+ */
+function users_inactivity_timestampdiff_created($user_created, $current_time) {
+  $totalSecondsDiff = abs($user_created - $current_time);
+  $totalDaysDiff = $totalSecondsDiff / 60 / 60 / 24;
+  return $totalDaysDiff;
+
+}

@@ -1,0 +1,21 @@
+uuid: 94911e7b-0e5d-48d4-ba37-4cda6b83bd58
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_accordion_container_comput
+    - node.type.basic_page
+  module:
+    - computed_field
+id: node.basic_page.field_accordion_container_comput
+field_name: field_accordion_container_comput
+entity_type: node
+bundle: basic_page
+label: 'Accordion Container Computed'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: computed_string_long

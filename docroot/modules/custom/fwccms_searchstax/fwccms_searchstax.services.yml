@@ -1,0 +1,11 @@
+services:
+
+  logger.channel.fwccms_searchstax:
+    parent: logger.channel_base
+    arguments: ['fwccms_searchstax']
+
+  fwccms_searchstax.solr_event_subscriber:
+    class: Drupal\fwccms_searchstax\EventSubscriber\SearchSubscriber
+    arguments: [ '@searchstax.utility', '@request_stack', '@logger.channel.fwccms_searchstax' ]
+    tags:
+      - { name: event_subscriber }

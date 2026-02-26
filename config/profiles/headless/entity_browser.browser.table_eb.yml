@@ -1,0 +1,31 @@
+uuid: 25b7bcc9-4754-486a-920e-9ed0280b99ae
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.content_entity_browser
+  module:
+    - views
+name: table_eb
+label: 'Table EB'
+display: iframe
+display_configuration:
+  width: '650'
+  height: '500'
+  link_text: 'Select Tables'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: single
+widget_selector_configuration: {  }
+widgets:
+  f0a4e62d-696b-47ee-aeca-c55565d24e0a:
+    id: view
+    uuid: f0a4e62d-696b-47ee-aeca-c55565d24e0a
+    label: view
+    weight: 1
+    settings:
+      submit_text: 'Select Tables'
+      auto_select: false
+      view: content_entity_browser
+      view_display: entity_browser_3

@@ -1,0 +1,58 @@
+uuid: de91a213-d8da-4157-adf6-f46b0f3a911d
+langcode: en
+status: true
+dependencies:
+  module:
+    - akamai_cache_purge
+    - content_moderation
+    - entity_share_client
+    - field_permissions
+    - lightning_core
+    - node
+    - shortcut
+    - system
+    - toolbar
+    - userprotect
+third_party_settings:
+  lightning_core:
+    description: ''
+id: content_publisher
+label: 'Content Publisher'
+weight: 28
+is_admin: null
+permissions:
+  - 'access content'
+  - 'access content overview'
+  - 'access shortcuts'
+  - 'access toolbar'
+  - entity_share_client_pull_content
+  - 'purge akamai cache by cp code'
+  - userprotect.account.edit
+  - userprotect.mail.edit
+  - userprotect.pass.edit
+  - 'view any unpublished content'
+  - 'view field_accordion_container_id'
+  - 'view field_accordion_item_unique_id'
+  - 'view field_card_type'
+  - 'view field_co'
+  - 'view field_column_10_id'
+  - 'view field_column_1_id'
+  - 'view field_column_2_id'
+  - 'view field_column_4_'
+  - 'view field_column_5_id'
+  - 'view field_column_6_id'
+  - 'view field_column_7_id'
+  - 'view field_column_8_id'
+  - 'view field_column_9_id'
+  - 'view field_dollar_amount'
+  - 'view field_event_unique_id'
+  - 'view field_is_sub_header'
+  - 'view field_page_id'
+  - 'view field_promo_block_unique_id'
+  - 'view field_row_sort_order'
+  - 'view field_row_unique_id'
+  - 'view field_sort_order'
+  - 'view field_table_columns'
+  - 'view field_table_unique_id'
+  - 'view field_text_block_id'
+  - 'view field_text_block_sort_order'

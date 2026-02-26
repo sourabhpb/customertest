@@ -1,0 +1,29 @@
+uuid: 193d3504-1ff2-4ba1-8abe-c9cd95f03aa3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_category_articles
+    - node.type.article
+    - taxonomy.vocabulary.article_category
+id: taxonomy_term.article_category.field_category_articles
+field_name: field_category_articles
+entity_type: taxonomy_term
+bundle: article_category
+label: Articles
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      article: article
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,7 @@
+# The basic.
+trsApiProxyForm:
+  css:
+    base:
+      css/trsApiProxy.css: {}
+  js:
+    js/trsAPiProxy.js: {}

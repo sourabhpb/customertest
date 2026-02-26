@@ -1,0 +1,21 @@
+uuid: 98f61e19-8d45-49ac-b89a-7ead3c68030c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_target
+    - node.type.custom_menu
+  module:
+    - options
+id: node.custom_menu.field_target
+field_name: field_target
+entity_type: node
+bundle: custom_menu
+label: Target
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

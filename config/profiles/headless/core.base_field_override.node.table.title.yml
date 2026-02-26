@@ -1,0 +1,18 @@
+uuid: fbded1f7-c73a-4ba5-a6fe-7479722eefa7
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.table
+id: node.table.title
+field_name: title
+entity_type: node
+bundle: table
+label: Title
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

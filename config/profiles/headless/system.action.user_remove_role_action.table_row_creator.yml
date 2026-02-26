@@ -1,0 +1,14 @@
+uuid: 2b20b8d0-f39d-4af8-a381-252797efac22
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.table_row_creator
+  module:
+    - user
+id: user_remove_role_action.table_row_creator
+label: 'Remove the Table Row creator role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: table_row_creator

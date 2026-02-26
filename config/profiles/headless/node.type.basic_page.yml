@@ -1,0 +1,23 @@
+uuid: cc86297d-f083-4c98-99e7-e609a63bcbb6
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+    - node_revision_delete
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+  node_revision_delete:
+    minimum_revisions_to_keep: 10
+    minimum_age_to_delete: 0
+    when_to_delete: 0
+name: 'Basic Page'
+type: basic_page
+description: 'This content type is being used to expose content via Rest API'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

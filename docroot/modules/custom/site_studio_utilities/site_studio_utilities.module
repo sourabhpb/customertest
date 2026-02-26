@@ -1,0 +1,47 @@
+<?php
+
+/**
+ * @file
+ * Provides custom functionality for site studio applications.
+ */
+
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\BubbleableMetadata;
+use Drupal\Core\Render\Markup;
+use Drupal\views\ViewExecutable;
+
+/**
+ * {@inheritdoc}
+ */
+function site_studio_utilities_tokens_alter(array &$replacements, array $context, BubbleableMetadata $bubbleable_metadata) {
+  if (isset($replacements['[node:title]'])) {
+    $replacements['[node:title]'] = Markup::create(Html::decodeEntities($replacements['[node:title]']));
+  }
+  if (isset($replacements['[node:field_body:summary]'])) {
+    $replacements['[node:field_body:summary]'] = Markup::create(Html::decodeEntities($replacements['[node:field_body:summary]']));
+  }
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function site_studio_utilities_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  /* Check if the form is the user login form */
+  if ($form_id == 'user_login_form') {
+    /* Add a description for the username field */
+    $form['name']['#description'] = t('Enter your Fidelity Digital Assets username.');
+
+    /* Add a description for the password field */
+    $form['pass']['#description'] = t('Enter the password that accompanies your username.');
+  }
+}
+
+/**
+ * Implements hook_views_pre_render().
+ */
+function site_studio_utilities_views_pre_render(ViewExecutable $view) {
+  if (isset($view) && ($view->storage->id() == 'lead_generation_submission_report')) {
+    $view->element['#attached']['library'][] = 'site_studio_utilities/site-studio-utilities';
+  }
+}

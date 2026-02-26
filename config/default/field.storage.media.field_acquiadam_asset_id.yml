@@ -1,0 +1,23 @@
+uuid: 7fee3dae-a8e3-4ef0-b03e-aaa213a9abb3
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: pgxNethUmDMPKxpGiBXbWHg2VV4AeeBsDU3EA200rvA
+id: media.field_acquiadam_asset_id
+field_name: field_acquiadam_asset_id
+entity_type: media
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

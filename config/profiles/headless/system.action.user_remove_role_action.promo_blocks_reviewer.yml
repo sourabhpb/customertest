@@ -1,0 +1,14 @@
+uuid: 068d8dbb-6af4-4876-9eb2-8fcb192d30b3
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.promo_blocks_reviewer
+  module:
+    - user
+id: user_remove_role_action.promo_blocks_reviewer
+label: 'Remove the Promo Blocks reviewer role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: promo_blocks_reviewer

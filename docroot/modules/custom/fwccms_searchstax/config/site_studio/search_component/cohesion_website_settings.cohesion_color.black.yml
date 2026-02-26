@@ -1,0 +1,28 @@
+uuid: 2760e867-234e-4bfe-aa1d-6dcdbff287e8
+langcode: en
+status: true
+dependencies: {  }
+label: Black
+id: black
+json_values: |
+  {
+      "value": {
+          "value": {
+              "hex": "#000000",
+              "rgba": "rgba(0, 0, 0, 1)"
+          }
+      },
+      "name": "Black",
+      "uid": "black",
+      "class": ".coh-color-black",
+      "variable": "$coh-color-black",
+      "wysiwyg": true,
+      "inuse": true,
+      "link": true
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+weight: 0

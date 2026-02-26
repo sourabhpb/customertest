@@ -1,0 +1,22 @@
+uuid: c1389c66-b405-41f4-8378-8824063f65da
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.promo_blocks
+id: node.promo_blocks.status
+field_name: status
+entity_type: node
+bundle: promo_blocks
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

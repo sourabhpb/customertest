@@ -1,0 +1,118 @@
+uuid: 1c838ab8-f0c3-4768-bfed-cba5ff6f3245
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.search_index
+    - field.field.node.accordion_item.field_accordion_item_unique_id
+    - field.field.node.accordion_item.field_attribute_1
+    - field.field.node.accordion_item.field_attribute_2
+    - field.field.node.accordion_item.field_client
+    - field.field.node.accordion_item.field_is_searchable
+    - field.field.node.accordion_item.field_page_id
+    - field.field.node.accordion_item.field_promo_image_widen_aria
+    - field.field.node.accordion_item.field_promo_image_widen_link
+    - field.field.node.accordion_item.field_promo_image_widen_link_cla
+    - field.field.node.accordion_item.field_promo_image_widen_link_rel
+    - field.field.node.accordion_item.field_promo_image_widen_link_tar
+    - field.field.node.accordion_item.field_promo_link
+    - field.field.node.accordion_item.field_promo_link_aria_label
+    - field.field.node.accordion_item.field_promo_link_class
+    - field.field.node.accordion_item.field_promo_link_rel
+    - field.field.node.accordion_item.field_promo_link_target
+    - field.field.node.accordion_item.field_promo_text
+    - field.field.node.accordion_item.field_promo_title
+    - field.field.node.accordion_item.field_promo_title_tool_tip
+    - field.field.node.accordion_item.field_sort_order
+    - node.type.accordion_item
+  module:
+    - link
+    - text
+    - user
+id: node.accordion_item.search_index
+targetEntityType: node
+bundle: accordion_item
+mode: search_index
+content:
+  field_attribute_1:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_attribute_2:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_promo_image_widen_aria:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_promo_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_promo_link_aria_label:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_promo_text:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_promo_title:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_promo_title_tool_tip:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+hidden:
+  field_accordion_item_unique_id: true
+  field_client: true
+  field_is_searchable: true
+  field_page_id: true
+  field_promo_image_widen_link: true
+  field_promo_image_widen_link_cla: true
+  field_promo_image_widen_link_rel: true
+  field_promo_image_widen_link_tar: true
+  field_promo_link_class: true
+  field_promo_link_rel: true
+  field_promo_link_target: true
+  field_sort_order: true
+  field_tags: true
+  langcode: true
+  links: true
+  search_api_excerpt: true

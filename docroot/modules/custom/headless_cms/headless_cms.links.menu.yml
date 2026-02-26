@@ -1,0 +1,5 @@
+headless_cms.custom_response_settings:
+  title: Headless CMS enable custom error messages
+  description: 'Configures all the rest_export and rest_export_nested views and menu rest api with custom error messages.'
+  route_name: headless_cms.custom_response_settings
+  parent: system.admin_config_services

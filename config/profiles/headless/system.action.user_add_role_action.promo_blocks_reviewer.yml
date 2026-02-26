@@ -1,0 +1,14 @@
+uuid: f93e5421-bdd0-433f-958f-9de2fc0d4e00
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.promo_blocks_reviewer
+  module:
+    - user
+id: user_add_role_action.promo_blocks_reviewer
+label: 'Add the Promo Blocks reviewer role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: promo_blocks_reviewer

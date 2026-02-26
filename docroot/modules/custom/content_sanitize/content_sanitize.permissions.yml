@@ -1,0 +1,4 @@
+administer content sanitize:
+  title: 'Administer Content Sanitize'
+  description: 'Configure and execute content sanitization.'
+  restrict access: true

@@ -1,0 +1,182 @@
+<?php
+
+/**
+ * @file
+ * Installation actions for headless CMS.
+ */
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+
+/**
+ * Implements hook_update_N().
+ *
+ * Converts the field_disclaimer_text in content blocks from
+ * formatted text to formatted text long.
+ */
+function headless_cms_update_9001() {
+  $database = \Drupal::database();
+  $entityType = 'node';
+  $fieldName = 'field_disclaimer_text';
+  $table = $entityType . '__' . $fieldName;
+  $currentRows = NULL;
+  $newFieldsList = [];
+  $fieldStorage = FieldStorageConfig::loadByName($entityType, $fieldName);
+
+  if (is_null($fieldStorage)) {
+    return;
+  }
+
+  // Get all current data from DB.
+  if ($database->schema()->tableExists($table)) {
+    // The table data to restore after the update is completed.
+    $currentRows = $database->select($table, 'n')
+      ->fields('n')
+      ->execute()
+      ->fetchAll();
+  }
+
+  // Use existing field config for new field.
+  foreach ($fieldStorage->getBundles() as $bundle => $label) {
+    $field = FieldConfig::loadByName($entityType, $bundle, $fieldName);
+    $newField = $field->toArray();
+    $newField['field_type'] = 'text_long';
+    $newField['settings'] = [];
+    $newFieldsList[] = $newField;
+  }
+
+  // Deleting field storage which will also delete bundles(fields).
+  $newFieldStorage = $fieldStorage->toArray();
+  $newFieldStorage['type'] = 'text_long';
+  $newFieldStorage['settings'] = [];
+
+  $fieldStorage->delete();
+
+  // Purge field data now to allow new field and field_storage with same name
+  // to be created.
+  field_purge_batch(40);
+
+  // Create new field storage.
+  $newFieldStorage = FieldStorageConfig::create($newFieldStorage);
+  $newFieldStorage->save();
+
+  // Create new fields.
+  foreach ($newFieldsList as $nfield) {
+    $nfieldConfig = FieldConfig::create($nfield);
+    $nfieldConfig->save();
+  }
+
+  // Restore existing data in new table.
+  if (!is_null($currentRows)) {
+    foreach ($currentRows as $row) {
+      $database->insert($table)
+        ->fields((array) $row)
+        ->execute();
+    }
+  }
+}
+
+/**
+ * Implements hook_update_N().
+ *
+ * Increase the maximum length of columns fields in table row
+ * from 255 to 275 characters.
+ */
+function headless_cms_update_9003() {
+  $new_length = 275;
+  for ($x = 1; $x <= 10; $x++) {
+    $field_name = "field_column_" . $x;
+    __headless_increase_field_length($field_name, $new_length);
+  }
+  // Flush the caches.
+  drupal_flush_all_caches();
+
+}
+
+/**
+ * Implements hook_update_N().
+ *
+ * Increase the maximum length of columns fields in table row
+ * from 275 to 325 characters.
+ */
+function headless_cms_update_9004() {
+  $new_length = 325;
+  for ($x = 1; $x <= 10; $x++) {
+    $field_name = "field_column_" . $x;
+    __headless_increase_field_length($field_name, $new_length);
+  }
+  // Flush the caches.
+  drupal_flush_all_caches();
+
+}
+
+/**
+ * Increase the maximum length of columns fields.
+ */
+function __headless_increase_field_length($field_name, $new_length) {
+  $entity_type_id = 'node';
+  $name = 'field.storage.' . $entity_type_id . "." . $field_name;
+
+  // Get the current settings.
+  $result = \Drupal::database()->query(
+    'SELECT data FROM {config} WHERE name = :name',
+    [':name' => $name]
+  )->fetchField();
+  $data = unserialize($result, ['allowed_classes' => FALSE]);
+  $data['settings']['max_length'] = $new_length;
+
+  // Write settings back to the database.
+  \Drupal::database()->update('config')
+    ->fields(['data' => serialize($data)])
+    ->condition('name', $name)
+    ->execute();
+
+  // Update the value column in both the _data
+  // and _revision tables for the field.
+  $table = $entity_type_id . "__" . $field_name;
+  $table_revision = $entity_type_id . "_revision__" . $field_name;
+  $new_field = ['type' => 'varchar', 'length' => $new_length];
+  $col_name = $field_name . '_value';
+  \Drupal::database()->schema()->changeField($table, $col_name, $col_name, $new_field);
+  \Drupal::database()->schema()->changeField($table_revision, $col_name, $col_name, $new_field);
+}
+
+/**
+ * Implements hook_update_N().
+ *
+ * Update the schema for the column field.
+ */
+function headless_cms_update_9005() {
+  // Get the entity definition update manager service.
+  $entity_definition_update_manager = \Drupal::service('entity.definition_update_manager');
+  $field_list = [
+    'field_column_1',
+    'field_column_2',
+    'field_column_3',
+    'field_column_4',
+    'field_column_5',
+    'field_column_6',
+    'field_column_7',
+    'field_column_8',
+    'field_column_9',
+    'field_column_10',
+  ];
+
+  foreach ($field_list as $field) {
+    // Load the field storage definition for the node entity.
+    $field_storage_definitions = \Drupal::entityTypeManager()->getStorage('field_storage_config')
+      ->loadByProperties(['field_name' => $field, 'entity_type' => 'node']);
+    // If the field storage definition exists.
+    if (!empty($field_storage_definitions)) {
+      /** @var \Drupal\field\Entity\FieldStorageConfig $field_storage */
+      $field_storage = reset($field_storage_definitions);
+
+      $field_storage->setSetting('column_changes_handled', TRUE);
+      // Example: Update field to be required.
+      $field_storage->set('required', FALSE);
+      // Save the updated field storage definition.
+      $entity_definition_update_manager->updateFieldStorageDefinition($field_storage);
+      \Drupal::logger('headless_cms')->notice('Updated storage definition for field.');
+    }
+  }
+}

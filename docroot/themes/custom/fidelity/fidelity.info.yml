@@ -1,0 +1,23 @@
+name: Fidelity 1.0.0
+type: theme
+description: Fidelity theme
+core: 8.x
+core_version_requirement: ^8 || ^9 || ^10
+
+# Defines the base theme.
+base theme: cohesion_theme
+
+libraries:
+  - fidelity/fidelity-scripts
+
+cohesion: true
+
+# Defines theme regions available.
+regions:
+  header: Header
+  featured: Featured
+  content: Content
+  sidebar_first: First sidebar
+  sidebar_second: Second sidebar
+  footer: Footer
+  dx8_hidden: DX8 hidden region

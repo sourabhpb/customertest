@@ -1,0 +1,14 @@
+trs_sso.configuration:
+  path: '/admin/config/services/trs_sso'
+  defaults:
+    _form: '\Drupal\trs_sso\Form\TrsSSOConfigurationForm'
+    _title: 'TRS SSO configuration'
+  requirements:
+    _permission: 'administer trs_sso'
+
+trs_sso.handlesso:
+  path: '/sso'
+  defaults:
+    _controller: '\Drupal\trs_sso\Controller\SsoController::handleSso'
+  requirements:
+    _permission: 'access content'

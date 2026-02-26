@@ -1,0 +1,51 @@
+diff --git a/modules/cohesion_elements/src/CohesionLayoutViewBuilder.php b/modules/cohesion_elements/src/CohesionLayoutViewBuilder.php
+index eeabb02..13cf285 100644
+--- a/modules/cohesion_elements/src/CohesionLayoutViewBuilder.php
++++ b/modules/cohesion_elements/src/CohesionLayoutViewBuilder.php
+@@ -5,6 +5,7 @@ namespace Drupal\cohesion_elements;
+ use Drupal\cohesion_elements\Event\CohesionLayoutViewBuilderEvent;
+ use Drupal\Core\Entity\EntityInterface;
+ use Drupal\Core\Entity\EntityViewBuilder;
++use Drupal\Core\Entity\RevisionableInterface;
+ 
+ /**
+  * Class CohesionLayoutViewBuilder.
+@@ -21,6 +22,38 @@ class CohesionLayoutViewBuilder extends EntityViewBuilder {
+   public function view(EntityInterface $entity, $view_mode = 'full', $langcode = NULL) {
+     /** @var \Drupal\Core\Entity\EntityInterface $host */
+     $host = $entity->getParentEntity();
++
++    // If the host is revisionable find the correct revision.
++    if ($host && $host instanceof RevisionableInterface) {
++      $parent_field_name = $entity->get('parent_field_name')->value;
++      $parent_type = $entity->get('parent_type')->value;
++
++      $entity_type_manager = \Drupal::entityTypeManager();
++      $storage = $entity_type_manager->getStorage($parent_type);
++      // Get the entity type definition.
++      $entity_type = $entity_type_manager->getDefinition($parent_type);
++      // Get the key for the revision ID.
++      $revision_id_key = $entity_type->getKey('revision');
++
++      $revision_ids = $storage->getQuery()
++        ->allRevisions()
++        ->accessCheck(FALSE)
++        ->condition("$parent_field_name.target_id", $entity->id())
++        ->condition("$parent_field_name.target_revision_id", $entity->getRevisionId())
++        ->sort($revision_id_key, 'DESC')
++        ->range(0, 1)
++        ->execute();
++
++      if ($revision_ids) {
++        $host_revision_id = array_key_first($revision_ids);
++        $host = $storage->loadRevision($host_revision_id) ?: $host;
++      }
++
++      if (!empty($langcode) && $host->hasTranslation($langcode)) {
++        $host = $host->getTranslation($langcode);
++      }
++    }
++
+     $entities = [];
+     $cache_tags = [];
+     if ($host) {

@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: daNDKHx17X0T5OZyLtHlUtHa7uIDo2eWlMJSMWv6u8s
+domain: fwc.widencollective.com
+token: fwc/a9b31df4e2545e417cb268dc32912166
+sync_interval: 3600
+sync_method: updated_date
+size_limit: null
+transcode: original
+image_quality: null
+image_format: null
+sync_perform_delete: 0
+num_assets_per_page: 12
+fallback_thumbnail: 'public://widen.png'
+report_asset_usage: 1

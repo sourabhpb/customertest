@@ -1,0 +1,31 @@
+uuid: 643ee5fd-6aa7-4ed0-b524-5f1a85a3f458
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.content_entity_browser
+  module:
+    - views
+name: content_block_eb
+label: 'Content Block EB'
+display: iframe
+display_configuration:
+  width: '650'
+  height: '500'
+  link_text: 'Select Content Blocks'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: single
+widget_selector_configuration: {  }
+widgets:
+  28b76c71-b9c7-467c-a4ed-5a77a5835cdc:
+    id: view
+    uuid: 28b76c71-b9c7-467c-a4ed-5a77a5835cdc
+    label: view
+    weight: 1
+    settings:
+      submit_text: 'Select Content Blocks'
+      auto_select: false
+      view: content_entity_browser
+      view_display: entity_browser_2

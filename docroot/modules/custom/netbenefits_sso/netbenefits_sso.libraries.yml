@@ -1,0 +1,7 @@
+# The basic.
+netbenefits-sso:
+  css:
+    base:
+      css/netbenefits-sso.css: {}
+  js:
+    js/netbenefits-sso.js: {}

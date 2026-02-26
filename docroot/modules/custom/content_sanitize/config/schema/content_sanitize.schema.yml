@@ -1,0 +1,23 @@
+content_sanitize.settings:
+  type: config_object
+  label: 'Content Sanitize settings'
+  mapping:
+    sanitize_entities:
+      type: mapping
+      label: 'Entity bundles to sanitize'
+      mapping:
+        node:
+          type: sequence
+          label: 'Content types'
+          sequence:
+            type: string
+        taxonomy_term:
+          type: sequence
+          label: 'Taxonomy vocabularies'
+          sequence:
+            type: string
+        user:
+          type: sequence
+          label: 'User roles'
+          sequence:
+            type: string

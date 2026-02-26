@@ -1,0 +1,50 @@
+grumphp:
+  hooks_preset: local
+  process_timeout: 150
+  tasks:
+    git_commit_message:
+      allow_empty_message: false
+      enforce_capitalized_subject: false
+      enforce_no_subject_punctuations: false
+      enforce_no_subject_trailing_period: false
+      enforce_single_lined_subject: true
+      max_subject_width: 100
+      max_body_width: 100
+      case_insensitive: true
+      multiline: false
+      matchers:
+        Must follow ticket format in uppercase (DSTAP-1234:message): '/^DSTAP-[0-9]+:.*/'
+    phpcs:
+      standard: phpcs.xml.dist
+      triggered_by: [php, module, inc, install, test, profile, theme, info, yml]
+      ignore_patterns:
+        - 'docroot/libraries/**'
+        - 'scripts/**'
+        - 'hooks/**'
+        - 'drush/**'
+        - 'rector.php'
+        - 'docroot/sites/**'
+        - 'factory-hooks/**'
+        - 'config/**'
+        - 'docroot/profiles/**'
+    composer: ~
+    phplint:
+      exclude:
+        - 'docroot/libraries/**'
+        - 'scripts/**'
+        - 'hooks/**'
+        - 'drush/**'
+        - 'rector.php'
+        - 'docroot/sites/**'
+        - 'factory-hooks/**'
+        - 'config/**'
+        - 'docroot/profiles/**'
+    twigcs:
+      path: 'docroot/themes/custom'
+      severity: 'warning'
+      display: 'all'
+      ruleset: 'FriendsOfTwig\Twigcs\Ruleset\Official'
+      triggered_by: ['twig']
+    shell:
+      scripts:
+        - 'scripts/validate-acsf.sh'

@@ -1,0 +1,20 @@
+uuid: 8f7b473a-b193-4d04-ae32-530cb652a8a3
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.uid
+field_name: uid
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Authored by'
+description: 'The username of the content author.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: 'Drupal\node\Entity\Node::getDefaultEntityOwner'
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

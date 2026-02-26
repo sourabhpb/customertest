@@ -1,0 +1,18 @@
+uuid: 1ba3fd8e-cff2-49c9-ab22-0d5a5d028aa4
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.audio_file
+id: media.audio_file.scheduled_transition_state
+field_name: scheduled_transition_state
+entity_type: media
+bundle: audio_file
+label: 'Scheduled transition state'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

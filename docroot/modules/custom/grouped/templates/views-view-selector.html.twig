@@ -1,0 +1,9 @@
+{{ attach_library('grouped/grouped-selector') }}
+<div id="grouped-selector-{{ view.id }}" class="{{ wrapper_classes }}">
+  <select aria-label="{{ default_label }}"  aria-required="true" class="grouped-selector">
+    <option value="grouped-selector"> {{ default_label }} </option>
+    {% for selector in selectors %}
+      <option value="{{ selector.value }}">{{ selector.label }}</option>
+    {% endfor %}
+  </select>
+</div>

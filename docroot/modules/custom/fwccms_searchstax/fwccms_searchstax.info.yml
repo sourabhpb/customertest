@@ -1,0 +1,14 @@
+type: module
+name: 'Fidelity SearchStax'
+description: 'Customizations and improvements for SearchStax.'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:views
+  - drupal:better_exposed_filters
+  - drupal:search_api
+  - search_api_solr:search_api_solr
+  - search_api_autocomplete:search_api_autocomplete
+  - search_api_solr_autocomplete:search_api_solr_autocomplete
+  - cohesion:cohesion_elements
+  - searchstax:searchstax

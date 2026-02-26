@@ -1,0 +1,20 @@
+uuid: 2b1fe58a-87f3-4835-8d3f-ae629616e65d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.promo_blocks
+id: node.promo_blocks.uid
+field_name: uid
+entity_type: node
+bundle: promo_blocks
+label: 'Authored by'
+description: 'The username of the content author.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: 'Drupal\node\Entity\Node::getDefaultEntityOwner'
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

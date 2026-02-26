@@ -1,0 +1,31 @@
+uuid: 39f8f2fe-bbca-45fe-b0f1-7ca8b90f677a
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.content_entity_browser
+  module:
+    - views
+name: shared_content_block_eb
+label: 'Shared Content Block EB'
+display: iframe
+display_configuration:
+  width: '650'
+  height: '500'
+  link_text: 'Select Shared Content Blocks'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: single
+widget_selector_configuration: {  }
+widgets:
+  c002d8bc-0642-4386-8786-8072ac189df9:
+    id: view
+    uuid: c002d8bc-0642-4386-8786-8072ac189df9
+    label: view
+    weight: 1
+    settings:
+      submit_text: 'Select Select Shared Content Blocks'
+      auto_select: false
+      view: content_entity_browser
+      view_display: entity_browser_5

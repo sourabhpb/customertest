@@ -1,0 +1,18 @@
+uuid: 0cd357d1-957e-4068-98d3-3f98ffb9215a
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.page_ids
+id: taxonomy_term.page_ids.metatag
+field_name: metatag
+entity_type: taxonomy_term
+bundle: page_ids
+label: 'Metatags (Hidden field for JSON support)'
+description: 'The meta tags for the entity.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: map

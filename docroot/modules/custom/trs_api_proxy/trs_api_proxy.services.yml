@@ -1,0 +1,5 @@
+services:
+  trs_api_proxy:
+    class: Drupal\trs_sso\TrsApiProxy
+    arguments:
+      - '@http_client_factory'

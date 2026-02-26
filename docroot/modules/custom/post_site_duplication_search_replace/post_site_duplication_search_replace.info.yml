@@ -1,0 +1,5 @@
+name: Post Site Duplication Search and Replace
+description: Custom Drush command to perform Search and replace in Site studio Content on Post Site Duplication Factory Hook
+type: module
+package: Custom
+core_version_requirement: ^9 || ^10

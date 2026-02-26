@@ -1,0 +1,14 @@
+uuid: 661a00e8-573b-419a-8fb9-e83a79a55a26
+langcode: en
+status: true
+dependencies: {  }
+label: Fidelity
+id: cpt_cat_fidelity
+json_values: '{}'
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: false
+selectable: true
+class: category-14
+weight: -10

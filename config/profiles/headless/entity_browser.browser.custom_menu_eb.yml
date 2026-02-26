@@ -1,0 +1,31 @@
+uuid: 98a39db8-d09b-4442-bea4-225439f195ad
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.custom_menu
+  module:
+    - views
+name: custom_menu_eb
+label: 'Custom Menu EB'
+display: iframe
+display_configuration:
+  width: '650'
+  height: '500'
+  link_text: 'Select Custom Menus'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: single
+widget_selector_configuration: {  }
+widgets:
+  b3fa6e01-08e8-4fc3-8f52-c39da674902c:
+    id: view
+    uuid: b3fa6e01-08e8-4fc3-8f52-c39da674902c
+    label: view
+    weight: 1
+    settings:
+      submit_text: 'Select Custom Menus'
+      auto_select: false
+      view: custom_menu
+      view_display: entity_browser_1

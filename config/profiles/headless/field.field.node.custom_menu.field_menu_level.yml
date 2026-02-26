@@ -1,0 +1,21 @@
+uuid: a89c5931-fdc5-4b31-94a5-a6cbbb935b59
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_menu_level
+    - node.type.custom_menu
+  module:
+    - options
+id: node.custom_menu.field_menu_level
+field_name: field_menu_level
+entity_type: node
+bundle: custom_menu
+label: 'Menu Level'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

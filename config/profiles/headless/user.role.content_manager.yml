@@ -1,0 +1,43 @@
+uuid: e7ee120f-07b4-45fe-9b05-5ef4219e3d68
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.cohesion
+    - filter.format.plain_text_2
+    - filter.format.rich_text
+    - node.type.event
+    - node.type.live_session
+  module:
+    - content_moderation
+    - field_permissions
+    - filter
+    - lightning_core
+    - node
+    - shortcut
+    - system
+    - toolbar
+third_party_settings:
+  lightning_core:
+    description: ''
+id: content_manager
+label: 'Content Manager'
+weight: 29
+is_admin: null
+permissions:
+  - 'access content'
+  - 'access shortcuts'
+  - 'access toolbar'
+  - 'create event content'
+  - 'create field_event_unique_id'
+  - 'create live_session content'
+  - 'delete any event content'
+  - 'delete any live_session content'
+  - 'edit any event content'
+  - 'edit any live_session content'
+  - 'edit field_event_unique_id'
+  - 'use text format cohesion'
+  - 'use text format plain_text_2'
+  - 'use text format rich_text'
+  - 'view any unpublished content'
+  - 'view field_event_unique_id'

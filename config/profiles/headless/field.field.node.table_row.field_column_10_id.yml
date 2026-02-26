@@ -1,0 +1,21 @@
+uuid: 38690180-dd1e-4dc4-ab6d-586f58a507b6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_column_10_id
+    - node.type.table_row
+  module:
+    - text
+id: node.table_row.field_column_10_id
+field_name: field_column_10_id
+entity_type: node
+bundle: table_row
+label: 'Column 10 ID'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

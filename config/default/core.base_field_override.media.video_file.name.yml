@@ -1,0 +1,20 @@
+uuid: e0526ef0-36b1-4e0f-bdf0-b9e802504195
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.video_file
+id: media.video_file.name
+field_name: name
+entity_type: media
+bundle: video_file
+label: Name
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: ''
+default_value_callback: ''
+settings: {  }
+field_type: string

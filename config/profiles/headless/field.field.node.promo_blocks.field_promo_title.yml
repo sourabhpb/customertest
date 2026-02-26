@@ -1,0 +1,21 @@
+uuid: 0c33e61c-d361-40ac-a040-ba0d731729ed
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_title
+    - node.type.promo_blocks
+  module:
+    - text
+id: node.promo_blocks.field_promo_title
+field_name: field_promo_title
+entity_type: node
+bundle: promo_blocks
+label: 'Promo Title'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

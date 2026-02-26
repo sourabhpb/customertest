@@ -1,0 +1,21 @@
+uuid: 8e5a0826-675c-48c7-8719-09e47c7e68d5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_acquiadam_asset_id
+    - media.type.acquia_dam_image
+_core:
+  default_config_hash: 3-kZYlXHdg2oCAVNHLjUGljODNr7JZ2xRz3jVeSMoPc
+id: media.acquia_dam_image.field_acquiadam_asset_id
+field_name: field_acquiadam_asset_id
+entity_type: media
+bundle: acquia_dam_image
+label: 'Asset ID'
+description: 'The asset ID provided by Acquia DAM.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

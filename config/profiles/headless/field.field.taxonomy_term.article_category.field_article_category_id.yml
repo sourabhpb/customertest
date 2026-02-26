@@ -1,0 +1,19 @@
+uuid: 7c351c3e-025d-4071-9a16-5ba0c652fd39
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_article_category_id
+    - taxonomy.vocabulary.article_category
+id: taxonomy_term.article_category.field_article_category_id
+field_name: field_article_category_id
+entity_type: taxonomy_term
+bundle: article_category
+label: 'Article Category ID'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,20 @@
+uuid: 9933b4a0-5128-46ed-9de2-af46230c1fb1
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_column_7
+field_name: field_column_7
+entity_type: node
+type: text
+settings:
+  max_length: 325
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

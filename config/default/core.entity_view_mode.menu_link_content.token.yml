@@ -1,0 +1,14 @@
+uuid: ee20273e-1b60-404c-ba0f-22dd2974e6ac
+langcode: en
+status: true
+dependencies:
+  module:
+    - lightning_core
+    - menu_link_content
+third_party_settings:
+  lightning_core:
+    internal: true
+id: menu_link_content.token
+label: Token
+targetEntityType: menu_link_content
+cache: true

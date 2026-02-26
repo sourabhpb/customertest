@@ -1,0 +1,10 @@
+name: 'Common Services Client'
+type: module
+description: 'Submodule to create and delete the stocks content type.'
+core_version_requirement: ^9 || ^10 || ^11
+package: 'Custom'
+configure: common_services_client.configuration
+dependencies:
+  - drupal:node
+  - drupal:field
+  - common_services

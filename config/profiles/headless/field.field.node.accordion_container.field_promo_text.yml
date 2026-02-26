@@ -1,0 +1,22 @@
+uuid: b81e3a5d-4f25-4f9e-8c32-4ded9365171b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_text
+    - node.type.accordion_container
+  module:
+    - text
+id: node.accordion_container.field_promo_text
+field_name: field_promo_text
+entity_type: node
+bundle: accordion_container
+label: 'Promo Text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

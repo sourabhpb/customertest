@@ -1,0 +1,4 @@
+name: Multi Client Dynamic Content
+type: module
+description: Module is used to update the content of website on vanity domain url. This module performs views alter
+core_version_requirement: ^9 || ^10

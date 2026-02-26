@@ -1,0 +1,107 @@
+<?php
+
+/**
+ * @file
+ * Update hooks for the fwccms_general module.
+ *
+ * This file contains database update functions for the fwccms_general module,
+ * which may include config updates, schema changes or data migrations.
+ */
+
+/**
+ * Implements hook_install().
+ *
+ * Adds robots directives to all existing Metatag configurations.
+ */
+function fwccms_general_install() {
+  // Check for Acquia Site Factory variable flag.
+  if (
+    !empty($GLOBALS['gardens_site_settings']['flags']['SKIP_ROBOTS_METATAG']) &&
+    $GLOBALS['gardens_site_settings']['flags']['SKIP_ROBOTS_METATAG'] === 'true'
+  ) {
+    \Drupal::logger('fwccms_general')->notice('Skipped fwccms_general_install due to SKIP_ROBOTS_METATAG site flag.');
+    return;
+  }
+
+  $directives = [
+    'noindex',
+    'nofollow',
+    'noarchive',
+    'nosnippet',
+    'noimageindex',
+    'notranslate',
+  ];
+  $robots_string = implode(', ', $directives);
+
+  $config_factory = \Drupal::configFactory();
+  $storage = \Drupal::service('config.storage');
+  $metatag_configs = $storage->listAll('metatag.');
+
+  foreach ($metatag_configs as $config_name) {
+    $config = $config_factory->getEditable($config_name);
+    $tags = $config->get('tags');
+
+    if (!is_array($tags)) {
+      continue;
+    }
+
+    // Overwrite or set the robots tag.
+    $tags['robots'] = $robots_string;
+
+    // Save the updated config.
+    $config->set('tags', $tags)->save();
+  }
+
+  \Drupal::messenger()->addStatus(t('All Metatag configurations updated with robots directives.'));
+}
+
+/**
+ * Implements hook_update_N().
+ *
+ * Sets configuration values for block_inactive_users module.
+ */
+function fwccms_general_update_9003() {
+  if (\Drupal::moduleHandler()->moduleExists('block_inactive_users')) {
+    \Drupal::logger('fwccms_general')->notice("block_inactive_users module is enabled. Proceeding with config update.");
+
+    $config = \Drupal::configFactory()->getEditable('block_inactive_users.settings');
+
+    if ($config) {
+      $config
+        ->set('block_inactive_users_warn_send_email', TRUE)
+        ->set('block_inactive_users_days_until_blocked', 30)
+        ->set('block_inactive_users_warn_from_email', '[site:mail]')
+        ->set('block_inactive_users_warn_email_subject', 'Acquia Content Management System Access Removal Notice Use It or Lose It')
+        ->set('block_inactive_users_warn_email_content', '<p>Our records indicate that you have an active role in this Content Management System (CMS) and have not logged in for at least 60 days. If you have a business need to maintain CMS access, please login to this <a href="[site:url]/user/login">[site:name]</a> to ensure your access is retained. </p><p>Additional Information: Use It or Lose It </p><p>Managing systems access effectively and efficiently is important to reduce risk across the firm. Unused accounts and access can be leveraged to compromise applications and pose security threats. “Use It or Lose It” (UIoLI) processes remove CMS access for any Associate who has not used the CMS for 90 days. If a need for access re-emerges at a later date, Associates can submit a new Access/Permissions request via <a href="https://confluence.fmr.com/x/jgEOXg">X-Force Intake</a> process. For additional information and FAQs please see: <a href="https://confluence.fmr.com/x/pyI9aw">Use It or Lose It</a>. </p><p>Please do not reply to this email. This inbox is not managed.</p>')
+        ->save();
+
+      \Drupal::logger('fwccms_general')->notice('block_inactive_users settings updated successfully.');
+    }
+    else {
+      \Drupal::logger('fwccms_general')->error('Failed to load block_inactive_users.settings config.');
+    }
+  }
+  else {
+    \Drupal::logger('fwccms_general')->notice('block_inactive_users module is not enabled. Skipping config update.');
+  }
+}
+
+/**
+ * Implements hook_update_N().
+ *
+ * Migrates Acquia Search to Acquia Searched powered by SearchStax.
+ */
+function fwccms_general_update_9004() {
+  // Check if the Acquia SearchStax flag is set.
+  if (
+    isset($GLOBALS['gardens_site_settings']['flags']['search'])
+    && $GLOBALS['gardens_site_settings']['flags']['search'] === 'acquia_searchstax'
+  ) {
+
+    // The module installer service.
+    $module_installer = \Drupal::service('module_installer');
+
+    // Install searchstax module.
+    $module_installer->install(['searchstax', 'solr_to_searchstax_ss_migration']);
+  }
+}

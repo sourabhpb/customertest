@@ -1,0 +1,20 @@
+uuid: be904258-cb76-49b0-9f61-f540aa6ecc9a
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.table_row
+  module:
+    - datetime
+id: node.table_row.scheduled_transition_date
+field_name: scheduled_transition_date
+entity_type: node
+bundle: table_row
+label: 'Scheduled transition date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

@@ -1,0 +1,21 @@
+uuid: 357284a9-5a7d-427d-97f5-e707dc2b5f22
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_disclaimer_text
+    - node.type.promo_blocks
+  module:
+    - text
+id: node.promo_blocks.field_disclaimer_text
+field_name: field_disclaimer_text
+entity_type: node
+bundle: promo_blocks
+label: 'Disclaimer Text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

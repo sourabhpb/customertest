@@ -1,0 +1,29 @@
+uuid: de8a82ec-1a43-42dc-8d0e-28c928ed3675
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_asset_type
+    - node.type.article
+    - taxonomy.vocabulary.asset_type
+id: node.article.field_asset_type
+field_name: field_asset_type
+entity_type: node
+bundle: article
+label: 'Asset Type'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      asset_type: asset_type
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

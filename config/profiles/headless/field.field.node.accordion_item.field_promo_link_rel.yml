@@ -1,0 +1,19 @@
+uuid: 92227a4f-9d4b-4000-8e14-22b686eedf1a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_link_rel
+    - node.type.accordion_item
+id: node.accordion_item.field_promo_link_rel
+field_name: field_promo_link_rel
+entity_type: node
+bundle: accordion_item
+label: 'Promo Link Rel'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

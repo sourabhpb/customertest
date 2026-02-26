@@ -1,0 +1,16 @@
+<div class="coh-style-fidelity-content-container">
+  <div class="access-unpublished-content">
+  <div class="auc-text-section">
+      <h1 class="auc-h1">{{ form.title }}</h1>
+    </div>
+    <div class="auc-text-long">
+      {{ form.message }}
+    </div>
+    <div class="auc-text-long">
+      {{ form.acknowledge }}
+    </div>
+    <div class="auc-buttons">
+    {{ form|without('title', 'message', 'acknowledge') }}
+    </div>
+  </div>
+</div>

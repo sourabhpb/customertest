@@ -1,0 +1,22 @@
+uuid: 6c97ba95-8c35-4257-9e29-7b40f62e481e
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.global_metadata
+id: node.global_metadata.promote
+field_name: promote
+entity_type: node
+bundle: global_metadata
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

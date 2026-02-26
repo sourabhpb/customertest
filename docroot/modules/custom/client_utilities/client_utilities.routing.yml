@@ -1,0 +1,7 @@
+client_utilities.configuration:
+  path: '/admin/config/services/client_utilities'
+  defaults:
+    _form: '\Drupal\client_utilities\Form\ClientUtilitiesConfigForm'
+    _title: 'Client Utilities configuration'
+  requirements:
+    _permission: 'access content'

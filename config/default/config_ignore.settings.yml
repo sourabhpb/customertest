@@ -1,0 +1,30 @@
+_core:
+  default_config_hash: UVH1aJ4b44UM-VdPVN7hNNuuVqfReJxwfVeDQH1Hvsk
+ignored_config_entities:
+  - 'acquia_connector.settings:spi.site_uuid'
+  - 'acquia_connector.settings:spi.site_machine_name'
+  - 'acquia_connector.settings:spi.site_name'
+  - 'block.block.*'
+  - 'cohesion*'
+  - 'config_split.config_split.sps:status'
+  - 'config_split.config_split.lightning:status'
+  - 'config_split.config_split.trs:status'
+  - 'context.context.*'
+  - 'core.extension:profile'
+  - 'core.extension:module.sps'
+  - 'core.extension:module.lightning'
+  - 'core.extension:module.trs'
+  - fidelity.settings
+  - google_analytics.settings
+  - metatag.metatag_defaults.global
+  - protected_pages.settings
+  - restrict_ip.settings
+  - 'simple_oauth.settings:private_key'
+  - 'simple_oauth.settings:public_key'
+  - 'system.site:name'
+  - 'system.site:slogan'
+  - 'system.site:mail'
+  - 'system.site:page.403'
+  - 'system.site:page.404'
+  - 'system.site:page.front'
+  - 'webform*'

@@ -1,0 +1,27 @@
+fwccms_geoip.settings:
+  type: config_object
+  label: 'FWCCMS GeoIP settings'
+  mapping:
+    geoip_header:
+      type: string
+      label: 'GeoIP Header'
+    default_language:
+      type: string
+      label: 'Default Language'
+    debug_mode:
+      type: boolean
+      label: 'Debug Mode'
+    country_language_mappings:
+      type: sequence
+      label: 'Country to Language Mappings'
+      sequence:
+        type: mapping
+        mapping:
+          countries:
+            type: sequence
+            label: 'Country Codes'
+            sequence:
+              type: string
+          language:
+            type: string
+            label: 'Language Code'

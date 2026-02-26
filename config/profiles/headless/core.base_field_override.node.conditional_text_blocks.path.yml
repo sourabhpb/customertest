@@ -1,0 +1,20 @@
+uuid: 9ce61f5d-aa03-4ac5-a8ea-fb04a23748d4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+  module:
+    - path
+id: node.conditional_text_blocks.path
+field_name: path
+entity_type: node
+bundle: conditional_text_blocks
+label: 'URL alias'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

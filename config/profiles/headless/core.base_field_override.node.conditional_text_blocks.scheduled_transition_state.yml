@@ -1,0 +1,18 @@
+uuid: c7fc1336-e5c1-4a69-bf46-08fcc0db53dd
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.scheduled_transition_state
+field_name: scheduled_transition_state
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Scheduled transition state'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

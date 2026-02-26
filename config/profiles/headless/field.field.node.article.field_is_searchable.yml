@@ -1,0 +1,23 @@
+uuid: c2681a32-9ade-4082-8e6d-bb2d1ff52a68
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_is_searchable
+    - node.type.article
+id: node.article.field_is_searchable
+field_name: field_is_searchable
+entity_type: node
+bundle: article
+label: 'Is Searchable'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'True'
+  off_label: 'False'
+field_type: boolean

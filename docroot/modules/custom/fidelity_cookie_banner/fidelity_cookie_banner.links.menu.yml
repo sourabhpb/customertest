@@ -1,0 +1,5 @@
+fidelity_cookie_banner.settings:
+  title: Fidelity Cookie Banner
+  description: 'Configure Production & Non Production Cookie banner scripts.'
+  route_name: fidelity_cookie_banner.settings
+  parent: system.admin_config_system

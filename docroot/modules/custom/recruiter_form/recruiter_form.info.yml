@@ -1,0 +1,8 @@
+name: Recruiter Form Calculator
+type: module
+description: Multistep Webform calculations are performed based on defined formulas and results are presented.
+package: Custom
+core_version_requirement: ^9 || ^10
+dependencies:
+  - 'webform:webform'
+  - 'token:token'

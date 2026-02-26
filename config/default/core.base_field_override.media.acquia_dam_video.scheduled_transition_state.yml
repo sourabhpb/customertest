@@ -1,0 +1,18 @@
+uuid: 768544bc-e93c-443a-8023-76621eb1bebf
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_video
+id: media.acquia_dam_video.scheduled_transition_state
+field_name: scheduled_transition_state
+entity_type: media
+bundle: acquia_dam_video
+label: 'Scheduled transition state'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

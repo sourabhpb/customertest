@@ -1,0 +1,4 @@
+trs_api_proxy.configuration:
+  title: API Proxy Settings
+  route_name: trs_api_proxy.configuration
+  base_route: trs_api_proxy.configuration

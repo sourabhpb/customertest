@@ -1,0 +1,5 @@
+name: 'Fidelity Cookie Banner'
+type: module
+description: 'This Fidelity Cookie Banner module is to add cookie banner script in head tag.'
+package: Custom
+core_version_requirement: ^10 || ^11

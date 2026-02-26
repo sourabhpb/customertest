@@ -1,0 +1,20 @@
+uuid: b5be00b0-3ff0-497a-b1a2-316758aefa56
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_image
+  module:
+    - path
+id: media.acquia_dam_image.path
+field_name: path
+entity_type: media
+bundle: acquia_dam_image
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

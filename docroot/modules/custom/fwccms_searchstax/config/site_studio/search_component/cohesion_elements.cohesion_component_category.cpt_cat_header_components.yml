@@ -1,0 +1,14 @@
+uuid: cd332485-5eea-4dfa-8c91-94db310f0a18
+langcode: en
+status: true
+dependencies: {  }
+label: 'Header Components'
+id: cpt_cat_header_components
+json_values: '{}'
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: false
+selectable: true
+class: category-9
+weight: -7

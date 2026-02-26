@@ -1,0 +1,14 @@
+uuid: 76877825-683f-42e2-87e8-ab09412949f1
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.groups
+id: groups-admin
+label: Admin
+weight: 100
+admin: true
+scope: individual
+global_role: null
+group_type: groups
+permissions: {  }

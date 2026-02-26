@@ -1,0 +1,7 @@
+custom_translate_file_generator.form:
+  path: '/admin/config/development/language-translate/export'
+  defaults:
+    _form: '\Drupal\custom_translate_file_generator\Form\FileTranslateConfigForm'
+    _title: 'Content Export Translations'
+  requirements:
+    _permission: 'administer site configuration'

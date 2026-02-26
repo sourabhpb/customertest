@@ -1,0 +1,148 @@
+/**
+* Print stylesheet for TRS websites
+* @version         1.0
+* @lastmodified    03.07.2022
+*/
+/* pdf print text/link styles */
+.pdf-text {
+  display: none;
+}
+
+* {
+  -webkit-print-color-adjust: exact !important;   /* Chrome, Safari, Edge */
+  color-adjust: exact !important;                 /*Firefox*/
+}
+
+/* styles for window print page */
+@media print {
+  @page {
+    size: A4;
+    margin: 20pt 10pt 0 0;
+  }
+
+  @page :left {
+    margin-left: 1cm;
+  }
+
+  @page :right {
+    margin-left: 1cm;
+  }
+
+  .pagebreak:first-child {
+    min-height: 5px;
+  }
+  .pagebreak:not(:first-child) {
+    clear: both;
+    min-height: 5px;
+    page-break-after: avoid;
+  }
+
+  .print-footer {
+    margin-top: 20px;
+  }
+
+  div.printpdf:last-child {
+    page-break-inside: avoid;
+  }
+
+  div.printpdf:last-child:before {
+    display: inline-block;
+  }
+  .coh-style-print-header {
+    position: fixed;
+    bottom: 10px;
+    min-height: 10px;
+  }
+
+  .noprintpdf {
+    display: none !important;
+  }
+  .printpdf {
+    display: block !important;
+  }
+  #trs-template-footer {
+    display: none;
+  }
+  #trs-template-header {
+    margin-bottom: 0px;
+  }
+  .coh-style-padding-top-botton-small {
+    padding: 0px;
+  }
+  html, body {
+    border: 1px solid white;
+    height: 99% !important;
+    page-break-after: avoid;
+    page-break-before: avoid;
+  }
+  body {
+    margin: 0;
+    color: #000;
+    background-color: #fff;
+  }
+
+  #trs-summary-pillars-cards {
+    page-break-inside: avoid;
+  }
+  #trs-summary-pillars-cards .pillars-cards-group > div {
+    page-break-inside: avoid;
+    width: 50% !important;
+  }
+  .print-styles .equal-container {
+    display: flex !important;
+  }
+  .print-styles .equal-container .print-equal-columns:first-child {
+    flex: 75% !important;
+  }
+  .print-styles > div h1 {
+    margin-bottom: 0.5rem !important;
+  }
+  #trs-template-header {
+    margin-bottom: 0rem !important;
+    margin-top: 0rem !important;
+  }
+  .print-styles {
+    padding-left: 0rem !important;
+    padding-right: 0rem !important
+  }
+
+  #trs-action-cards {
+    page-break-inside: avoid;
+  }
+  #trs-action-cards .action-cards-group > div {
+    width: 50% !important;
+  }
+
+  #trs-snapshot-pillars > trs-pillar-table > div > h2 {
+    margin-block-start: 30px !important;
+  }
+  #trs-snapshot-pillars > trs-pillar-table > div {
+    break-inside: avoid !important;
+  }
+
+  .mobile-menu-toggle {
+    display: none;
+  }
+
+  #header-navigation .coh-unordered-list {
+    display: none;
+  }
+
+  .pdf-text {
+    display: block;
+    position: relative;
+    float: right;
+    top: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    font-style: italic;
+  }
+
+  #main-navigation ul.mobile-menu-active {
+    display: none;
+  }
+
+  .mobile-eq-clms {
+    border-bottom-width: 0rem !important;
+  }
+}

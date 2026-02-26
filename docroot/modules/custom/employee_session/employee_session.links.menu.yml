@@ -1,0 +1,6 @@
+# Employee Session Menu Items Definition
+employee.session_settings_form:
+  title: Employee Session Configuration
+  description: 'Configure Employee Session settings.'
+  route_name: employee.session_settings_form
+  parent: system.admin_config_services

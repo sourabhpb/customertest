@@ -1,0 +1,98 @@
+<?php
+
+/**
+ * @file
+ * Contains grouped.module.
+ */
+
+use Drupal\Core\Entity\EntityFormInterface;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function grouped_theme($existing, $type, $theme, $path) {
+  return [
+
+    'views_view_selector' => [
+      'variables' => ['view' => NULL, 'rows' => NULL],
+    ],
+  ];
+}
+
+/**
+ * Prepares variables for views views_view_selector template.
+ *
+ * Template: views-view-selector.html.twig.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - view: The view object.
+ *   - rows: An array of row items. Each row is an array of content.
+ */
+function template_preprocess_views_view_selector(&$variables) {
+  $view = $variables['view'];
+  $rows = $variables['rows'];
+  $variables['selectors'] = [];
+
+  // Prepare the selectors.
+  $field_option_value = $view->style_plugin->options['option_value'];
+  if (!$field_option_value || !isset($view->field[$field_option_value])) {
+    template_preprocess_views_view_unformatted($variables);
+    return;
+  }
+
+  $field_option_label = $view->style_plugin->options['option_label'];
+  if (!$field_option_label || !isset($view->field[$field_option_label])) {
+    template_preprocess_views_view_unformatted($variables);
+    return;
+  }
+
+  $selectors = [];
+  foreach ($rows as $id => $row) {
+    $selectors[$id]['value'] = [
+      '#theme' => 'views_view_field',
+      '#view' => $view,
+      '#field' => $view->field[$field_option_value],
+      '#row' => $row['#row'],
+    ];
+    $selectors[$id]['label'] = [
+      '#theme' => 'views_view_field',
+      '#view' => $view,
+      '#field' => $view->field[$field_option_label],
+      '#row' => $row['#row'],
+    ];
+  }
+  $field_wrapper_class = $view->style_plugin->options['wrapper_class'];
+  $field_default_label = $view->style_plugin->options['default_label'];
+
+  template_preprocess_views_view_unformatted($variables);
+  $variables['selectors'] = $selectors;
+  $variables['wrapper_class'] = $field_wrapper_class;
+  $variables['default_label'] = $field_default_label;
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function grouped_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+
+  if ($form_state->getFormObject() instanceof EntityFormInterface) {
+    $entity = $form_state->getFormObject()->getEntity();
+
+    if (!empty($entity->getEntityTypeId()) && $entity->getEntityTypeId() == 'group_relationship_type') {
+      // Forcefully allow to update cardinality field.
+      if (isset($form['entity_cardinality'])) {
+        $form['entity_cardinality']['#disabled'] = FALSE;
+      }
+    }
+
+    // For group.
+    if (!empty($entity->getEntityTypeId()) && $entity->getEntityTypeId() == 'group') {
+      // Forcefully allow to add url alias field.
+      if (isset($form['path']['widget'][0])) {
+        $form['path']['widget'][0]['alias']['#required'] = TRUE;
+      }
+    }
+  }
+}

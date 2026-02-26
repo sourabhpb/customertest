@@ -1,0 +1,5 @@
+common_services_client.admin:
+  title: Common Services Client
+  route_name: common_services_client.configuration
+  parent: system.admin_config_services
+  description: 'List and edit site Common Services API'

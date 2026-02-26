@@ -1,0 +1,4 @@
+services:
+  fwccms_general.views_filters_service:
+    class: Drupal\fwccms_general\Services\ViewsFiletrsService
+    arguments: ['@entity.repository', '@logger.factory']

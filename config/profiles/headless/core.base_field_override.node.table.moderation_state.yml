@@ -1,0 +1,18 @@
+uuid: 1064fd63-41cf-4530-ab5d-d0bcf1d2fcb9
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.table
+id: node.table.moderation_state
+field_name: moderation_state
+entity_type: node
+bundle: table
+label: 'Moderation state'
+description: 'The moderation state of this piece of content.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

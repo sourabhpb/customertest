@@ -1,0 +1,25 @@
+uuid: 4eff0fb8-8cc4-47df-b57c-9180de6d20b8
+langcode: en
+status: true
+dependencies:
+  module:
+    - file
+    - media
+_core:
+  default_config_hash: cR5_z4VTsq2_DVs9OHSBxJ_lHJS74jSE1mvEGr3wSUc
+id: media.field_acquiadam_asset_video
+field_name: field_acquiadam_asset_video
+entity_type: media
+type: file
+settings:
+  target_type: file
+  display_field: false
+  display_default: false
+  uri_scheme: public
+module: file
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

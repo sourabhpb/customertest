@@ -1,0 +1,21 @@
+uuid: c2f6aaa7-89d2-4b10-944b-72ae6c54bfc3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_column_2_id
+    - node.type.table_row
+  module:
+    - text
+id: node.table_row.field_column_2_id
+field_name: field_column_2_id
+entity_type: node
+bundle: table_row
+label: 'Column 2 ID'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

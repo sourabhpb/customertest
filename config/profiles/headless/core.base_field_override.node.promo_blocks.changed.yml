@@ -1,0 +1,18 @@
+uuid: 551b24cc-a892-43a4-83a4-c3b25ad46141
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.promo_blocks
+id: node.promo_blocks.changed
+field_name: changed
+entity_type: node
+bundle: promo_blocks
+label: Changed
+description: 'The time that the node was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed

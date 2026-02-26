@@ -1,0 +1,21 @@
+merck:
+  css:
+    base:
+      css/merck/print.css: {}
+      css/merck/screen.css: {}
+  js:
+    js/merck/webform_validation.js: {}
+  dependencies:
+    - core/jquery
+    - core/once
+    - core/drupalSettings
+    - core/drupal.dialog
+
+truist:
+  js:
+    js/truist/webform_validation.js: {}
+  dependencies:
+    - core/jquery
+    - core/once
+    - core/drupalSettings
+    - core/drupal.dialog

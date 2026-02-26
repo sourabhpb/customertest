@@ -1,0 +1,33 @@
+fidelity-pdnt-template-scripts:
+  js:
+    js/resource-download.js: {}
+    js/accordion-element.js: {}
+    js/accordion-element-cohesion.js: {}
+    js/custom-analytics.js: {}
+    js/read-more.js: {}
+    js/jquery.plugin.min.js: { minified: true }
+    js/jquery.countdown.min.js: { minified: true }
+    js/countdown.js: {}
+    js/employee-contributions.js: {}
+    js/main-navigation.js: {}
+    js/data-table.js: {}
+    js/search.js: {}
+    js/accessbility.js: {}
+    #js/group-selector.js: {} #// DSTAP-3888: keep file for legacy logic
+    js/tnc.js: {}
+    js/block-languageswitcher.js: {}
+    js/button-back-to-top.js: {}
+    js/slider-accessibility.js: {}
+    js/video-player.js: {}
+
+  dependencies:
+    - core/jquery
+    - core/once
+    - core/drupalSettings
+    - core/drupal.dialog
+
+pdnt-templates-styles:
+  css:
+    theme:
+      css/styles.css: {}
+      css/print.css: {media: print}

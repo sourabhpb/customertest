@@ -1,0 +1,21 @@
+uuid: 79f1884d-335c-4e30-8054-66e4dc3b651d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_title
+    - node.type.shared_content_blocks
+  module:
+    - text
+id: node.shared_content_blocks.field_promo_title
+field_name: field_promo_title
+entity_type: node
+bundle: shared_content_blocks
+label: 'Promo Title'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

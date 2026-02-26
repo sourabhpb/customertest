@@ -1,0 +1,21 @@
+uuid: eed24616-47a0-470d-b82d-1dd38d975a9c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_column_1_id
+    - node.type.table_row
+  module:
+    - text
+id: node.table_row.field_column_1_id
+field_name: field_column_1_id
+entity_type: node
+bundle: table_row
+label: 'Column 1 ID'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

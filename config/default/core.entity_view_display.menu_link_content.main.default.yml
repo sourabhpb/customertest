@@ -1,0 +1,30 @@
+uuid: 932c869e-88e5-4243-bf6d-53e154bd3e15
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.menu_link_content.main.field_footer_text_area
+    - field.field.menu_link_content.main.field_menu_item_group
+    - system.menu.main
+  module:
+    - text
+id: menu_link_content.main.default
+targetEntityType: menu_link_content
+bundle: main
+mode: default
+content:
+  children:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_footer_text_area:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  field_menu_item_group: true
+  search_api_excerpt: true

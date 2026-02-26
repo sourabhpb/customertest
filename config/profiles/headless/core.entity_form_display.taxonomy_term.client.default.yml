@@ -1,0 +1,45 @@
+uuid: 2526c975-2b50-4cd6-94ed-e651edf44aa6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.client.field_client_id
+    - taxonomy.vocabulary.client
+id: taxonomy_term.client.default
+targetEntityType: taxonomy_term
+bundle: client
+mode: default
+content:
+  field_client_id:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 2
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  description: true
+  path: true

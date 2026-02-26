@@ -1,0 +1,19 @@
+uuid: 7d64768d-a8db-4da3-99a7-33a8b29d4413
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tags
+    - node.type.accordion_item
+id: node.accordion_item.field_tags
+field_name: field_tags
+entity_type: node
+bundle: accordion_item
+label: Tags
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,13 @@
+block.settings.countdown_config:
+  type: block_settings
+  label: 'Countdown settings'
+  mapping:
+    countdown_start_datetime:
+      type: text
+      label: 'Timer Start date'
+    countdown_datetime:
+      type: text
+      label: 'Timer End date'
+    font_size:
+      type: text
+      label: 'Font size'

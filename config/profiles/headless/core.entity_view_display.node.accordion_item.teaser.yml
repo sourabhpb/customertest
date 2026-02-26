@@ -1,0 +1,64 @@
+uuid: 847292b4-4697-4078-b4e6-552d0afeea9e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.accordion_item.field_accordion_item_unique_id
+    - field.field.node.accordion_item.field_attribute_1
+    - field.field.node.accordion_item.field_attribute_2
+    - field.field.node.accordion_item.field_client
+    - field.field.node.accordion_item.field_is_searchable
+    - field.field.node.accordion_item.field_page_id
+    - field.field.node.accordion_item.field_promo_image_widen_aria
+    - field.field.node.accordion_item.field_promo_image_widen_link
+    - field.field.node.accordion_item.field_promo_image_widen_link_cla
+    - field.field.node.accordion_item.field_promo_image_widen_link_rel
+    - field.field.node.accordion_item.field_promo_image_widen_link_tar
+    - field.field.node.accordion_item.field_promo_link
+    - field.field.node.accordion_item.field_promo_link_aria_label
+    - field.field.node.accordion_item.field_promo_link_class
+    - field.field.node.accordion_item.field_promo_link_rel
+    - field.field.node.accordion_item.field_promo_link_target
+    - field.field.node.accordion_item.field_promo_text
+    - field.field.node.accordion_item.field_promo_title
+    - field.field.node.accordion_item.field_promo_title_tool_tip
+    - field.field.node.accordion_item.field_sort_order
+    - field.field.node.accordion_item.field_tags
+    - node.type.accordion_item
+  module:
+    - user
+id: node.accordion_item.teaser
+targetEntityType: node
+bundle: accordion_item
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_accordion_item_unique_id: true
+  field_attribute_1: true
+  field_attribute_2: true
+  field_client: true
+  field_is_searchable: true
+  field_page_id: true
+  field_promo_image_widen_aria: true
+  field_promo_image_widen_link: true
+  field_promo_image_widen_link_cla: true
+  field_promo_image_widen_link_rel: true
+  field_promo_image_widen_link_tar: true
+  field_promo_link: true
+  field_promo_link_aria_label: true
+  field_promo_link_class: true
+  field_promo_link_rel: true
+  field_promo_link_target: true
+  field_promo_text: true
+  field_promo_title: true
+  field_promo_title_tool_tip: true
+  field_sort_order: true
+  field_tags: true
+  langcode: true
+  search_api_excerpt: true

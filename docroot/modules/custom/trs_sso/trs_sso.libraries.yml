@@ -1,0 +1,7 @@
+# The basic.
+trsSSO:
+  css:
+    base:
+      css/trsSSO.css: {}
+  js:
+    js/trsSSO.js: {}

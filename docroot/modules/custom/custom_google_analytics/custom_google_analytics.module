@@ -1,0 +1,56 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Custom Google Analytics module.
+ */
+
+/**
+ * Implements hook_page_attachments_alter().
+ */
+function custom_google_analytics_page_attachments_alter(array &$page) {
+  $request = \Drupal::request();
+
+  // Check for a specific header value to exclude tracking.
+  $qualys_ecs_header = $request->headers->get('X-ECS-QUALYS');
+  $pragma_header = $request->headers->get('PRAGMA');
+
+  // Check for a specific header value to exclude tracking.
+  $burpee_ecs_header = $request->headers->get('X-ECS-BURPEE');
+
+  // Log the specific header value.
+  if ((is_string($qualys_ecs_header) && strtolower($qualys_ecs_header) == 'was')
+    || (is_string($pragma_header) && strtolower($pragma_header) == 'ecs-vuln-detect')
+    || (is_string($burpee_ecs_header) && strtolower($burpee_ecs_header) == 'was')
+    || (is_string($pragma_header) && strtolower($pragma_header) == 'ecs-vuln-detect-burpee')) {
+
+    // Get the configurable value.
+    $debug_removescript_checkbox = \Drupal::config('custom_google_analytics.settings')->get('debug_removescript_checkbox');
+
+    // Remove Google Analytics scripts if the header value matches.
+    if (isset($page['#attached']['library'])) {
+      foreach ($page['#attached']['library'] as $key => $library) {
+        if ($library === 'google_analytics/google_analytics' || $library === 'google_analytics/google_analytics.debug') {
+          unset($page['#attached']['library'][$key]);
+
+          // Log for debugging.
+          if ($debug_removescript_checkbox) {
+            \Drupal::logger('custom_google_analytics')->info('Library removed when specific header value to exclude tracking exists.');
+          }
+        }
+      }
+    }
+    if (isset($page['#attached']['html_head'])) {
+      foreach ($page['#attached']['html_head'] as $key => $html_head) {
+        if (isset($html_head[1]) && ($html_head[1] === 'google_analytics_tracking_file' || $html_head[1] === 'google_analytics_tracking_script')) {
+          unset($page['#attached']['html_head'][$key]);
+
+          // Log for debugging.
+          if ($debug_removescript_checkbox) {
+            \Drupal::logger('custom_google_analytics')->info('Removed script from html_head when specific header value to exclude tracking exists.');
+          }
+        }
+      }
+    }
+  }
+}

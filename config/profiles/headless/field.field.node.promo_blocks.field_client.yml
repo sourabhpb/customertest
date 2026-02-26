@@ -1,0 +1,29 @@
+uuid: 014ceed4-0cae-4b7d-8d89-da3b9f36ff72
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_client
+    - node.type.promo_blocks
+    - taxonomy.vocabulary.client
+id: node.promo_blocks.field_client
+field_name: field_client
+entity_type: node
+bundle: promo_blocks
+label: Client
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      client: client
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

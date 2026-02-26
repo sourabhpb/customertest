@@ -1,0 +1,23 @@
+uuid: e83a5c77-a9cd-4fa0-895f-76bafe8a6c73
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_is_searchable
+    - node.type.promo_blocks
+id: node.promo_blocks.field_is_searchable
+field_name: field_is_searchable
+entity_type: node
+bundle: promo_blocks
+label: 'Is Searchable'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'True'
+  off_label: 'False'
+field_type: boolean

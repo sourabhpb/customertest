@@ -1,0 +1,14 @@
+uuid: 2a6952a8-c067-4b41-a7cc-e001a9fd42ec
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.promo_blocks_creator
+  module:
+    - user
+id: user_remove_role_action.promo_blocks_creator
+label: 'Remove the Promo Blocks creator role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: promo_blocks_creator

@@ -1,0 +1,4 @@
+/* Ckeditor 5 link dialog fix */
+.ck.ck-balloon-panel {
+  z-index: 1300 !important;
+}

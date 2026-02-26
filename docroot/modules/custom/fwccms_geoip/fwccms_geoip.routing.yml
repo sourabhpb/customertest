@@ -1,0 +1,9 @@
+fwccms_geoip.settings:
+  path: '/admin/config/regional/geoip'
+  defaults:
+    _form: '\Drupal\fwccms_geoip\Form\FwccmsGeoipConfigForm'
+    _title: 'GeoIP Language Settings'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    _admin_route: TRUE

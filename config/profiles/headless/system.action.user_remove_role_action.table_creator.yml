@@ -1,0 +1,14 @@
+uuid: 8df8dc0f-a0e8-41b3-916e-644a37e01703
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.table_creator
+  module:
+    - user
+id: user_remove_role_action.table_creator
+label: 'Remove the Table creator role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: table_creator

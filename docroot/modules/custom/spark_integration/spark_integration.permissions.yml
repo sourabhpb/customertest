@@ -1,0 +1,9 @@
+administer spark settings:
+  title: 'Administer spark settings'
+  description: 'Gives ability to add/update spark endpoint, tenant name and synthetic key'
+  restrict access: true
+
+request spark calculations:
+  title: 'Request spark calculations'
+  description: 'Gives ability to send a request to spark'
+  restrict access: true

@@ -1,0 +1,7 @@
+name: Headless CMS
+description: Custom changes for all the headless sites
+package: Headless CMS
+type: module
+core_version_requirement: ^9 || ^10
+dependencies:
+  - drupal:field

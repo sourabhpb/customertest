@@ -1,0 +1,18 @@
+uuid: 8160ae5e-2379-4300-ae68-d57779a25639
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.table_row
+id: node.table_row.created
+field_name: created
+entity_type: node
+bundle: table_row
+label: 'Authored on'
+description: 'The time that the node was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

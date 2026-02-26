@@ -1,0 +1,14 @@
+uuid: 4f51f6f9-cfab-43cf-9a85-e27c98b8b784
+langcode: en
+status: true
+dependencies:
+  module:
+    - content_moderation
+    - lightning_core
+third_party_settings:
+  lightning_core:
+    internal: true
+id: content_moderation_state.token
+label: Token
+targetEntityType: content_moderation_state
+cache: true

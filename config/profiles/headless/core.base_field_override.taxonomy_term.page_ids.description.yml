@@ -1,0 +1,20 @@
+uuid: f2cf43df-108f-428f-9171-b60045c04d02
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.page_ids
+  module:
+    - text
+id: taxonomy_term.page_ids.description
+field_name: description
+entity_type: taxonomy_term
+bundle: page_ids
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

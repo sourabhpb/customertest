@@ -1,0 +1,21 @@
+uuid: acbd9353-ea45-41d8-9e66-c3ab0ab164ae
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_validation_text
+    - node.type.shared_content_blocks
+  module:
+    - text
+id: node.shared_content_blocks.field_validation_text
+field_name: field_validation_text
+entity_type: node
+bundle: shared_content_blocks
+label: 'Validation Text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -1,0 +1,13 @@
+<?php
+
+/**
+ * @file
+ * Theme specific functionality.
+ */
+
+/**
+ * Attaches js libraries.
+ */
+function fidelity_preprocess_page(&$variables) {
+  $variables['#attached']['library'][] = 'fidelity/fidelity-scripts';
+}

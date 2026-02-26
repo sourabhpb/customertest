@@ -1,0 +1,17 @@
+name: ddev-private-registry
+repository: /Users/a786921/Projects/ddev-custom-image-registry
+version: ""
+install_date: "2025-10-03T17:44:55-07:00"
+project_files:
+    - config.ddev-private-registry.yaml
+    - private-registry/common.sh
+    - private-registry/install.sh
+    - private-registry/rewrite-mode.sh
+    - private-registry/daemon-mode.sh
+    - private-registry/config.example.yml
+    - private-registry/private-registry.sh
+    - commands/host/private-registry
+global_files:
+    - global/private-registry/.keep
+removal_actions:
+    - bash private-registry/install.sh uninstall

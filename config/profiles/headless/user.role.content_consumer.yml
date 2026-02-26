@@ -1,0 +1,56 @@
+uuid: f60d5e39-ff7d-4798-ac9e-4d8a6d6f6dad
+langcode: en
+status: true
+dependencies:
+  config:
+    - rest.resource.rest_menu_item
+  module:
+    - content_moderation
+    - entity_share_server
+    - field_permissions
+    - lightning_core
+    - media
+    - node
+    - rest
+    - system
+third_party_settings:
+  lightning_core:
+    description: 'Role for content consumers'
+id: content_consumer
+label: 'Content Consumer'
+weight: 7
+is_admin: null
+permissions:
+  - 'access content'
+  - administer_channel_entity
+  - entity_share_server_access_channels
+  - 'restful get rest_menu_item'
+  - 'view any unpublished content'
+  - 'view field_accordion_container_id'
+  - 'view field_accordion_item_unique_id'
+  - 'view field_card_type'
+  - 'view field_co'
+  - 'view field_column_10_id'
+  - 'view field_column_1_id'
+  - 'view field_column_2_id'
+  - 'view field_column_4_'
+  - 'view field_column_5_id'
+  - 'view field_column_6_id'
+  - 'view field_column_7_id'
+  - 'view field_column_8_id'
+  - 'view field_column_9_id'
+  - 'view field_dollar_amount'
+  - 'view field_event_unique_id'
+  - 'view field_is_sub_header'
+  - 'view field_page_id'
+  - 'view field_promo_block_unique_id'
+  - 'view field_row_sort_order'
+  - 'view field_row_unique_id'
+  - 'view field_sort_order'
+  - 'view field_table_columns'
+  - 'view field_table_unique_id'
+  - 'view field_text_block_id'
+  - 'view field_text_block_sort_order'
+  - 'view latest version'
+  - 'view own unpublished content'
+  - 'view own unpublished media'

@@ -1,0 +1,37 @@
+uuid: d200c667-6d2d-4c26-b70c-8481d0f7cec7
+langcode: en
+status: true
+dependencies:
+  module:
+    - field_permissions
+    - node
+    - options
+third_party_settings:
+  field_permissions:
+    permission_type: custom
+id: node.field_card_type
+field_name: field_card_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: dynamic
+      label: Dynamic
+    -
+      value: action
+      label: Action
+    -
+      value: resource
+      label: Resource
+    -
+      value: combined
+      label: Combined
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

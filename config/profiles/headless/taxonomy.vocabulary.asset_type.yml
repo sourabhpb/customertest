@@ -1,0 +1,9 @@
+uuid: b1915bc9-9d75-4d8f-8c2b-cc545b7ed09a
+langcode: en
+status: true
+dependencies: {  }
+name: 'Asset Type'
+vid: asset_type
+description: null
+weight: 0
+new_revision: false

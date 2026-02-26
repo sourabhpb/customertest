@@ -1,0 +1,29 @@
+uuid: 8d7f3e4e-2d8a-4f6c-b8f3-b0d9c6c4e6f1
+langcode: en
+status: true
+dependencies: {  }
+label: 'AHRP Gray 000 White'
+id: ahrp-gray-000-white
+json_values: |
+  {
+      "name": "AHRP Gray 000 White",
+      "uid": "ahrp-gray-000-white",
+      "value": {
+          "value": {
+              "hex": "#ffffff",
+              "rgba": "rgba(255, 255, 255, 1)"
+          }
+      },
+      "wysiwyg": true,
+      "class": ".coh-color-ahrp-gray-000-white",
+      "variable": "$coh-color-ahrp-gray-000-white",
+      "inuse": true,
+      "link": true
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: false
+selectable: true
+weight: 35
+

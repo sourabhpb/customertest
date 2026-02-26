@@ -1,0 +1,5 @@
+custom_csv_importer.form:
+  title: Content Import With Translations
+  description: 'Import data from CSV.'
+  parent: system.admin_config_development
+  route_name: custom_csv_importer.form

@@ -1,0 +1,21 @@
+uuid: 2a0b6e11-2c69-4694-acba-05d91f633685
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_text
+    - node.type.promo_blocks
+  module:
+    - text
+id: node.promo_blocks.field_promo_text
+field_name: field_promo_text
+entity_type: node
+bundle: promo_blocks
+label: 'Promo Text'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

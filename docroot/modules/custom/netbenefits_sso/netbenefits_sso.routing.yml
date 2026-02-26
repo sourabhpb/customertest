@@ -1,0 +1,42 @@
+netbenefits_sso.configuration:
+  path: '/admin/config/services/netbenefits_sso'
+  defaults:
+    _form: '\Drupal\netbenefits_sso\Form\NetBenefitsSSOConfigurationForm'
+    _title: 'NetBenefits SSO configuration'
+  requirements:
+    _permission: 'administer netbenefits_sso'
+
+netbenefits_sso.handlenbsso:
+  path: '/ping/sso'
+  defaults:
+    _controller: '\Drupal\netbenefits_sso\Controller\NetBenefitsSsoController::handleNetBenefitsSso'
+  requirements:
+    _permission: 'access content'
+
+netbenefits_sso.handlenbssotest:
+  path: '/ping/sso/test'
+  defaults:
+    _controller: '\Drupal\netbenefits_sso\Controller\NetBenefitsSsoController::handleNetBenefitsSsoTest'
+  requirements:
+    _permission: 'access content'
+
+netbenefits_sso.handlenbssoclient:
+  path: '/ping/sso/client'
+  defaults:
+    _controller: '\Drupal\netbenefits_sso\Controller\NetBenefitsSsoController::handleNetBenefitsSsoClient'
+  requirements:
+    _permission: 'access content'
+
+netbenefits_sso.sessionend:
+  path: '/ping/session/end'
+  defaults:
+    _controller: '\Drupal\netbenefits_sso\Controller\NetBenefitsSsoController::endSession'
+  requirements:
+    _permission: 'access content'
+
+netbenefits_sso.forcesessiontest:
+  path: '/ping/session/test'
+  defaults:
+    _controller: '\Drupal\netbenefits_sso\Controller\NetBenefitsSsoController::forceSessionTest'
+  requirements:
+    _permission: 'access content'

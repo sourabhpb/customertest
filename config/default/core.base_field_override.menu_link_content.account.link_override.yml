@@ -1,0 +1,22 @@
+uuid: e1c22dc1-2630-482e-a383-1f7dc75359ed
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.account
+  module:
+    - link
+id: menu_link_content.account.link_override
+field_name: link_override
+entity_type: menu_link_content
+bundle: account
+label: 'Link override'
+description: 'The location this menu link points to. (translatable version)'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

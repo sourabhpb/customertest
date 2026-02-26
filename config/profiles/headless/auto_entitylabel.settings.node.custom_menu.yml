@@ -1,0 +1,9 @@
+status: 1
+pattern: 'CM_[node:field_client_menu]_[node:field_menu_type]_[node:field_menu_level]_[node:field_link:title]_[node:langcode]'
+escape: false
+preserve_titles: false
+save: true
+chunk: 50
+dependencies:
+  config:
+    - node.type.custom_menu

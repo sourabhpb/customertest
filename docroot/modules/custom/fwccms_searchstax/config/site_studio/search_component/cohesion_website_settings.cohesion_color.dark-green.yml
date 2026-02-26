@@ -1,0 +1,28 @@
+uuid: c3685d4a-2413-4aef-b95e-d481fe7aab9a
+langcode: en
+status: true
+dependencies: {  }
+label: 'Dark green'
+id: dark-green
+json_values: |
+  {
+      "link": true,
+      "name": "Dark green",
+      "uid": "dark-green",
+      "class": ".coh-color-dark-green",
+      "variable": "$coh-color-dark-green",
+      "value": {
+          "value": {
+              "hex": "#1aba8e",
+              "rgba": "rgba(26, 186, 142, 1)"
+          }
+      },
+      "wysiwyg": true,
+      "inuse": true
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+weight: 12

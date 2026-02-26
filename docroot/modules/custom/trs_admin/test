@@ -1,0 +1,47 @@
+/* COMMUNITY DOWNLOADS PAGE 3 */
+#edit-page-3 {
+  font-size: 16px;
+}
+#edit-page-3 ~ #edit-actions > .webform-button--previous,
+#edit-page-3 ~ #edit-actions > .webform-button--submit {
+  display:none;
+}
+#edit-page-1 ~ #edit-actions > .webform-button--download,
+#edit-psge-2 ~ #edit-actions > .webform-button--download {
+  display:none;
+}
+#edit-page-3 ~ #edit-actions > .webform-button--download {
+  display:inline-block;
+}
+#edit-processed-text-02 .ds-copy-text p button {
+  color: #FFFFFF;
+  background: #239DE8;
+  border: none;
+  margin: 0;
+}
+.webform-button--download {
+  color: #FFFFFF !important;
+  background: #239DE8 !important;
+  border: none;
+  margin: 0;
+}
+#edit-dskid {
+  max-width: 300px;
+}
+
+#edit-page-1 ~ #edit-actions > .webform-client--search {
+  color: #FFFFFF !important;
+  background: #239DE8 !important;
+  border: none;
+  margin: 0;
+  display:inline-block;
+  position: relative;
+  top: -146px;
+  float: right;
+  right: -176px;
+}
+#edit-page-2 ~ #edit-actions > .webform-client--search,
+#edit-page-3 ~ #edit-actions > .webform-client--search,
+#edit-page-4 ~ #edit-actions > .webform-client--search {
+  display:none;
+}

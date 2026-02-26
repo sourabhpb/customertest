@@ -1,0 +1,22 @@
+uuid: 4bf56f1d-d926-4220-80aa-be6b5377dd63
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_video
+id: media.acquia_dam_video.status
+field_name: status
+entity_type: media
+bundle: acquia_dam_video
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

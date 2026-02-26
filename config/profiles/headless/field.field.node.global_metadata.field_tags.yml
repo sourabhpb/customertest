@@ -1,0 +1,19 @@
+uuid: dcb40e69-a8d6-4346-ad3e-b3bf44963bd0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tags
+    - node.type.global_metadata
+id: node.global_metadata.field_tags
+field_name: field_tags
+entity_type: node
+bundle: global_metadata
+label: Tags
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

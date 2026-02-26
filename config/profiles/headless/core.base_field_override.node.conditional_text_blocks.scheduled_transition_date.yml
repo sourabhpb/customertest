@@ -1,0 +1,20 @@
+uuid: 5dc6dbe8-f8eb-4781-af24-5a3590affbf5
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+  module:
+    - datetime
+id: node.conditional_text_blocks.scheduled_transition_date
+field_name: scheduled_transition_date
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Scheduled transition date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

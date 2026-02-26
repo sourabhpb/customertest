@@ -1,0 +1,5 @@
+trs_admin.configuration:
+  title: TRS Admin
+  description: 'Configure API settings.'
+  route_name: trs_admin.configuration
+  parent: system.admin_config_services

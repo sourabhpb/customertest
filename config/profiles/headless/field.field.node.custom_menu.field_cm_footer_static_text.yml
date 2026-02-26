@@ -1,0 +1,21 @@
+uuid: 5a8b66f7-8f78-454e-9789-d0caaf064cc8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_cm_footer_static_text
+    - node.type.custom_menu
+  module:
+    - text
+id: node.custom_menu.field_cm_footer_static_text
+field_name: field_cm_footer_static_text
+entity_type: node
+bundle: custom_menu
+label: 'Footer Static Text'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -1,0 +1,4 @@
+trs_admin.configuration:
+  title: API Settings
+  route_name: trs_admin.configuration
+  base_route: trs_admin.configuration

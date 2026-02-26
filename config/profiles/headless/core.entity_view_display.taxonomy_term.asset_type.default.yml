@@ -1,0 +1,41 @@
+uuid: df8916d2-0384-4fd5-9947-fe7cf13f175e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.asset_type.field_asset_type_id
+    - field.field.taxonomy_term.asset_type.field_client
+    - taxonomy.vocabulary.asset_type
+  module:
+    - text
+id: taxonomy_term.asset_type.default
+targetEntityType: taxonomy_term
+bundle: asset_type
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_asset_type_id:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_client:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

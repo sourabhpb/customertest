@@ -1,0 +1,14 @@
+<?php
+
+/**
+ * @file
+ * Theme specific functionality.
+ */
+
+/**
+ * Attaches js libraries.
+ */
+function totalrewards_preprocess_page(&$variables) {
+  $variables['#attached']['library'][] = 'totalrewards/totalrewards-scripts';
+  $variables['#attached']['library'][] = 'totalrewards/totalrewards-styles';
+}

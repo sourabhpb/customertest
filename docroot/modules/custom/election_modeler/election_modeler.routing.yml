@@ -1,0 +1,7 @@
+election_modeler.settings:
+  path: '/admin/config/content/election_modeler'
+  defaults:
+    _form: '\Drupal\election_modeler\Form\ElectionModelerConfigForm'
+    _title: 'Election Modeler Settings'
+  requirements:
+    _permission: 'administer election modeler'

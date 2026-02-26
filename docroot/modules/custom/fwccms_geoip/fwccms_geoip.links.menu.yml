@@ -1,0 +1,6 @@
+fwccms_geoip.settings:
+  title: 'GeoIP Language Settings'
+  description: 'Configure country to language mappings based on GeoIP data.'
+  parent: system.admin_config_regional
+  route_name: fwccms_geoip.settings
+  weight: 50

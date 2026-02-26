@@ -1,0 +1,23 @@
+# Ignore factory hooks
+factory-hooks/**
+hooks/**
+
+# Ignore files provided by drupal core
+docroot/index.php
+docroot/.ht.router.php
+docroot/update.php
+docroot/sites/sites.php
+
+# Ignore docroot libraries folder
+docroot/libraries/*/docs/**
+docroot/libraries/*/examples/**
+
+# Ignore entire 'g' directory (site factory)
+docroot/sites/g/**
+
+# Ignore custom log scripts
+scripts/log_create.php
+scripts/log_download.php
+
+# Ignore all Drupal settings files (settings.php, settings.local.php, etc.)
+**/*settings*.php

@@ -1,0 +1,27 @@
+diff --git a/permissions_by_term.info.yml b/permissions_by_term.info.yml
+index bb52e51..6568533 100644
+--- a/permissions_by_term.info.yml
++++ b/permissions_by_term.info.yml
+@@ -5,6 +5,7 @@ dependencies:
+   - 'drupal:field'
+   - 'drupal:taxonomy'
+   - 'drupal:path_alias'
++  - 'taxonomy_entity_index:taxonomy_entity_index'
+ type: module
+ core_version_requirement: '^9.1 || ^10'
+ package: 'Permissions by Term'
+diff --git a/src/Service/TermHandler.php b/src/Service/TermHandler.php
+index 7c07714..26abb38 100644
+--- a/src/Service/TermHandler.php
++++ b/src/Service/TermHandler.php
+@@ -101,8 +101,8 @@ class TermHandler {
+    */
+   public function getNidsByTidsForPublishedNodes($tids) {
+     if (!empty($tids)) {
+-      $query = $this->database->select('taxonomy_index', 'ti')
+-          ->fields('ti', ['nid'])
++      $query = $this->database->select('taxonomy_entity_index', 'ti')
++          ->fields('ti', ['entity_id'])
+           ->condition('ti.tid', $tids, 'IN');
+ 
+       $nids = $query->execute()

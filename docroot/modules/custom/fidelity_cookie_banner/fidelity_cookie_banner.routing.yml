@@ -1,0 +1,7 @@
+fidelity_cookie_banner.settings:
+  path: "/admin/config/system/fidelity-cookie-banner"
+  defaults:
+    _title: "Cookie Banner Settings"
+    _form: 'Drupal\fidelity_cookie_banner\Form\CookieBannerSettingsForm'
+  requirements:
+   _permission: 'administer site configuration'

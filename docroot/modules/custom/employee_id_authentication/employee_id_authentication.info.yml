@@ -1,0 +1,6 @@
+name: Employee ID Authentication
+type: module
+description: Provides Employee-ID-Authentication functionality.
+package: Custom
+core_version_requirement: ^9 || ^10
+configure: employee_id_authentication_path.settings_form

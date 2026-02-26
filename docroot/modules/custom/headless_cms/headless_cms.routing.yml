@@ -1,0 +1,7 @@
+headless_cms.custom_response_settings:
+  path: '/admin/config/services/headless_cms_custom_response_settings'
+  defaults:
+    _form: '\Drupal\headless_cms\Form\HeadlessCmsCustomResponseSettingsForm'
+    _title:  'Headless CMS custom error response message settings'
+  requirements:
+    _permission: 'administer site configuration'

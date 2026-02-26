@@ -1,0 +1,19 @@
+uuid: e8fc2590-9b89-4e4d-b6d1-636e78a1078c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_table_unique_id
+    - node.type.table
+id: node.table.field_table_unique_id
+field_name: field_table_unique_id
+entity_type: node
+bundle: table
+label: 'Table Unique Id'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

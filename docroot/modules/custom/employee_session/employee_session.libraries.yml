@@ -1,0 +1,6 @@
+employee-session-timer:
+  js:
+    js/employee-session-timer.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupalSettings

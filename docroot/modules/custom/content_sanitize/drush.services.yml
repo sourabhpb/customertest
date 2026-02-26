@@ -1,0 +1,6 @@
+services:
+  content_sanitize.drush_commands:
+    class: 'Drupal\content_sanitize\Commands\ContentSanitizeDrushCommands'
+    arguments: ['@content_sanitize.service']
+    tags:
+      - { name: 'drush.command' }

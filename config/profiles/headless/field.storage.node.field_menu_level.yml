@@ -1,0 +1,33 @@
+uuid: dd7aa08c-6c9a-46b8-8fab-f709281be757
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_menu_level
+field_name: field_menu_level
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'level 1'
+      label: 'Level 1'
+    -
+      value: 'level 2'
+      label: 'Level 2'
+    -
+      value: 'level 3'
+      label: 'Level 3'
+    -
+      value: 'level 4'
+      label: 'Level 4'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

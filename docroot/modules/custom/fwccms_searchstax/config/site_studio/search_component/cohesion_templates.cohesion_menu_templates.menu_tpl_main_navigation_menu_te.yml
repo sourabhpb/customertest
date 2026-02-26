@@ -1,0 +1,1475 @@
+uuid: 505c313d-be33-4778-8143-4b75b78bdd62
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'file:file:c2d17005-bd3e-454e-a45f-0c4d96c1a934'
+label: 'Main navigation menu template'
+id: menu_tpl_main_navigation_menu_te
+json_values: |
+  {
+      "canvas": [
+          {
+              "type": "container",
+              "uid": "menu-list-container",
+              "title": "Menu list container",
+              "status": {
+                  "collapsed": true
+              },
+              "parentUid": "root",
+              "uuid": "653b27dd-072a-4816-9996-31f7dbee7811",
+              "children": [
+                  {
+                      "type": "container",
+                      "uid": "menu-list-item",
+                      "title": "Menu list item",
+                      "status": {
+                          "collapsed": false,
+                          "collapsedParents": []
+                      },
+                      "parentUid": "menu-list-container",
+                      "uuid": "86d1fe85-4727-47be-8ca7-11a216b86b3f",
+                      "children": [
+                          {
+                              "type": "container",
+                              "uid": "menu-link",
+                              "title": "Menu link",
+                              "status": {
+                                  "collapsed": false
+                              },
+                              "parentUid": "menu-list-item",
+                              "uuid": "f865d578-dcbc-4eaf-8ad6-05c8141d57c5",
+                              "children": []
+                          },
+                          {
+                              "type": "item",
+                              "uid": "menu-button",
+                              "title": "Menu button",
+                              "status": {
+                                  "collapsed": true
+                              },
+                              "parentUid": "menu-list-item",
+                              "uuid": "00ab5308-0298-481b-a0b9-b281e1f9101a",
+                              "children": []
+                          },
+                          {
+                              "type": "container",
+                              "uid": "menu-list-container",
+                              "title": "Menu list container",
+                              "status": {
+                                  "collapsed": false
+                              },
+                              "parentUid": "menu-list-item",
+                              "uuid": "f197084d-153b-4d83-bf46-37e3b3bf9b8a",
+                              "children": [
+                                  {
+                                      "type": "container",
+                                      "uid": "menu-list-item",
+                                      "title": "Menu list item",
+                                      "status": {
+                                          "collapsed": false
+                                      },
+                                      "parentUid": "menu-list-container",
+                                      "uuid": "78537aeb-f472-4e38-950c-d0b3ffa64526",
+                                      "children": [
+                                          {
+                                              "type": "container",
+                                              "uid": "menu-link",
+                                              "title": "Menu link",
+                                              "status": {
+                                                  "collapsed": false
+                                              },
+                                              "parentUid": "menu-list-item",
+                                              "uuid": "488b0057-911a-4488-bbd4-cb8e5879f435",
+                                              "children": []
+                                          }
+                                      ]
+                                  }
+                              ]
+                          }
+                      ]
+                  }
+              ]
+          },
+          {
+              "type": "container",
+              "uid": "container",
+              "title": "Container",
+              "status": {
+                  "collapsed": false
+              },
+              "iconColor": "layout",
+              "uuid": "0a77fc3d-0a4d-4a03-9c6e-bb4214c8eb6a",
+              "parentUid": "root",
+              "children": [
+                  {
+                      "type": "container",
+                      "uid": "link",
+                      "title": "Link",
+                      "status": {
+                          "collapsed": false
+                      },
+                      "iconColor": "content",
+                      "uuid": "8102fdf6-2c30-46a7-b635-6c09bedcfeed",
+                      "parentUid": "container",
+                      "children": []
+                  }
+              ]
+          }
+      ],
+      "mapper": {
+          "653b27dd-072a-4816-9996-31f7dbee7811": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "menu-list-container-settings",
+                          "children": [
+                              {
+                                  "formKey": "menu-list-container-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              },
+              "styles": {
+                  "formDefinition": [
+                      {
+                          "formKey": "layout",
+                          "children": [
+                              {
+                                  "formKey": "padding",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "padding-equal",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "padding-top",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "padding-bottom",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "padding-left",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "padding-right",
+                                          "active": false
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "margin",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "margin-equal",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "margin-top",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "margin-bottom",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "margin-left",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "margin-right",
+                                          "active": false
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "items": [],
+                  "form": null
+              }
+          },
+          "86d1fe85-4727-47be-8ca7-11a216b86b3f": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "menu-list-item-settings",
+                          "children": [
+                              {
+                                  "formKey": "menu-list-item-range",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "range",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "menu-list-item-child-list-visibility",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "visibility",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "menu-list-item-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              },
+              "styles": {
+                  "formDefinition": [],
+                  "selectorType": "topLevel",
+                  "items": [],
+                  "form": null
+              }
+          },
+          "f197084d-153b-4d83-bf46-37e3b3bf9b8a": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "menu-list-container-settings",
+                          "children": [
+                              {
+                                  "formKey": "menu-list-container-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              }
+          },
+          "78537aeb-f472-4e38-950c-d0b3ffa64526": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "menu-list-item-settings",
+                          "children": [
+                              {
+                                  "formKey": "menu-list-item-range",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "range",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "menu-list-item-child-list-visibility",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "visibility",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "menu-list-item-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              }
+          },
+          "488b0057-911a-4488-bbd4-cb8e5879f435": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "menu-link-settings",
+                          "children": [
+                              {
+                                  "formKey": "menu-link-interaction",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "link_interaction",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationType",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationTarget",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationScale",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDistance",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationOrigin",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationFoldHeight",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationHorizontalFirst",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationIterations",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationEasing",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDuration",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "menu-link-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              }
+          },
+          "00ab5308-0298-481b-a0b9-b281e1f9101a": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "menu-button-settings",
+                          "children": [
+                              {
+                                  "formKey": "menu-button-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "menu-button-interaction",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "button_interaction",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationType",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationTarget",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationScale",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDistance",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationOrigin",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationFoldHeight",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationHorizontalFirst",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationIterations",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationEasing",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDuration",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              },
+              "styles": {
+                  "formDefinition": [
+                      {
+                          "formKey": "layout",
+                          "children": [
+                              {
+                                  "formKey": "display",
+                                  "breakpoints": [
+                                      {
+                                          "name": "md"
+                                      },
+                                      {
+                                          "name": "xl"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "display",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "visibility",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "overflow",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "overflow-x",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "overflow-y",
+                                          "active": false
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "margin",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "margin-equal",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "margin-top",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "margin-bottom",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "margin-left",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "margin-right",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "margin-block-start",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "margin-block-end",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "margin-inline-start",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "margin-inline-end",
+                                          "active": false
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "padding",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "padding-equal",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "padding-top",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "padding-bottom",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "padding-left",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "padding-right",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "padding-block-start",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "padding-block-end",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "padding-inline-start",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "padding-inline-end",
+                                          "active": false
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "height",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "min-height",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "max-height",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "height",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "width",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "min-width",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "max-width",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "width",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      },
+                      {
+                          "formKey": "background",
+                          "children": [
+                              {
+                                  "formKey": "background-image-and-gradient",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "background-image-settings",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundLayerType",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImage",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImageGradient",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "imageStyle",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImageSize",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImageWidth",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImageHeight",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImageRepeat",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImageAttachment",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImagePositionX",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImagePositionXOffset",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImagePositionY",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImagePositionYOffset",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "backgroundImageOrigin",
+                                          "active": false
+                                      },
+                                      {
+                                          "name": "backgroundImageClip",
+                                          "active": false
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "background-color",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "background-color",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "items": [],
+                  "form": null
+              },
+              "markup": {
+                  "formDefinition": [
+                      {
+                          "formKey": "tab-markup-classes-and-ids",
+                          "children": [
+                              {
+                                  "formKey": "tab-markup-add-classes",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "classes",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "title": "Markup",
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              }
+          },
+          "f865d578-dcbc-4eaf-8ad6-05c8141d57c5": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "menu-link-settings",
+                          "children": [
+                              {
+                                  "formKey": "menu-link-interaction",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "link_interaction",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationType",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationTarget",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationScale",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDirection",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDistance",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationOrigin",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationFoldHeight",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationHorizontalFirst",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationIterations",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationEasing",
+                                          "active": true
+                                      },
+                                      {
+                                          "name": "animationDuration",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "menu-link-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              }
+          },
+          "8102fdf6-2c30-46a7-b635-6c09bedcfeed": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "link-settings",
+                          "children": [
+                              {
+                                  "formKey": "link-link",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "titleAttribute",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "link-modifier",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "modifierType",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "link-animation",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "animationType",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "link-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": [],
+                  "title": "Default"
+              },
+              "markup": {
+                  "formDefinition": [
+                      {
+                          "formKey": "tab-markup-classes-and-ids",
+                          "children": [
+                              {
+                                  "formKey": "tab-markup-add-classes",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "classes",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "title": "Default",
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              },
+              "styles": {
+                  "formDefinition": [],
+                  "title": "Default",
+                  "selectorType": "topLevel",
+                  "items": []
+              }
+          },
+          "0a77fc3d-0a4d-4a03-9c6e-bb4214c8eb6a": {
+              "settings": {
+                  "formDefinition": [
+                      {
+                          "formKey": "container-settings",
+                          "children": [
+                              {
+                                  "formKey": "container-width",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "width",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "common-link-animation",
+                                  "breakpoints": [
+                                      {
+                                          "name": "xs"
+                                      }
+                                  ],
+                                  "activeFields": [
+                                      {
+                                          "name": "animationType",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "common-link-modifier",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "modifierType",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "container-style",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "customStyle",
+                                          "active": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "formKey": "container-markup",
+                                  "activeFields": [],
+                                  "breakpoints": []
+                              }
+                          ]
+                      }
+                  ],
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": [],
+                  "title": "Default"
+              },
+              "markup": {
+                  "formDefinition": [
+                      {
+                          "formKey": "tab-markup-classes-and-ids",
+                          "children": [
+                              {
+                                  "formKey": "tab-markup-add-classes",
+                                  "breakpoints": [],
+                                  "activeFields": [
+                                      {
+                                          "name": "classes",
+                                          "active": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ],
+                  "title": "Default",
+                  "selectorType": "topLevel",
+                  "form": null,
+                  "items": []
+              }
+          }
+      },
+      "model": {
+          "653b27dd-072a-4816-9996-31f7dbee7811": {
+              "settings": {
+                  "title": "Menu list container - Level 1 menu",
+                  "settings": {
+                      "customStyle": ""
+                  },
+                  "customStyle": ""
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "menu-list-container"
+                  },
+                  "styles": {
+                      "xs": {
+                          "padding": {
+                              "padding-equal": {
+                                  "value": "0"
+                              }
+                          },
+                          "margin": {
+                              "margin-equal": {
+                                  "value": "0"
+                              }
+                          }
+                      }
+                  },
+                  "c064b27c-cab0-44bc-9672-60c0cf3f57b2": {
+                      "settings": {
+                          "element": "ul",
+                          "class": "",
+                          "combinator": "",
+                          "pseudo": ""
+                      },
+                      "c064b27c-cab0-44bc-9672-60c0cf3f57b2": {
+                          "styles": {
+                              "md": {
+                                  "display": {
+                                      "value": "block"
+                                  }
+                              }
+                          }
+                      }
+                  }
+              }
+          },
+          "86d1fe85-4727-47be-8ca7-11a216b86b3f": {
+              "settings": {
+                  "title": "Menu list item - Level 1 menu",
+                  "visibility": "initially_hidden",
+                  "settings": {
+                      "styles": {
+                          "xs": {
+                              "visibility": "hidden"
+                          }
+                      },
+                      "customStyle": ""
+                  },
+                  "styles": {
+                      "xs": {
+                          "visibility": "hidden"
+                      }
+                  },
+                  "customStyle": ""
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "menu-list-item"
+                  }
+              }
+          },
+          "f865d578-dcbc-4eaf-8ad6-05c8141d57c5": {
+              "settings": {
+                  "title": "Menu link - Level 1 menu",
+                  "link_interaction": "toggle-on-hover",
+                  "settings": {
+                      "styles": {
+                          "xs": {
+                              "link_interaction": "toggle-on-hover",
+                              "animationType": "none"
+                          }
+                      },
+                      "customStyle": ""
+                  },
+                  "styles": {
+                      "xs": {
+                          "link_interaction": "click-through-to-link"
+                      }
+                  },
+                  "customStyle": ""
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "menu-link"
+                  }
+              }
+          },
+          "00ab5308-0298-481b-a0b9-b281e1f9101a": {
+              "settings": {
+                  "title": "Menu button",
+                  "button_interaction": "toggle-on-click",
+                  "settings": {
+                      "styles": {
+                          "xs": {
+                              "button_interaction": "toggle-on-click",
+                              "animationType": "none"
+                          }
+                      },
+                      "customStyle": ""
+                  },
+                  "customStyle": "",
+                  "styles": {
+                      "xs": {
+                          "button_interaction": "toggle-on-click",
+                          "animationType": "none"
+                      }
+                  }
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "menu-button"
+                  },
+                  "styles": {
+                      "md": {
+                          "display": {}
+                      },
+                      "xs": {
+                          "margin": {
+                              "margin-equal": {
+                                  "value": "0"
+                              },
+                              "margin-left": {
+                                  "value": "10"
+                              }
+                          },
+                          "background-image-settings": [
+                              {
+                                  "backgroundLayerType": {
+                                      "value": "image"
+                                  },
+                                  "backgroundImage": {
+                                      "imageStyle": "",
+                                      "value": "[media-reference:file:c2d17005-bd3e-454e-a45f-0c4d96c1a934]"
+                                  },
+                                  "backgroundImageSize": {
+                                      "value": "numeric"
+                                  },
+                                  "backgroundImageRepeat": {
+                                      "value": "no-repeat"
+                                  },
+                                  "backgroundImageAttachment": {
+                                      "value": "scroll"
+                                  },
+                                  "backgroundImagePositionX": {
+                                      "value": "center"
+                                  },
+                                  "backgroundImagePositionY": {
+                                      "value": "center"
+                                  },
+                                  "backgroundImageOrigin": {},
+                                  "backgroundImageClip": {},
+                                  "backgroundImageWidth": {
+                                      "value": "100%"
+                                  },
+                                  "backgroundImageHeight": {
+                                      "value": "100%"
+                                  }
+                              }
+                          ],
+                          "background-color": {
+                              "value": {
+                                  "value": {
+                                      "hex": "transparent",
+                                      "rgba": "rgba(0, 0, 0, 0)"
+                                  },
+                                  "name": "Transparent",
+                                  "wysiwyg": true,
+                                  "uid": "dx8-transparent",
+                                  "class": ".dx8-transparent",
+                                  "variable": "$coh-dx8-transparent",
+                                  "inuse": true
+                              }
+                          },
+                          "padding": {
+                              "padding-top": {
+                                  "value": "2"
+                              },
+                              "padding-bottom": {
+                                  "value": "2"
+                              },
+                              "padding-left": {
+                                  "value": "5"
+                              },
+                              "padding-right": {
+                                  "value": "5"
+                              }
+                          },
+                          "height": {
+                              "value": "15"
+                          },
+                          "width": {
+                              "value": "15"
+                          }
+                      },
+                      "xl": {
+                          "display": {
+                              "value": "none"
+                          }
+                      }
+                  }
+              },
+              "markup": {}
+          },
+          "f197084d-153b-4d83-bf46-37e3b3bf9b8a": {
+              "settings": {
+                  "title": "Menu list container - Level 2 menu",
+                  "settings": {
+                      "customStyle": ""
+                  },
+                  "customStyle": ""
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "menu-list-container"
+                  }
+              }
+          },
+          "78537aeb-f472-4e38-950c-d0b3ffa64526": {
+              "settings": {
+                  "title": "Menu list item - Level 2 menu",
+                  "visibility": "initially_hidden",
+                  "settings": {
+                      "styles": {
+                          "xs": {
+                              "visibility": "hidden"
+                          }
+                      },
+                      "customStyle": ""
+                  },
+                  "styles": {
+                      "xs": {
+                          "visibility": "hidden"
+                      }
+                  },
+                  "customStyle": ""
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "menu-list-item"
+                  }
+              }
+          },
+          "488b0057-911a-4488-bbd4-cb8e5879f435": {
+              "settings": {
+                  "title": "Menu link - Level 2 menu",
+                  "link_interaction": "toggle-on-hover",
+                  "settings": {
+                      "styles": {
+                          "xs": {
+                              "link_interaction": "toggle-on-hover",
+                              "animationType": "none"
+                          }
+                      },
+                      "customStyle": ""
+                  },
+                  "styles": {
+                      "xs": {
+                          "link_interaction": "click-through-to-link"
+                      }
+                  },
+                  "customStyle": ""
+              },
+              "context-visibility": {
+                  "contextVisibility": {
+                      "condition": "ALL"
+                  }
+              },
+              "styles": {
+                  "settings": {
+                      "element": "menu-link"
+                  }
+              }
+          },
+          "0a77fc3d-0a4d-4a03-9c6e-bb4214c8eb6a": {
+              "settings": {
+                  "width": "fluid",
+                  "title": "Container",
+                  "customStyle": [
+                      {
+                          "customStyle": ""
+                      }
+                  ],
+                  "htmlMarkup": "span"
+              },
+              "markup": {
+                  "classes": "search-menu-icon-container"
+              }
+          },
+          "8102fdf6-2c30-46a7-b635-6c09bedcfeed": {
+              "settings": {
+                  "title": "Link",
+                  "customStyle": [
+                      {
+                          "customStyle": ""
+                      }
+                  ],
+                  "type": "interaction",
+                  "linkText": "Search",
+                  "modifier": [
+                      {
+                          "modifierType": "toggle-modifier",
+                          "interactionScope": "document",
+                          "interactionTarget": ".searchbar-container",
+                          "modifierName": ".is-active"
+                      }
+                  ],
+                  "styles": {
+                      "xs": {
+                          "linkAnimation": [
+                              {
+                                  "animationType": "slide",
+                                  "animationScope": "document",
+                                  "animationDirection": "down",
+                                  "animationEasing": "swing"
+                              }
+                          ]
+                      }
+                  }
+              },
+              "markup": {
+                  "classes": "search-menu-icon"
+              },
+              "styles": {
+                  "settings": {
+                      "class": "Default"
+                  }
+              }
+          }
+      },
+      "previewModel": {
+          "f865d578-dcbc-4eaf-8ad6-05c8141d57c5": {},
+          "86d1fe85-4727-47be-8ca7-11a216b86b3f": {},
+          "653b27dd-072a-4816-9996-31f7dbee7811": {},
+          "f197084d-153b-4d83-bf46-37e3b3bf9b8a": {},
+          "78537aeb-f472-4e38-950c-d0b3ffa64526": {},
+          "488b0057-911a-4488-bbd4-cb8e5879f435": {},
+          "00ab5308-0298-481b-a0b9-b281e1f9101a": {},
+          "8102fdf6-2c30-46a7-b635-6c09bedcfeed": {},
+          "0a77fc3d-0a4d-4a03-9c6e-bb4214c8eb6a": {}
+      },
+      "variableFields": {
+          "f865d578-dcbc-4eaf-8ad6-05c8141d57c5": [],
+          "86d1fe85-4727-47be-8ca7-11a216b86b3f": [],
+          "653b27dd-072a-4816-9996-31f7dbee7811": [],
+          "f197084d-153b-4d83-bf46-37e3b3bf9b8a": [],
+          "78537aeb-f472-4e38-950c-d0b3ffa64526": [],
+          "488b0057-911a-4488-bbd4-cb8e5879f435": [],
+          "00ab5308-0298-481b-a0b9-b281e1f9101a": [],
+          "8102fdf6-2c30-46a7-b635-6c09bedcfeed": [],
+          "0a77fc3d-0a4d-4a03-9c6e-bb4214c8eb6a": []
+      },
+      "meta": {
+          "fieldHistory": []
+      }
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+custom: true
+twig_template: menu--cohesion-menu-tpl-main-navigation-menu-te

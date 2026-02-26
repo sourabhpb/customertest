@@ -1,0 +1,19 @@
+uuid: 114113d3-513a-471f-bfcf-47ab0f383d1a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_custom_menu_aria_label
+    - node.type.custom_menu
+id: node.custom_menu.field_custom_menu_aria_label
+field_name: field_custom_menu_aria_label
+entity_type: node
+bundle: custom_menu
+label: 'Aria Label'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

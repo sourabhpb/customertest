@@ -1,0 +1,21 @@
+uuid: 7cd85bfa-5d83-414a-a406-0735e7150aaf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_column_9
+    - node.type.table_row
+  module:
+    - text
+id: node.table_row.field_column_9
+field_name: field_column_9
+entity_type: node
+bundle: table_row
+label: 'Column 9'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

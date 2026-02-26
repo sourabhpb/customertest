@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * Theme override to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ */
+#}
+{#
+ * Modified: 10192023 jimskowyra
+ * This template renders the Questionnaire CTA view used on the Landing Page
+ * Styles are configured in the Questionnaire CTA component found at
+ * admin/cohesion/components/components/cpt_questionnaire_cta/edit
+#}
+<div class="questionnaire-cta">
+  {# This is the text found in Country Dropdown before text #}
+  <div class="countries-pretext">{{ view.field.nothing_1.original_value }}</div>
+  {# This is the dropdown #}
+  <div>
+    <select aria-label="select the country you reside in" id="cta_countries" class="countries_select" aria-required="true">
+      <option> </option>
+      {% for row in rows %}
+      {{- row.content -}}
+      {% endfor %}
+    </select>
+  </div>
+</div>
+{# This renders the Start Survey link #}
+<div class="survey-link">
+  {{ view.field.nothing.last_render_text }}
+</div>

@@ -1,0 +1,7 @@
+employee_id_authentication_path.settings_form:
+  path: "/admin/config/services/employee_id_authentication_path"
+  defaults:
+    _title: "Employee Id Authentication Path settings"
+    _form: 'Drupal\employee_id_authentication\Form\EmployeeIdPathsSettingsForm'
+  requirements:
+    _permission: "administer site configuration"

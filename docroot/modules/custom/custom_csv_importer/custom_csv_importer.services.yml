@@ -1,0 +1,7 @@
+services:
+  plugin.manager.importer:
+    class: Drupal\custom_csv_importer\Plugin\ImporterManager
+    parent: default_plugin_manager
+  custom_csv_importer.parser:
+    class: Drupal\custom_csv_importer\Parser
+    arguments: ['@entity_type.manager']

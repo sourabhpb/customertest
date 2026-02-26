@@ -1,0 +1,363 @@
+diff --git a/feeds.install b/feeds.install
+index 6c4a0f52..3da56958 100644
+--- a/feeds.install
++++ b/feeds.install
+@@ -255,4 +255,58 @@ function feeds_update_8009() {
+     'feeds',
+     $field_definition
+   );
++
++  $database = \Drupal::database();
++  $field_manager = \Drupal::service('entity_field.manager');
++
++  // Find all entity types that have feeds_item field.
++  $field_map = $field_manager->getFieldMapByFieldType('feeds_item');
++  $indexes_added = 0;
++
++  // Return early if no feeds_item fields found.
++  if (empty($field_map)) {
++    return;
++  }
++
++  // Use field map if it found feeds_item fields.
++  foreach ($field_map as $entity_type_id => $fields) {
++    if (isset($fields['feeds_item'])) {
++      $table_name = $entity_type_id . '__feeds_item';
++
++      if ($database->schema()->tableExists($table_name)) {
++        $index_name = 'feeds_item_hash_lookup';
++
++        // Check if index already exists using raw SQL.
++        $index_exists = $database->query("
++          SELECT COUNT(*)
++          FROM information_schema.statistics
++          WHERE table_schema = DATABASE()
++          AND table_name = :table
++          AND index_name = :index
++        ", [
++          ':table' => $table_name,
++          ':index' => $index_name,
++        ])->fetchField();
++
++        if (!$index_exists) {
++          try {
++            // Use raw SQL instead of Schema API to avoid entity_id field
++            // specification issues.
++            $database->query("CREATE INDEX {$index_name} ON {{$table_name}}
++              (entity_id, feeds_item_target_id, feeds_item_hash)");
++            $indexes_added;
++            \Drupal::logger('feeds')->info('Added performance index to @table (field map method)', ['@table' => $table_name]);
++          }
++          catch (\Exception $e) {
++            \Drupal::logger('feeds')->warning('Could not add performance index to @table: @error', [
++              '@table' => $table_name,
++              '@error' => $e->getMessage(),
++            ]);
++          }
++        }
++      }
++    }
++  }
++
++  return t('Added @count performance indexes for feeds_item hash lookups.', ['@count' => $indexes_added]);
+ }
+diff --git a/src/FeedTypeForm.php b/src/FeedTypeForm.php
+index f38d32e4..f4ecfccb 100644
+--- a/src/FeedTypeForm.php
++++ b/src/FeedTypeForm.php
+@@ -18,6 +18,8 @@ use Drupal\feeds\Plugin\PluginFormFactory;
+ use Drupal\feeds\Plugin\Type\FeedsPluginInterface;
+ use Drupal\feeds\Plugin\Type\LockableInterface;
+ use Symfony\Component\DependencyInjection\ContainerInterface;
++use Drupal\Core\Database\Connection;
++use Drupal\Core\Entity\EntityFieldManagerInterface;
+ 
+ /**
+  * Form controller for the feed type edit forms.
+@@ -45,6 +47,20 @@ class FeedTypeForm extends EntityForm {
+    */
+   protected $renderer;
+ 
++  /**
++   * The database connection.
++   *
++   * @var \Drupal\Core\Database\Connection
++   */
++  protected $database;
++
++  /**
++   * The entity field manager.
++   *
++   * @var \Drupal\Core\Entity\EntityFieldManagerInterface
++   */
++  protected $entityFieldManager;
++
+   /**
+    * Constructs a new FeedTypeForm object.
+    *
+@@ -54,11 +70,17 @@ class FeedTypeForm extends EntityForm {
+    *   The form factory.
+    * @param \Drupal\Core\Render\RendererInterface $renderer
+    *   The render object.
++   * @param \Drupal\Core\Database\Connection $database
++   *   The database connection.
++   * @param \Drupal\Core\Entity\EntityFieldManagerInterface $entity_field_manager
++   *   The entity field manager.
+    */
+-  public function __construct(ConfigEntityStorageInterface $feed_type_storage, PluginFormFactory $factory, RendererInterface $renderer) {
++  public function __construct(ConfigEntityStorageInterface $feed_type_storage, PluginFormFactory $factory, RendererInterface $renderer, Connection $database, EntityFieldManagerInterface $entity_field_manager) {
+     $this->feedTypeStorage = $feed_type_storage;
+     $this->formFactory = $factory;
+     $this->renderer = $renderer;
++    $this->database = $database;
++    $this->entityFieldManager = $entity_field_manager;
+   }
+ 
+   /**
+@@ -68,7 +90,9 @@ class FeedTypeForm extends EntityForm {
+     return new static(
+       $container->get('entity_type.manager')->getStorage('feeds_feed_type'),
+       $container->get('feeds_plugin_form_factory'),
+-      $container->get('renderer')
++      $container->get('renderer'),
++      $container->get('database'),
++      $container->get('entity_field.manager')
+     );
+   }
+ 
+@@ -376,6 +400,7 @@ class FeedTypeForm extends EntityForm {
+    * {@inheritdoc}
+    */
+   public function toMapping(array &$form, FormStateInterface $form_state) {
++    $this->updateSchemaAddIndex(str_replace("entity:","",$form_state->getValue('processor')));
+     $form_state->setRedirectUrl($this->entity->toUrl('mapping'));
+   }
+ 
+@@ -459,4 +484,57 @@ class FeedTypeForm extends EntityForm {
+     return $this->formFactory->hasForm($plugin, $operation);
+   }
+ 
++  /**
++   * No Returns.
++   *
++   * @param string $entity_type_id
++   *   The type of form to check for. See
++   *   \Drupal\feeds\Plugin\PluginFormFactory::hasForm() for more information.
++   */
++  public function updateSchemaAddIndex($entity_type_id) {
++
++    // Find all entity types that have feeds_item field.
++    $field_map = $this->entityFieldManager->getFieldMapByFieldType('feeds_item');
++    $indexes_added = 0;
++
++    // Return early if no feeds_item fields found.
++    if (empty($field_map)) {
++      return;
++    }
++
++    $table_name = $entity_type_id . '__feeds_item';
++
++    if ($this->database->schema()->tableExists($table_name)) {
++      $index_name = 'feeds_item_hash_lookup';
++
++      // Check if index already exists using raw SQL.
++      $index_exists = $this->database->query("
++          SELECT COUNT(*)
++          FROM information_schema.statistics
++          WHERE table_schema = DATABASE()
++          AND table_name = :table
++          AND index_name = :index
++        ", [
++          ':table' => $table_name,
++          ':index' => $index_name,
++        ])->fetchField();
++
++      if (!$index_exists) {
++        try {
++          // Use raw SQL instead of Schema API to avoid entity_id field
++          // specification issues.
++          $this->database->query("CREATE INDEX {$index_name} ON {{$table_name}}
++              (entity_id, feeds_item_target_id, feeds_item_hash)");
++            $indexes_added;
++            \Drupal::logger('feeds')->info('Applied patch to added performance index to @table (field map method)', ['@table' => $table_name]);
++        }
++          catch (\Exception $e) {
++            \Drupal::logger('feeds')->warning('Could not add performance index to @table: @error from applied patch ', [
++              '@table' => $table_name,
++              '@error' => $e->getMessage(),
++            ]);
++        }
++      }
++    }
++  }
+ }
+diff --git a/src/Feeds/Processor/EntityProcessorBase.php b/src/Feeds/Processor/EntityProcessorBase.php
+index 1fc9d35c..5f8caa7a 100644
+--- a/src/Feeds/Processor/EntityProcessorBase.php
++++ b/src/Feeds/Processor/EntityProcessorBase.php
+@@ -149,6 +149,13 @@ abstract class EntityProcessorBase extends ProcessorBase implements EntityProces
+    */
+   protected $configInstaller;
+ 
++  /**
++   * Mapping hash for the current run.
++   *
++   * @var string
++   */
++  protected $mappingHash = '';
++
+   /**
+    * Constructs an EntityProcessorBase object.
+    *
+@@ -217,6 +224,24 @@ abstract class EntityProcessorBase extends ProcessorBase implements EntityProces
+     );
+   }
+ 
++  /**
++   * Gets the stored hash for an entity directly from the database.
++   */
++  protected function getStoredHash(FeedInterface $feed, $entity_id) {
++    try {
++      $query = $this->database->select($this->entityType() . '__feeds_item', 'fi')
++        ->fields('fi', ['feeds_item_hash'])
++        ->condition('entity_id', $entity_id)
++        ->condition('feeds_item_target_id', $feed->id())
++        ->range(0, 1);
++
++      return $query->execute()->fetchField();
++    }
++    catch (\Exception $e) {
++      return NULL;
++    }
++  }
++
+   /**
+    * {@inheritdoc}
+    */
+@@ -266,27 +291,51 @@ abstract class EntityProcessorBase extends ProcessorBase implements EntityProces
+ 
+     // Look for an existing entity, if one should exist.
+     if ($existing_entity_id) {
+-      $entity = $this->storageController->load($existing_entity_id);
+-    }
+-
+-    $hash = $this->hash($item);
+-    $changed = $existing_entity_id && ($hash !== $entity->get('feeds_item')->getItemHashByFeed($feed));
++      // Try to get the stored hash directly instead of loading the entity.
++      $entity_hash = $this->getStoredHash($feed, $existing_entity_id);
++
++      if ($entity_hash !== NULL) {
++        $hash = $this->hash($item);
++        $changed = ($hash !== $entity_hash);
++
++        // Do not proceed if the item exists, has not changed, and we're not
++        // forcing the update.
++        if (!$changed && !$this->configuration['skip_hash_check']) {
++          $state->report(StateType::SKIP, 'Skipped because the source data has not changed.', [
++            'feed' => $feed,
++            'item' => $item,
++            'entity_label' => [$existing_entity_id, 'id'],
++          ]);
++          return;
++        }
+ 
+-    // Do not proceed if the item exists, has not changed, and we're not
+-    // forcing the update.
+-    if ($existing_entity_id && !$changed && !$this->configuration['skip_hash_check']) {
+-      $state->report(StateType::SKIP, 'Skipped because the source data has not changed.', [
+-        'feed' => $feed,
+-        'item' => $item,
+-        'entity' => $entity,
+-        'entity_label' => $this->identifyEntity($entity, $feed),
+-      ]);
+-      return;
++        // If we made it here, we need to load the entity now.
++        $entity = $this->storageController->load($existing_entity_id);
++      }
++      else {
++        // Fallback to old method if direct hash retrieval failed.
++        $entity = $this->storageController->load($existing_entity_id);
++        $hash = $this->hash($item);
++        $changed = ($hash !== $entity->get('feeds_item')->getItemHashByFeed($feed));
++
++        // Do not proceed if the item exists, has not changed, and we're not
++        // forcing the update.
++        if (!$changed && !$this->configuration['skip_hash_check']) {
++          $state->report(StateType::SKIP, 'Skipped because the source data has not changed.', [
++            'feed' => $feed,
++            'item' => $item,
++            'entity' => $entity,
++            'entity_label' => $this->identifyEntity($entity, $feed),
++          ]);
++          return;
++        }
++      }
+     }
+ 
+     // Build a new entity.
+     if (!$existing_entity_id && !$skip_new) {
+       $entity = $this->newEntity($feed);
++      $hash = $this->hash($item);
+     }
+ 
+     try {
+@@ -398,9 +447,9 @@ abstract class EntityProcessorBase extends ProcessorBase implements EntityProces
+       ->getQuery()
+       ->accessCheck(FALSE)
+       ->condition('feeds_item.target_id', $feed->id())
+-      // Filter out items on which the current clean action has already applied.
+-      // The plugin name is truncated to 32 characters, because that is the
+-      // maximum length of the hash.
++    // Filter out items on which the current clean action has already applied.
++    // The plugin name is truncated to 32 characters, because that is the
++    // maximum length of the hash.
+       ->condition('feeds_item.hash', substr($this->getConfiguration('update_non_existent'), 0, static::FEED_ITEM_HASH_MAX_LENGTH), '<>')
+       ->execute();
+     $state->setList($ids);
+@@ -490,7 +539,7 @@ abstract class EntityProcessorBase extends ProcessorBase implements EntityProces
+     }
+ 
+     // Delete a batch of entities.
+-    $entity_ids = $query->range(0, 10)->execute();
++    $entity_ids = $query->range(0, 100)->execute();
+ 
+     if ($entity_ids) {
+       $this->entityDeleteMultiple($entity_ids);
+@@ -1264,6 +1313,8 @@ abstract class EntityProcessorBase extends ProcessorBase implements EntityProces
+         }
+       }
+     }
++
++    return NULL;
+   }
+ 
+   /**
+@@ -1389,8 +1440,8 @@ abstract class EntityProcessorBase extends ProcessorBase implements EntityProces
+   /**
+    * Creates an MD5 hash of an item.
+    *
+-   * Includes mappings so that items will be updated if the mapping
+-   * configuration has changed.
++   * This optimized version caches the mapping hash to avoid reserializing
++   * on every item.
+    *
+    * @param \Drupal\feeds\Feeds\Item\ItemInterface $item
+    *   The item to hash.
+@@ -1399,9 +1450,16 @@ abstract class EntityProcessorBase extends ProcessorBase implements EntityProces
+    *   An MD5 hash.
+    */
+   protected function hash(ItemInterface $item) {
++    // Prepare the mapping hash if not already done.
++    if (empty($this->mappingHash)) {
++      $this->mappingHash = hash('md5', serialize($this->feedType->getMappings()));
++    }
++
+     $sources = $this->feedType->getMappedSources();
+     $mapped_item = array_intersect_key($item->toArray(), $sources);
+-    return hash('md5', serialize($mapped_item) . serialize($this->feedType->getMappings()));
++
++    // Use the precalculated mapping hash.
++    return hash('md5', serialize($mapped_item) . $this->mappingHash);
+   }
+ 
+   /**

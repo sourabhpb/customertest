@@ -1,0 +1,15 @@
+uuid: b22fcbbe-c852-4720-a842-e076b163ac0e
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.groups
+    - user.role.administrator
+id: groups-admin_in
+label: Administrator
+weight: 102
+admin: true
+scope: insider
+global_role: administrator
+group_type: groups
+permissions: {  }

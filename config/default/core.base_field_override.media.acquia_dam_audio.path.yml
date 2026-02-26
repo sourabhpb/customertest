@@ -1,0 +1,20 @@
+uuid: 00b72608-ed64-458d-95d9-2635a3dd1188
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_audio
+  module:
+    - path
+id: media.acquia_dam_audio.path
+field_name: path
+entity_type: media
+bundle: acquia_dam_audio
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

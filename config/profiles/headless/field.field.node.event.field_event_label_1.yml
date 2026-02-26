@@ -1,0 +1,19 @@
+uuid: 75fd16d1-74aa-4876-8c51-dfc91a194cc8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_label_1
+    - node.type.event
+id: node.event.field_event_label_1
+field_name: field_event_label_1
+entity_type: node
+bundle: event
+label: 'Event Label 1'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,23 @@
+uuid: e5fcaec5-f89b-4f79-b094-4054f503cc67
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_custom_menu_sort_order
+    - node.type.custom_menu
+id: node.custom_menu.field_custom_menu_sort_order
+field_name: field_custom_menu_sort_order
+entity_type: node
+bundle: custom_menu
+label: 'Sort Order'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,27 @@
+#Conirmation form
+access_unpublished_content.confirmation_form:
+  path: '/access-unpublished-content/confirmation-form'
+  defaults:
+    _form: '\Drupal\access_unpublished_content\Form\AccessUnpublishedContentConfirmForm'
+    _title: 'Confirmation'
+  requirements:
+    _permission: 'access content'
+#Workflow Revoke form
+access_unpublished_content.workflowstate_revoke_form:
+  path: '/access-unpublished-content/workflowstate-revoke'
+  defaults:
+    _form: '\Drupal\access_unpublished_content\Form\AccessUnpublishedContentWorkflowRevokeForm'
+    _title: 'Workflow State Revoke Form'
+  requirements:
+    _permission: 'access content'
+
+#Settings form
+access_unpublished_content.settings_form:
+  path: '/admin/config/content/access-unpublished-content/settings'
+  defaults:
+    _form: '\Drupal\access_unpublished_content\Form\AccessUnpublishedContentSettingsForm'
+    _title: 'Cookie settings'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    _admin_route: TRUE

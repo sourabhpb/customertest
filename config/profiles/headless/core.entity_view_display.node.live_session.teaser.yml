@@ -1,0 +1,34 @@
+uuid: c1c6a946-b6d0-406e-850a-bea3368b1171
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.live_session.field_client
+    - field.field.node.live_session.field_event_unique_id
+    - field.field.node.live_session.field_live_session_link
+    - field.field.node.live_session.field_live_session_start_date
+    - field.field.node.live_session.field_live_session_start_time
+    - field.field.node.live_session.field_tags
+    - node.type.live_session
+  module:
+    - user
+id: node.live_session.teaser
+targetEntityType: node
+bundle: live_session
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_client: true
+  field_event_unique_id: true
+  field_live_session_link: true
+  field_live_session_start_date: true
+  field_live_session_start_time: true
+  field_tags: true
+  langcode: true
+  search_api_excerpt: true

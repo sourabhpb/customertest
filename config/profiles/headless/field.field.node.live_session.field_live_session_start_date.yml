@@ -1,0 +1,21 @@
+uuid: bf4fafd0-6816-489c-80ba-ca3d27a27805
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_live_session_start_date
+    - node.type.live_session
+  module:
+    - datetime
+id: node.live_session.field_live_session_start_date
+field_name: field_live_session_start_date
+entity_type: node
+bundle: live_session
+label: 'Live Session Start Date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

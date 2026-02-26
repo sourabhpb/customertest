@@ -1,0 +1,6 @@
+name: Countdown Banner
+machine_name: countdown_banner
+type: module
+description: Provides a configurable countdown banner block.
+core_version_requirement: ^10 || ^11
+package: Custom

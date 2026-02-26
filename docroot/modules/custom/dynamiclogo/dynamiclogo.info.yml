@@ -1,0 +1,5 @@
+name: Dynamic Logo
+type: module
+description: Module is used to update the logo of a site based on vanity domain url. This module performs views alter
+package: Multilinual
+core_version_requirement: ^9 || ^10

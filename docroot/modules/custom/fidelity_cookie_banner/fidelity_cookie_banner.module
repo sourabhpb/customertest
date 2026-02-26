@@ -1,0 +1,41 @@
+<?php
+
+/**
+ * @file
+ * Hooks for fidelity_cookie_banner module.
+ */
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function fidelity_cookie_banner_preprocess_html(array &$variables): void {
+
+  // Get the configurable value.
+  $config = \Drupal::config('fidelity_cookie_banner.settings');
+  // Stop loading the script if checkbox is disabled.
+  if (!$config->get('enabled')) {
+    return;
+  }
+  // Detect Acquia environment.
+  $acquia_env = getenv('AH_SITE_ENVIRONMENT') ?: 'nonprod';
+  $is_prod = ($acquia_env === 'prod');
+
+  // Pick correct cookie banner script based on Acquia environments.
+  $script = $is_prod ? $config->get('prod_script') : $config->get('nonprod_script');
+  if (!is_string($script) || trim($script) === '') {
+    return;
+  }
+  $script = trim($script);
+  // If user enters Just the URL for Js file path.
+  $element = [
+    '#type' => 'html_tag',
+    '#tag' => 'script',
+    '#attributes' => [
+      'type' => 'text/javascript',
+      'src' => $script,
+    ],
+    '#weight' => -1000,
+  ];
+  // Inject Cookie banner script into <head>.
+  $variables['#attached']['html_head'][] = [$element, 'fidelity_cookie_banner_script'];
+}

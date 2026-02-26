@@ -1,0 +1,28 @@
+uuid: caaa5e19-90fe-45cf-a5fb-b1ef53fa9d6b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.global_metadata.field_client
+    - field.field.node.global_metadata.field_tags
+    - field.field.node.global_metadata.field_value
+    - node.type.global_metadata
+  module:
+    - user
+id: node.global_metadata.teaser
+targetEntityType: node
+bundle: global_metadata
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_client: true
+  field_tags: true
+  field_value: true
+  langcode: true
+  search_api_excerpt: true

@@ -1,0 +1,19 @@
+uuid: 84c2f83e-d3e6-4c25-b8b3-4900be789c8f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_block_unique_id
+    - node.type.shared_content_blocks
+id: node.shared_content_blocks.field_promo_block_unique_id
+field_name: field_promo_block_unique_id
+entity_type: node
+bundle: shared_content_blocks
+label: 'Promo Block Unique Id'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

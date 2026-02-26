@@ -1,0 +1,65 @@
+uuid: a9a8f45e-68a0-463a-af51-6954163ea021
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.article_category.field_article_category_id
+    - field.field.taxonomy_term.article_category.field_category_articles
+    - field.field.taxonomy_term.article_category.field_client
+    - taxonomy.vocabulary.article_category
+  module:
+    - entityreference_dragdrop
+id: taxonomy_term.article_category.default
+targetEntityType: taxonomy_term
+bundle: article_category
+mode: default
+content:
+  field_article_category_id:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_category_articles:
+    type: entityreference_dragdrop
+    weight: 2
+    region: content
+    settings:
+      view_mode: title
+      available_entities_label: 'Available Articles'
+      selected_entities_label: 'Selected Articles'
+      display_filter: '1'
+    third_party_settings: {  }
+  field_client:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 4
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  description: true
+  path: true

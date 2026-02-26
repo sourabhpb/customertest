@@ -1,0 +1,14 @@
+uuid: 32e4bf1d-bcaf-4534-9322-8c972a9baf48
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.content_consumer
+  module:
+    - user
+id: user_add_role_action.content_consumer
+label: 'Add the Content Consumer role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: content_consumer

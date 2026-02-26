@@ -1,0 +1,20 @@
+uuid: 3c3dfa41-d8bf-46c7-9b3e-69a74cb0fcc7
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.tweet
+  module:
+    - datetime
+id: media.tweet.scheduled_transition_date
+field_name: scheduled_transition_date
+entity_type: media
+bundle: tweet
+label: 'Scheduled transition date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

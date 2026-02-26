@@ -1,0 +1,8 @@
+headless-cms:
+  css:
+    theme:
+      css/headless_cms.css: {}
+custom-admin:
+  css:
+    theme:
+      css/custom_admin.css: {}

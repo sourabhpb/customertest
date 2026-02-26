@@ -1,0 +1,4 @@
+services:
+  client_utilities.client_utilities_service:
+    class: Drupal\client_utilities\Service\ClientUtilitiesService
+    arguments: ['@entity_type.manager','@config.factory','@request_stack']

@@ -1,0 +1,40 @@
+uuid: d4f2513d-ce51-4ed7-853f-f4733426360b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.acquia_dam_audio.field_acquiadam_asset_audio
+    - field.field.media.acquia_dam_audio.field_acquiadam_asset_descrip
+    - field.field.media.acquia_dam_audio.field_acquiadam_asset_id
+    - field.field.media.acquia_dam_audio.field_media_in_library
+    - media.type.acquia_dam_audio
+  module:
+    - file
+_core:
+  default_config_hash: q4Qr2AEVoEruAWBKBjoYuijahPLWbOmHaGyY0pStNa4
+id: media.acquia_dam_audio.default
+targetEntityType: media
+bundle: acquia_dam_audio
+mode: default
+content:
+  field_acquiadam_asset_audio:
+    type: file_audio
+    label: visually_hidden
+    settings:
+      controls: true
+      autoplay: false
+      loop: false
+      multiple_file_display_type: tags
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_acquiadam_asset_descrip: true
+  field_acquiadam_asset_id: true
+  field_media_in_library: true
+  langcode: true
+  name: true
+  search_api_excerpt: true
+  thumbnail: true
+  uid: true

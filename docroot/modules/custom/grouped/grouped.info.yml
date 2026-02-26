@@ -1,0 +1,8 @@
+name: "Grouped"
+type: module
+description: "Custom module to group pages"
+core_version_requirement: ^9 || ^10
+package: "Custom"
+dependencies:
+  - 'group:group'
+  - 'group_content_menu:group_content_menu'

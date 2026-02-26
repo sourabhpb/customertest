@@ -1,0 +1,23 @@
+uuid: 35e9b0ab-d611-4b40-83a1-a0df966ed91c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_is_searchable
+    - node.type.shared_content_blocks
+id: node.shared_content_blocks.field_is_searchable
+field_name: field_is_searchable
+entity_type: node
+bundle: shared_content_blocks
+label: 'Is Searchable'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

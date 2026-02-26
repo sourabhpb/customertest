@@ -1,0 +1,21 @@
+uuid: adb4a4fa-16dc-4291-93ae-9f590bbf9e4b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_footer_static_text
+    - node.type.basic_page
+  module:
+    - text
+id: node.basic_page.field_footer_static_text
+field_name: field_footer_static_text
+entity_type: node
+bundle: basic_page
+label: 'Footer Static Text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

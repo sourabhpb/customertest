@@ -1,0 +1,29 @@
+uuid: 1b3cc218-27ff-46c1-9b03-a3d5a166578e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_shared_content_block
+    - node.type.basic_page
+    - node.type.shared_content_blocks
+id: node.basic_page.field_shared_content_block
+field_name: field_shared_content_block
+entity_type: node
+bundle: basic_page
+label: 'Shared Content Block'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      shared_content_blocks: shared_content_blocks
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

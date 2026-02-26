@@ -1,0 +1,49 @@
+version: 1.3.0
+
+services:
+  - composer:
+      version: 2
+  - mysql
+  - php:
+      version: 8.3
+
+variables:
+  global:
+    COMPOSER_BIN: $SOURCE_DIR/vendor/bin
+    MYSQL_PASSWORD:
+      secure: 2acm6ylc4dSY+jZYNTn8sPU9653KXSNzkKt/VP7af2DG3iv5UVy7W/T3NKCUrNigR+pE8w6mnDTJ4tP7DhU+ejR9pjRDPy8a3mV7ZakSvVlcKnTPmL78U7et3zv1FIN28+mS85P6VmGsLAcjBWVy5X53e9QHUWcJWu2HLvgCW/TQyWqpIj0++3s+5z+yIHT9PZtCd9ekZSpPGFE8r6/tKUn+a2P+v6Sez7EAaIp0IZSh48CTUkOnC9+nCBeMnhMOG1tHGxB+81eM49C5OvEf8KtsHBxVJiGan3b8QCKwHM4lLSnWj0VdIkgyWdqN9VDCRI6UTe/ivnfRcZvqQyVhcy+2WkQVWTd6ezdfHEhdwhE+MPJwIPZhg2ub0OD5CTRAEkapmV9MzaCRIaEBfxqwLtupcAByP4Dtlcp39RNpjDgnvWhyqNNzh5UC8AS/DNvZyqB7ixrZvsLooxCU8LuNNFPQEDL9sAAQNJDf8SyJjuBCOOOnRzVccN9847zGiHwhQBtPSSLQq2mMLVxVIb4jLFcvDC9GKy5jGflRMpTWbAbbgvN0T8T1bqcAWAAe4THteLPZsnAxbnb9UTc5QfK6OiOSPoJmY2b1Q7T6IL+5uA18p0GpT997NZR7sfk4T+dwbaBGyZitswvcLRA4kUSfQMCgEnhq//wvkjpjRfZr8RS9zo=SMvEL72xfmz8Qq7benlZyuVG7BueDhCKTwZs2wWqyxHLEC2YotL3L2wKM7BCxdIPg6u65znPG4yOic6SpC9gl+QlDiq4y7/e45bj9XywKmU=
+    MYSQL_USER:
+      secure: 2acRz3NUbwIw4si3Yh+3hE2MdpSpHxu/954inkFQbioFdFEbZ7CiYO9Jl+AHdxqAG5p7SgT77X31EKUh7w+BpgzTJ6jnZyvT2Q/HUmaFN1sWxhKJN/aujMcqu/hxnlqMZWpTyameQCH+ylcEDIgMlefuo6RbcteWA0aIW7PMMk0X455FTOoqrlE++Qnnl+cm18L8eulBD05G9jSuEc5A9CdMaeIZjzqdBEOb4T4fVw1aoQu1g0AY5nGKK8tgQkM2QQ9ETSlZY1YZYUkrWn4B2sBBoucTlT/4vqBX8AIVv3oTdIG33GddekVvG4vhu2Wl/45LpxInlDPddvhcpwzIKIPYBqmdbO1YZglsx98IqxlM+sh1G6kC+Qhzx5bTZ3PZyo3/0aJ3JaH25RGZGtvVJfvnCJpjI1MB5KKqEIBqVWiz1IlVEpBFXi78aQKJefMbjAypaomnx7AzKDPId4HTfXZaXbql7UKqfqy6+mMJ+1rcevd7X/RrtHegj64EXWfxVldWtMK0q/Zd9N70pLwMGo6JiqVF7gPLKCKcU6NEF6pfr82RZ+ApWw0MrlUsyuvIRM77Loex/lbLLF6g2slc9LlhMt43n1q4Hl8S0+pcrRiIJ12YzpU4aEDYXQEA+YzZE8FUqQuE2Okm8oLcTD7v0lwRhgWLb7NGc/JGdywRLg0z5o=mWab3eW0kaYpji7GyAuTwuVLQFtI42jCsZ5TfbaQAmjtxx5yBj+gBpSLdeZ6XvhxGywMKtTeZ88AUhfLWXLVGBr2CXUzBsinpwAbI6AXJbQ=
+
+events:
+  build:
+    steps:
+      - setup-env:
+          type: script
+          script:
+            - composer validate --no-check-all --ansi
+            - composer install --ansi
+            - mysql -u $MYSQL_USER -p$MYSQL_PASSWORD -e "CREATE DATABASE IF NOT EXISTS drupal"
+      - validate:
+          type: script
+          script:
+            - composer drupal:validate
+
+  post-deploy:
+    steps:
+      - deploy:
+          script:
+            - pipelines-deploy
+            # - pipelines-sync-dbs DB_NAME
+
+  pr-merged:
+    steps:
+      - deploy:
+          script:
+            - pipelines-deploy
+
+  pr-closed:
+    steps:
+      - deploy:
+          script:
+            - pipelines-deploy

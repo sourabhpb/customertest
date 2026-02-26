@@ -1,0 +1,7 @@
+name: 'jQuery Countdown Timer'
+type: module
+description: 'This module provides a block with a jQuery countdown timer.'
+package: custom
+core_version_requirement: ^9 || ^10
+dependencies:
+  - drupal:block

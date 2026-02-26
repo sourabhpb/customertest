@@ -1,0 +1,28 @@
+uuid: 54fd7fc5-693b-4d5d-814e-20107ab1aac5
+langcode: en
+status: true
+dependencies: {  }
+label: 'Blue 4'
+id: blue-4
+json_values: |
+  {
+      "link": true,
+      "value": {
+          "value": {
+              "hex": "#14477d",
+              "rgba": "rgba(20, 71, 125, 1)"
+          }
+      },
+      "uid": "blue-4",
+      "name": "Blue 4",
+      "class": ".coh-color-blue-4",
+      "variable": "$coh-color-blue-4",
+      "wysiwyg": true,
+      "inuse": true
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+weight: 36

@@ -1,0 +1,46 @@
+diff --git a/auto_entitylabel.module b/auto_entitylabel.module
+index 2d2b8d9..b525cc6 100644
+--- a/auto_entitylabel.module
++++ b/auto_entitylabel.module
+@@ -11,6 +11,7 @@
+ use Drupal\Core\Entity\EntityInterface;
+ use Drupal\Core\Form\FormStateInterface;
+ use Drupal\Core\Routing\RouteMatchInterface;
++use Drupal\Core\Config\Entity\ConfigEntityType;
+ use Drupal\Core\Url;
+
+ /**
+@@ -40,12 +41,28 @@ function auto_entitylabel_help($route_name, RouteMatchInterface $route_match) {
+  * Adds the Auto Label tab to the entity configuration page.
+  */
+ function auto_entitylabel_entity_type_alter(array &$entity_types) {
+-  /** @var \Drupal\Core\Entity\EntityTypeInterface $entity_type */
+-  foreach ($entity_types as $entity_type) {
+-    if ($entity_type->getBundleOf() && $entity_type->hasLinkTemplate('edit-form')) {
+-      $entity_type->setLinkTemplate('auto-label', $entity_type->getLinkTemplate('edit-form') . "/auto-label");
++    $module_handler = \Drupal::moduleHandler();
++    // @var $entity_types \Drupal\Core\Entity\EntityTypeInterface[].
++    foreach ($entity_types as $entity_type) {
++        // Support core entity types only. Contrib and custom entity types should
++        // use a hook or service (@todo https://www.drupal.org/node/2829571).
++        $core_entity = FALSE;
++        $module_name = $entity_type->getProvider();
++        if ($module_name != 'core') {
++            // Identify core entity types that are provided by modules.
++            $module = $module_handler->getModule($module_name);
++            if (preg_match('/^core/', $module->getPath())) {
++                $core_entity = TRUE;
++            }
++        }
++        else {
++            // Some core entity types are not provided by a module.
++            $core_entity = TRUE;
++        }
++        if ($core_entity && $entity_type instanceof ConfigEntityType && $entity_type->hasLinkTemplate('edit-form')) {
++            $entity_type->setLinkTemplate('auto-label', $entity_type->getLinkTemplate('edit-form') . "/auto-label");
++        }
+     }
+-  }
+ }
+ 
+ /**

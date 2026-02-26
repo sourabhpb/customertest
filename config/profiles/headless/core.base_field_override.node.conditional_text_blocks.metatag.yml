@@ -1,0 +1,18 @@
+uuid: 330d9209-aca6-4e86-ac7d-c48d3915f721
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.metatag
+field_name: metatag
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Metatags (Hidden field for JSON support)'
+description: 'The meta tags for the entity.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: map

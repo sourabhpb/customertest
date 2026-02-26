@@ -1,0 +1,135 @@
+uuid: b362fb3d-6f57-4745-9611-c4a15ca677e8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.basic_page.field_accordion_container
+    - field.field.node.basic_page.field_accordion_container_comput
+    - field.field.node.basic_page.field_background_image_link
+    - field.field.node.basic_page.field_client
+    - field.field.node.basic_page.field_conditional_text_blocks
+    - field.field.node.basic_page.field_content_blocks_computed
+    - field.field.node.basic_page.field_footer_static_text
+    - field.field.node.basic_page.field_page_id
+    - field.field.node.basic_page.field_page_intro_text_block
+    - field.field.node.basic_page.field_promo_blocks
+    - field.field.node.basic_page.field_shared_content_block
+    - field.field.node.basic_page.field_table
+    - field.field.node.basic_page.field_tags
+    - node.type.basic_page
+  module:
+    - link
+    - rest_views
+    - text
+    - user
+id: node.basic_page.default
+targetEntityType: node
+bundle: basic_page
+mode: default
+content:
+  field_accordion_container:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_background_image_link:
+    type: link
+    label: visually_hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_client:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_conditional_text_blocks:
+    type: entity_reference_export
+    label: visually_hidden
+    settings:
+      view_mode: default
+      link: true
+      extra: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_footer_static_text:
+    type: text_default
+    label: visually_hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_page_intro_text_block:
+    type: text_default
+    label: visually_hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_promo_blocks:
+    type: entity_reference_export
+    label: visually_hidden
+    settings:
+      view_mode: rest_api_view_mode
+      link: false
+      extra:
+        id: '0'
+        title: '0'
+        url: '0'
+        type: '0'
+        bundle: '0'
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_shared_content_block:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_table:
+    type: entity_reference_export
+    label: visually_hidden
+    settings:
+      view_mode: rest_api_view_mode
+      link: false
+      extra:
+        id: '0'
+        title: '0'
+        url: '0'
+        type: '0'
+        bundle: '0'
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_tags:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 9
+    region: content
+hidden:
+  content_moderation_control: true
+  field_accordion_container_comput: true
+  field_content_blocks_computed: true
+  field_page_id: true
+  langcode: true
+  links: true
+  search_api_excerpt: true

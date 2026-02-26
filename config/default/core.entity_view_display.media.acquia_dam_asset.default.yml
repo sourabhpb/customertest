@@ -1,0 +1,76 @@
+uuid: 11e5e51e-913f-4783-b625-dfac5b76220d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.acquia_dam_asset.field_acquiadam_asset_descrip
+    - field.field.media.acquia_dam_asset.field_acquiadam_asset_file
+    - field.field.media.acquia_dam_asset.field_acquiadam_asset_id
+    - field.field.media.acquia_dam_asset.field_media_in_library
+    - media.type.acquia_dam_asset
+  module:
+    - fallback_formatter
+_core:
+  default_config_hash: vkbVr09D_DJ9zoRdoPaOwNloU_tEhkYDB-zDvsqAsAQ
+id: media.acquia_dam_asset.default
+targetEntityType: media
+bundle: acquia_dam_asset
+mode: default
+content:
+  field_acquiadam_asset_file:
+    type: fallback
+    label: hidden
+    settings:
+      formatters:
+        file_default:
+          status: true
+          weight: -48
+          formatter: file_default
+          settings:
+            use_description_as_link_text: false
+        file_rss_enclosure:
+          status: false
+          weight: -47
+          formatter: file_rss_enclosure
+        file_url_plain:
+          status: false
+          weight: -46
+          formatter: file_url_plain
+        file_video:
+          status: false
+          weight: -49
+          formatter: file_video
+          settings:
+            controls: true
+            autoplay: false
+            loop: false
+            multiple_file_display_type: tags
+            muted: false
+            width: 640
+            height: 480
+        file_table:
+          status: false
+          weight: -45
+          formatter: file_table
+          settings:
+            use_description_as_link_text: true
+        image:
+          status: true
+          weight: -50
+          formatter: image
+          settings:
+            image_link: ''
+            image_style: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_acquiadam_asset_descrip: true
+  field_acquiadam_asset_id: true
+  field_media_in_library: true
+  langcode: true
+  name: true
+  search_api_excerpt: true
+  thumbnail: true
+  uid: true

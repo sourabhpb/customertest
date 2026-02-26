@@ -1,0 +1,4 @@
+custom_google_analytics.configuration:
+  title: Custom Google Analytics Settings
+  route_name: custom_google_analytics.configuration
+  base_route: custom_google_analytics.configuration

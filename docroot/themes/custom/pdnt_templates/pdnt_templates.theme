@@ -1,0 +1,87 @@
+<?php
+
+/**
+ * @file
+ * Preprocess for pdnt_templates theme.
+ */
+
+use Drupal\taxonomy\Entity\Term;
+
+/**
+ * @file
+ * Theme specific functionality.
+ */
+
+/**
+ * Attaches js libraries.
+ */
+function pdnt_templates_preprocess_page(&$variables)
+: void {
+  $variables['#attached']['library'][] = 'pdnt_templates/fidelity-pdnt-template-scripts';
+}
+
+/**
+ * Implements hook_preprocess_block().
+ */
+function pdnt_templates_preprocess_block(&$variables)
+  : void {
+  if ($variables['plugin_id'] === 'charts_block') {
+    $collector_table = [];
+    $token = \Drupal::service('token');
+    if (isset($variables['configuration']['chart']['series']['data_collector_table'])) {
+      $collector_table = array_values($variables['configuration']['chart']['series']['data_collector_table']);
+    }
+    foreach ($collector_table as $k => $table) {
+      if ($k == 0) {
+        continue;
+      }
+      $str_search = ["$", ","];
+      $token_keys = [
+        // Standard offerings tokens.
+        '[reward-calculation:values:totalPay]',
+        '[reward-calculation:values:employer401k]',
+        '[reward-calculation:values:employee401k]',
+        '[reward-calculation:values:employeeHealthContribution]',
+        '[reward-calculation:values:employerHealthContribution]',
+        '[reward-calculation:values:workLifeEmployerContribution]',
+        '[reward-calculation:values:chartsEmployerHealthContribution]',
+        '[reward-calculation:values:chartstotalHealthEmployerCost]',
+      ];
+      foreach ($token_keys as $token_key) {
+        if ($table[1]['data'] === $token_key) {
+          $value = str_replace($str_search, "", $token->replace($token_key));
+          $variables['content']['charts_block__charts_block__series']['#data'][$k - 1] = $value;
+          // If ($value == 0 || $value == '') {
+          // array_splice($variables['content']['charts_block__charts_block__series']
+          // ['#data'], $k - 1, 1);
+          // array_splice($variables['content']['xaxis']['#labels'], $k - 1, 1);
+          // }.
+          break;
+        }
+      }
+    }
+
+    // Define your colors here.
+    $query = \Drupal::entityQuery('taxonomy_term');
+    $query->condition('vid', "pie_chart_colors")
+      ->accessCheck(TRUE);
+    $tids = $query->execute();
+    $colors = [];
+    foreach ($tids as $tid) {
+      $term = Term::load($tid);
+      if ($term) {
+        // Perform your operation here.
+        // For example, let's say we're getting a 'color' field from each term.
+        $color = $term->get('field_pie_color')->value;
+        $colors[] = $color;
+      }
+    }
+    $variables['#attached']['drupalSettings']['chartsC3']['colors'] = $colors;
+    // Add cache contexts for URL path and query arguments.
+    $variables['#cache']['contexts'] = array_merge(
+      $variables['#cache']['contexts'] ?? [],
+      ['url.path', 'url.query_args']
+    );
+  }
+
+}

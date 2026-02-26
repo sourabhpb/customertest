@@ -1,0 +1,17 @@
+.coh-wysiwyg table {
+    width: 100%;
+}
+
+.coh-wysiwyg button {
+    visibility: hidden;
+}
+
+.coh-ce-cpt_enroll_now_layout_component-3427bb2:nth-last-child(2) {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.chart-custom-legend {
+    max-width: 48%;
+    margin: 0 auto;
+}

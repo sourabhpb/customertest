@@ -1,0 +1,5 @@
+services:
+  trs_sso_client:
+    class: Drupal\trs_sso_client\TrsSSOClient
+    arguments:
+      - '@http_client_factory'

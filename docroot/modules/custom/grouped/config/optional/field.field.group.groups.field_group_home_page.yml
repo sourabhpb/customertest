@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_group_home_page
+    - group.type.groups
+    - node.type.landing_page
+    - node.type.page
+id: group.groups.field_group_home_page
+field_name: field_group_home_page
+entity_type: group
+bundle: groups
+label: 'Group home page'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      page: page
+      landing_page: landing_page
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: page
+field_type: entity_reference

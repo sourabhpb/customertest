@@ -1,0 +1,15 @@
+uuid: f7891a7f-778e-490b-8dc6-61cfad3638fd
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.groups
+    - user.role.administrator
+id: groups-admin_out
+label: Administrator
+weight: 101
+admin: true
+scope: outsider
+global_role: administrator
+group_type: groups
+permissions: {  }

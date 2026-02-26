@@ -1,0 +1,18 @@
+uuid: 60356d8e-265c-4340-b0d7-2c4d27219395
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.promo_blocks
+id: node.promo_blocks.moderation_state
+field_name: moderation_state
+entity_type: node
+bundle: promo_blocks
+label: 'Moderation state'
+description: 'The moderation state of this piece of content.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

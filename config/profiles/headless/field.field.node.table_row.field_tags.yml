@@ -1,0 +1,19 @@
+uuid: 5f0f7414-88ec-4984-877a-9315a10a9412
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tags
+    - node.type.table_row
+id: node.table_row.field_tags
+field_name: field_tags
+entity_type: node
+bundle: table_row
+label: Tags
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,9 @@
+spark_integration.settings_form:
+  title: Spark Integration Settings
+  route_name: spark_integration.settings_form
+  base_route: spark_integration.settings_form
+spark_integration.settings_token_form:
+  title: Spark Token Settings
+  route_name: spark_integration.settings_token_form
+  base_route: spark_integration.settings_form
+  weight: 1

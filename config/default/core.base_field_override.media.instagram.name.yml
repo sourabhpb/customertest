@@ -1,0 +1,20 @@
+uuid: c1cee099-2523-47d0-91b1-3ae27ccc4f85
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.instagram
+id: media.instagram.name
+field_name: name
+entity_type: media
+bundle: instagram
+label: Name
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: ''
+default_value_callback: ''
+settings: {  }
+field_type: string

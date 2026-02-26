@@ -1,0 +1,19 @@
+uuid: 53532cd9-2d33-4b93-ac47-c0787416ba9f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_attribute_1
+    - node.type.accordion_item
+id: node.accordion_item.field_attribute_1
+field_name: field_attribute_1
+entity_type: node
+bundle: accordion_item
+label: 'Attribute 1'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

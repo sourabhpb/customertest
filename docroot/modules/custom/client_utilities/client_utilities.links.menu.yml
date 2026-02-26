@@ -1,0 +1,5 @@
+client_utilities.admin:
+  title: Client Utilities
+  route_name: client_utilities.configuration
+  parent: system.admin_config_services
+  description: 'Client Utilities'

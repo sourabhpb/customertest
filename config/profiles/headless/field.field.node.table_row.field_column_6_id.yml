@@ -1,0 +1,21 @@
+uuid: e2a479ed-766d-41f6-a2db-4e74e1ed0156
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_column_6_id
+    - node.type.table_row
+  module:
+    - text
+id: node.table_row.field_column_6_id
+field_name: field_column_6_id
+entity_type: node
+bundle: table_row
+label: 'Column 6 ID'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

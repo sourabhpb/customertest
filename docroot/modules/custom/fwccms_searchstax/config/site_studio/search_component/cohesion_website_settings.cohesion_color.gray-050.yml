@@ -1,0 +1,28 @@
+uuid: d566f939-4b79-4ad5-a134-df9ce1a374f4
+langcode: en
+status: true
+dependencies: {  }
+label: 'Gray 050'
+id: gray-050
+json_values: |
+  {
+      "link": true,
+      "value": {
+          "value": {
+              "hex": "#fafafa",
+              "rgba": "rgba(250, 250, 250, 1)"
+          }
+      },
+      "name": "Gray 050",
+      "uid": "gray-050",
+      "class": ".coh-color-gray-050",
+      "variable": "$coh-color-gray-050",
+      "inuse": true,
+      "wysiwyg": true
+  }
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+weight: 29

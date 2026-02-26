@@ -1,0 +1,14 @@
+uuid: 7871fa5c-aa69-426f-8544-dddc77062c9a
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.table_row_creator
+  module:
+    - user
+id: user_add_role_action.table_row_creator
+label: 'Add the Table Row creator role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: table_row_creator

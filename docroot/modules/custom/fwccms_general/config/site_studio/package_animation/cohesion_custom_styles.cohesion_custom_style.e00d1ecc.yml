@@ -1,0 +1,306 @@
+uuid: 81063523-7ab6-4041-b5fe-a92d04cf0488
+langcode: en
+status: true
+dependencies: {  }
+label: 'Stack Card'
+id: e00d1ecc
+json_values: |
+  {
+      "preview": {
+          "text": "<div class=\"coh-preview\">Default content for 'Generic'.<\/div>",
+          "textFormat": "cohesion",
+          "background": {
+              "value": {
+                  "rgba": "rgba(255,255,255,1)"
+              }
+          }
+      },
+      "styles": {
+          "settings": {
+              "element": "div"
+          },
+          "styles": {
+              "xs": {
+                  "margin": {
+                      "margin-top": {
+                          "value": "0"
+                      },
+                      "margin-bottom": {
+                          "value": "0"
+                      },
+                      "margin-left": {
+                          "value": "auto"
+                      },
+                      "margin-right": {
+                          "value": "auto"
+                      }
+                  },
+                  "box-shadow": [
+                      {
+                          "boxshadowType": {
+                              "value": "null"
+                          },
+                          "boxshadowHorizontal": {
+                              "value": "0"
+                          },
+                          "boxshadowVertical": {
+                              "value": "-2"
+                          },
+                          "boxshadowBlur": {
+                              "value": "24"
+                          },
+                          "boxshadowSpread": {
+                              "value": "-4"
+                          },
+                          "boxshadowColor": {
+                              "value": {
+                                  "value": {
+                                      "hex": "#000000",
+                                      "rgba": "rgba(0, 0, 0, 0.8)"
+                                  }
+                              }
+                          }
+                      }
+                  ],
+                  "position": {
+                      "value": "relative"
+                  },
+                  "border-top-left-radius": {
+                      "value": "16"
+                  },
+                  "border-top-right-radius": {
+                      "value": "16"
+                  },
+                  "transform": {
+                      "transformScaleX": {}
+                  },
+                  "overflow": {
+                      "value": "hidden"
+                  }
+              },
+              "xl": {
+                  "border-top-left-radius": {},
+                  "border-top-right-radius": {}
+              },
+              "md": {
+                  "position": {}
+              },
+              "lg": {
+                  "position": {
+                      "value": "sticky"
+                  }
+              }
+          }
+      },
+      "previewModel": {},
+      "variableFields": []
+  }
+json_mapper: |
+  {
+      "styles": {
+          "title": "Default",
+          "selectorType": "topLevel",
+          "formDefinition": [
+              {
+                  "formKey": "layout",
+                  "children": [
+                      {
+                          "formKey": "margin",
+                          "breakpoints": [
+                              {
+                                  "name": "xs"
+                              }
+                          ],
+                          "activeFields": [
+                              {
+                                  "name": "margin-equal",
+                                  "active": false
+                              },
+                              {
+                                  "name": "margin-top",
+                                  "active": true
+                              },
+                              {
+                                  "name": "margin-bottom",
+                                  "active": true
+                              },
+                              {
+                                  "name": "margin-left",
+                                  "active": true
+                              },
+                              {
+                                  "name": "margin-right",
+                                  "active": true
+                              },
+                              {
+                                  "name": "margin-block-start",
+                                  "active": false
+                              },
+                              {
+                                  "name": "margin-block-end",
+                                  "active": false
+                              },
+                              {
+                                  "name": "margin-inline-start",
+                                  "active": false
+                              },
+                              {
+                                  "name": "margin-inline-end",
+                                  "active": false
+                              }
+                          ]
+                      },
+                      {
+                          "formKey": "position",
+                          "activeFields": [
+                              {
+                                  "name": "position",
+                                  "active": true
+                              },
+                              {
+                                  "name": "top",
+                                  "active": true
+                              },
+                              {
+                                  "name": "bottom",
+                                  "active": true
+                              },
+                              {
+                                  "name": "left",
+                                  "active": true
+                              },
+                              {
+                                  "name": "right",
+                                  "active": true
+                              },
+                              {
+                                  "name": "z-index",
+                                  "active": true
+                              }
+                          ],
+                          "breakpoints": [
+                              {
+                                  "iconName": "mobile",
+                                  "name": "xs"
+                              },
+                              {
+                                  "name": "lg"
+                              }
+                          ]
+                      },
+                      {
+                          "formKey": "box-shadow",
+                          "activeFields": [
+                              {
+                                  "name": "boxshadowType",
+                                  "active": true
+                              },
+                              {
+                                  "name": "boxshadowHorizontal",
+                                  "active": true
+                              },
+                              {
+                                  "name": "boxshadowVertical",
+                                  "active": true
+                              },
+                              {
+                                  "name": "boxshadowBlur",
+                                  "active": true
+                              },
+                              {
+                                  "name": "boxshadowSpread",
+                                  "active": true
+                              },
+                              {
+                                  "name": "boxshadowColor",
+                                  "active": true
+                              }
+                          ],
+                          "breakpoints": [
+                              {
+                                  "name": "xs"
+                              }
+                          ]
+                      },
+                      {
+                          "formKey": "display",
+                          "activeFields": [
+                              {
+                                  "name": "display",
+                                  "active": false
+                              },
+                              {
+                                  "name": "visibility",
+                                  "active": false
+                              },
+                              {
+                                  "name": "overflow",
+                                  "active": true
+                              },
+                              {
+                                  "name": "overflow-x",
+                                  "active": false
+                              },
+                              {
+                                  "name": "overflow-y",
+                                  "active": false
+                              }
+                          ],
+                          "breakpoints": [
+                              {
+                                  "name": "xs"
+                              }
+                          ]
+                      }
+                  ]
+              },
+              {
+                  "formKey": "border-and-outline",
+                  "children": [
+                      {
+                          "formKey": "border-radius",
+                          "activeFields": [
+                              {
+                                  "name": "border-radius",
+                                  "active": false
+                              },
+                              {
+                                  "name": "border-top-left-radius",
+                                  "active": true
+                              },
+                              {
+                                  "name": "border-top-right-radius",
+                                  "active": true
+                              },
+                              {
+                                  "name": "border-bottom-left-radius",
+                                  "active": false
+                              },
+                              {
+                                  "name": "border-bottom-right-radius",
+                                  "active": false
+                              }
+                          ],
+                          "breakpoints": [
+                              {
+                                  "iconName": "mobile",
+                                  "name": "xs"
+                              }
+                          ]
+                      }
+                  ]
+              }
+          ],
+          "items": []
+      }
+  }
+last_entity_update: entityupdate_0043
+locked: false
+modified: true
+selectable: true
+class_name: .coh-style-stack-card
+custom_style_type: generic
+available_in_wysiwyg: false
+available_in_wysiwyg_inline: false
+parent: null
+weight: 0

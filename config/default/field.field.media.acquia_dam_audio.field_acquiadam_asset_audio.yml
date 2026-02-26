@@ -1,0 +1,29 @@
+uuid: 2b860110-e055-4b2a-be5a-8c1e5072128c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_acquiadam_asset_audio
+    - media.type.acquia_dam_audio
+  module:
+    - file
+_core:
+  default_config_hash: szOqlU4kxDauLGTGZdD7al4ajqV0LN96XE8EPfP8kgA
+id: media.acquia_dam_audio.field_acquiadam_asset_audio
+field_name: field_acquiadam_asset_audio
+entity_type: media
+bundle: acquia_dam_audio
+label: 'Audio file'
+description: 'This field will hold the original audio data that was uploaded to Acquia DAM.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'acquiadam/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'mp3 wav aac flac ogg'
+  max_filesize: ''
+  description_field: false
+field_type: file

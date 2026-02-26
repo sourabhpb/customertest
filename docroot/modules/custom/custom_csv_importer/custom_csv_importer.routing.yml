@@ -1,0 +1,7 @@
+custom_csv_importer.form:
+  path: '/admin/config/development/custom-csv-importer'
+  defaults:
+    _form: '\Drupal\custom_csv_importer\Form\ImporterForm'
+    _title: 'Content Import With Translations'
+  requirements:
+    _permission: 'access csv importer'

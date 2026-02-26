@@ -1,0 +1,21 @@
+uuid: 4e489b5f-98cd-496f-95e6-61358d527768
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_acquiadam_asset_id
+    - media.type.acquia_dam_document
+_core:
+  default_config_hash: _HeoqEt-_2_eibVtGrc6FnC5NcW2FCuhzBQT4gE-yIA
+id: media.acquia_dam_document.field_acquiadam_asset_id
+field_name: field_acquiadam_asset_id
+entity_type: media
+bundle: acquia_dam_document
+label: 'Asset ID'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

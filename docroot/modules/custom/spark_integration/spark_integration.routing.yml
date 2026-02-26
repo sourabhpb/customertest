@@ -1,0 +1,27 @@
+spark_integration.request_calculations:
+  path: '/spark/request'
+  defaults:
+    _controller: 'Drupal\spark_integration\Controller\SparkController::request'
+    _title: 'Spark Request'
+  requirements:
+    _permission: "request spark calculations"
+    _methos: 'POST'
+    _anonymous_csrf_token: 'TRUE'
+  options:
+    no_cache: TRUE
+
+spark_integration.settings_form:
+  path: "/admin/config/services/spark_settings"
+  defaults:
+    _title: "Coherent Spark Settings"
+    _form: 'Drupal\spark_integration\Form\SparkIntegrationConfigurationForm'
+  requirements:
+    _permission: "administer spark settings"
+
+spark_integration.settings_token_form:
+  path: "/admin/config/services/settings_token_form"
+  defaults:
+    _title: "Spark Token Settings"
+    _form: 'Drupal\spark_integration\Form\SparkIntegrationTokenConfigurationForm'
+  requirements:
+    _permission: "administer spark settings"

@@ -1,0 +1,5 @@
+netbenefits_sso_login.configuration:
+  title: NetBenefits SSO Data Integration
+  description: 'Configure NetBenefits SSO Data Integration settings.'
+  route_name: netbenefits_sso_data_integration.configuration
+  parent: system.admin_config_services

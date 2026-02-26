@@ -1,0 +1,19 @@
+uuid: b218e7b5-50e8-43b0-bc7d-524ab31b0fa5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_event_category_id
+    - taxonomy.vocabulary.event_category
+id: taxonomy_term.event_category.field_event_category_id
+field_name: field_event_category_id
+entity_type: taxonomy_term
+bundle: event_category
+label: 'Event Category ID'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

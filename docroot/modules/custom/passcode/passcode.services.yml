@@ -1,0 +1,6 @@
+services:
+  passcode.event_subscriber:
+    class: Drupal\passcode\EventSubscriber\PasscodeSubscriber
+    arguments: ["@messenger", "@current_user", "@tempstore.private", "@request_stack", '@config.factory']
+    tags:
+      - { name: event_subscriber }

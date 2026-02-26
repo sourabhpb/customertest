@@ -1,0 +1,21 @@
+uuid: e95440fe-d166-4157-8db5-513c2bc71abf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_acquiadam_asset_id
+    - media.type.acquia_dam_video
+_core:
+  default_config_hash: ZI796Ojz15GSRSg05KoKFpYmiq3Bi_No-GptWM1pCfM
+id: media.acquia_dam_video.field_acquiadam_asset_id
+field_name: field_acquiadam_asset_id
+entity_type: media
+bundle: acquia_dam_video
+label: 'Asset ID'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

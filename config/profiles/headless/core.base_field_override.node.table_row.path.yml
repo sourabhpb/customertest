@@ -1,0 +1,20 @@
+uuid: 9939c763-a299-4e53-835b-e5157eb7b956
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.table_row
+  module:
+    - path
+id: node.table_row.path
+field_name: path
+entity_type: node
+bundle: table_row
+label: 'URL alias'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

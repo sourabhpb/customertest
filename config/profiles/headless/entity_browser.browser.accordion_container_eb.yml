@@ -1,0 +1,31 @@
+uuid: ce7f0f5d-9068-4809-9172-3f8a84482759
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.content_entity_browser
+  module:
+    - views
+name: accordion_container_eb
+label: 'Accordion Container EB'
+display: iframe
+display_configuration:
+  width: '650'
+  height: '500'
+  link_text: 'Select Accordion Containers'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: single
+widget_selector_configuration: {  }
+widgets:
+  e1def7c8-b83a-4651-9cfa-b3b031f7f25b:
+    id: view
+    uuid: e1def7c8-b83a-4651-9cfa-b3b031f7f25b
+    label: view
+    weight: 1
+    settings:
+      submit_text: 'Select Accordion Container'
+      auto_select: false
+      view: content_entity_browser
+      view_display: entity_browser_7

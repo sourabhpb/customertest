@@ -1,0 +1,20 @@
+uuid: 517a0063-ed07-4523-ae3f-bf3e5df5d0c9
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.acquia_dam_image
+id: media.acquia_dam_image.name
+field_name: name
+entity_type: media
+bundle: acquia_dam_image
+label: Name
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: ''
+default_value_callback: ''
+settings: {  }
+field_type: string

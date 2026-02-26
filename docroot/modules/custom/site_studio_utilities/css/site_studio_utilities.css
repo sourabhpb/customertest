@@ -1,0 +1,14 @@
+/**
+ * @file
+ * TRS SSO module css.
+ *
+ */
+.view-lead-generation-submission-report .views-data-export-feed {
+  display: inline-block;
+  text-align: right;
+  width: 100%;
+}
+.view-lead-generation-submission-report .views-data-export-feed a {
+  background-image: none;
+  display: inline-block;
+}

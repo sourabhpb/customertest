@@ -1,0 +1,29 @@
+uuid: 02dd1556-5a5e-4072-858c-40e9b22668df
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_basic_page
+    - node.type.basic_page
+    - taxonomy.vocabulary.page_ids
+id: taxonomy_term.page_ids.field_basic_page
+field_name: field_basic_page
+entity_type: taxonomy_term
+bundle: page_ids
+label: 'Basic Page'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      basic_page: basic_page
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

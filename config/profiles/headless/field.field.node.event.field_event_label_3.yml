@@ -1,0 +1,19 @@
+uuid: 85ed45ca-2110-40d3-9fa7-f9244289b6f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_label_3
+    - node.type.event
+id: node.event.field_event_label_3
+field_name: field_event_label_3
+entity_type: node
+bundle: event
+label: 'Event Label 3'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

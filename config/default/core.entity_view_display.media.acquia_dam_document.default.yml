@@ -1,0 +1,64 @@
+uuid: 87d8d825-c587-4fed-9b16-7468c22dc65d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.acquia_dam_document.field_acquiadam_asset_descrip
+    - field.field.media.acquia_dam_document.field_acquiadam_asset_doc
+    - field.field.media.acquia_dam_document.field_acquiadam_asset_id
+    - field.field.media.acquia_dam_document.field_media_in_library
+    - image.style.thumbnail
+    - media.type.acquia_dam_document
+  module:
+    - file
+    - image
+_core:
+  default_config_hash: mHzUY_jVM6LP-CPvj4mrVBTn0Btrmr7jys_yT2XiR1Y
+id: media.acquia_dam_document.default
+targetEntityType: media
+bundle: acquia_dam_document
+mode: default
+content:
+  created:
+    type: timestamp
+    label: hidden
+    settings:
+      date_format: medium
+      custom_date_format: ''
+      timezone: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_acquiadam_asset_doc:
+    type: file_default
+    label: above
+    settings:
+      use_description_as_link_text: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  thumbnail:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: thumbnail
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_acquiadam_asset_descrip: true
+  field_acquiadam_asset_id: true
+  field_media_in_library: true
+  search_api_excerpt: true
+  uid: true

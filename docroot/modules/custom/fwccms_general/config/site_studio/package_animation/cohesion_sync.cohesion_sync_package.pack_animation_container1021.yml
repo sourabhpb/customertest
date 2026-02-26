@@ -1,0 +1,29 @@
+uuid: 7fa093d3-c866-4a28-a8c8-e3a35a78355c
+langcode: en
+status: true
+dependencies: {  }
+id: pack_animation_container1021
+label: 'Animation Container1021'
+description: ''
+excluded_entity_types: '[]'
+settings: |
+  {
+      "d540a910-47ad-435f-9864-4bfc598d7682": {
+          "type": "cohesion_component",
+          "items": {
+              "d540a910-47ad-435f-9864-4bfc598d7682": {
+                  "type": "cohesion_component"
+              },
+              "661a00e8-573b-419a-8fb9-e83a79a55a26": {
+                  "type": "cohesion_component_category"
+              },
+              "81063523-7ab6-4041-b5fe-a92d04cf0488": {
+                  "type": "cohesion_custom_style"
+              },
+              "72e772a0-9d89-47bc-a970-2140c844d4a6": {
+                  "type": "cohesion_custom_style"
+              }
+          },
+          "checked": true
+      }
+  }

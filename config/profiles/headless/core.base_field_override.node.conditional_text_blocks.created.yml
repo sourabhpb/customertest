@@ -1,0 +1,18 @@
+uuid: 1f755348-8890-4e70-a614-3d7a13bc360e
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.created
+field_name: created
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Authored on'
+description: 'The time that the node was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

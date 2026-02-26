@@ -1,0 +1,14 @@
+uuid: a4d0d430-c5ff-4246-8b32-1813b44ba4e3
+langcode: en
+status: true
+dependencies:
+  module:
+    - lightning_core
+    - path_alias
+third_party_settings:
+  lightning_core:
+    internal: true
+id: path_alias.token
+label: Token
+targetEntityType: path_alias
+cache: true

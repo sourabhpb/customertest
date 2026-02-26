@@ -1,0 +1,19 @@
+uuid: aaf884e5-60a1-42ff-bf69-261520e6bc8c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_page_id
+    - taxonomy.vocabulary.page_ids
+id: taxonomy_term.page_ids.field_page_id
+field_name: field_page_id
+entity_type: taxonomy_term
+bundle: page_ids
+label: 'Page Id'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,9 @@
+status: 1
+pattern: '[node:field_promo_block_unique_id]'
+escape: false
+preserve_titles: false
+save: true
+chunk: 50
+dependencies:
+  config:
+    - node.type.shared_content_blocks

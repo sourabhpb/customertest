@@ -1,0 +1,15 @@
+uuid: b068e30d-ef8b-48d5-bc3d-331ee8484fcd
+langcode: en
+status: true
+dependencies:
+  module:
+    - lightning_core
+    - node
+third_party_settings:
+  lightning_core:
+    description: 'This mode will be used for content types that are exported as View modes'
+id: node.rest_api_view_mode
+label: 'Rest API View Mode'
+description: ''
+targetEntityType: node
+cache: true

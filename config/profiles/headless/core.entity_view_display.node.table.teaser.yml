@@ -1,0 +1,39 @@
+uuid: a3883748-5399-40d5-a92e-669170528f69
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.table.field_client
+    - field.field.node.table.field_is_searchable
+    - field.field.node.table.field_page_id
+    - field.field.node.table.field_table_columns
+    - field.field.node.table.field_table_rows
+    - field.field.node.table.field_table_title
+    - field.field.node.table.field_table_unique_id
+    - field.field.node.table.field_tags
+    - node.type.table
+  module:
+    - user
+id: node.table.teaser
+targetEntityType: node
+bundle: table
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  content_moderation_control: true
+  field_client: true
+  field_is_searchable: true
+  field_page_id: true
+  field_table_columns: true
+  field_table_rows: true
+  field_table_title: true
+  field_table_unique_id: true
+  field_tags: true
+  langcode: true
+  search_api_excerpt: true

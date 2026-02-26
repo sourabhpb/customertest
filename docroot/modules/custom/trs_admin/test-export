@@ -1,0 +1,46 @@
+{
+  "employerId":"747072",
+  "siteId":"5000282",
+  "siteEnvironment":"DEV",
+  "siteIp":"1.1.1.1",
+  "siteUrl":"https:\/\/theta.trs.com",
+  "siteVanityUrl":"https:\/\/theta.trs.com",
+  "siteDesc":"Theta TRS Site",
+  "refreshCycle":"F",
+  "refreshStatus":"A",
+  "refreshBeginDate":"1800-01-01",
+  "populationRule":"FILE",
+  "tierLevel":"1",
+  "statusCode":"A",
+  "fileName":"Theta-TRS-Template-747072-5000282.xlsx",
+  "filePath":"",
+  "idType":"S",
+  "pillars":[
+    {"pillarCode":"PAY",
+      "description":"Compensation",
+      "colorHexCode":"#eeb440",
+      "iconCode":"Compensation",
+      "displayEmployeeCost":"Y",
+      "status":"A","sortOrder":1,
+      "plans":[]
+    },
+    {"pillarCode":"RET",
+      "description":"Retirement",
+      "colorHexCode":"#a9cdce",
+      "iconCode":"Retirement",
+      "displayEmployeeCost":"Y",
+      "status":"A",
+      "sortOrder":2,
+      "plans":[]
+    },
+    {"pillarCode":"HW",
+      "description":"Health & Wellness",
+      "colorHexCode":"#e36833",
+      "iconCode":"Health & Wellness",
+      "displayEmployeeCost":"Y",
+      "status":"A",
+      "sortOrder":3,
+      "plans":[]
+    }
+  ]
+}

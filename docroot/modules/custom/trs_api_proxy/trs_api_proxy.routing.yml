@@ -1,0 +1,21 @@
+trs_api_proxy.configuration:
+  path: '/admin/config/services/trs_api_proxy'
+  defaults:
+    _form: '\Drupal\trs_api_proxy\Form\TrsApiProxyConfigurationForm'
+    _title: 'TRS Api Proxy configuration'
+  requirements:
+    _permission: 'administer trs_api_proxy'
+
+trs_api_proxy.api:
+  path: '/api'
+  defaults:
+    _controller: '\Drupal\trs_api_proxy\Controller\RequestProxyController::callApi'
+  requirements:
+    _permission: 'access content'
+
+trs_api_proxy.urllogin:
+  path: 'login/customers/{customerId}/sites/{siteId}/employees/{employeeId}'
+  defaults:
+    _controller: '\Drupal\trs_api_proxy\Controller\TestingController::urlLogin'
+  requirements:
+    _permission: 'access content'

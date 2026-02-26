@@ -1,0 +1,4 @@
+services:
+  content_sanitize.service:
+    class: 'Drupal\content_sanitize\Service\ContentSanitizeService'
+    arguments: ['@entity_type.manager', '@config.factory', '@logger.factory']

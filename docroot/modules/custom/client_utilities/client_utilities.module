@@ -1,0 +1,37 @@
+<?php
+
+/**
+ * @file
+ * Provides custom functionality for Client Utilities.
+ */
+
+use Drupal\Core\Render\BubbleableMetadata;
+
+/**
+ * Implements hook_token_info().
+ */
+function client_utilities_token_info() {
+  $info = [];
+  $info['tokens']['node']['e_review_number'] = [
+    'name' => t('Get E-Review Number'),
+    'description' => t('Returns a E-Review Number value based on client url.'),
+  ];
+  return $info;
+}
+
+/**
+ * Implements hook_tokens().
+ */
+function client_utilities_tokens($type, array $tokens, array $data, array $options, BubbleableMetadata $bubbleable_metadata) {
+  $replacements = [];
+  $clientUtilityService = \Drupal::service('client_utilities.client_utilities_service');
+  if ($type == 'node') {
+    foreach ($tokens as $name => $original) {
+      if ($name == 'e_review_number') {
+        $e_review_number = $clientUtilityService->geteReviewNumber() ? $clientUtilityService->geteReviewNumber() : '';
+        $replacements[$original] = $e_review_number;
+      }
+    }
+  }
+  return $replacements;
+}

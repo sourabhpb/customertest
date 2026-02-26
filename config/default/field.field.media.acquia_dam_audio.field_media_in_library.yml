@@ -1,0 +1,23 @@
+uuid: 20a4e05e-d22a-4cf8-b8b9-8037b1de696b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_media_in_library
+    - media.type.acquia_dam_audio
+id: media.acquia_dam_audio.field_media_in_library
+field_name: field_media_in_library
+entity_type: media
+bundle: acquia_dam_audio
+label: 'Show in media library'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'Shown in media library'
+  off_label: 'Hidden in media library'
+field_type: boolean

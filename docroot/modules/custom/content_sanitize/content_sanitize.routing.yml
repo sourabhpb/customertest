@@ -1,0 +1,10 @@
+content_sanitize.settings:
+  path: '/admin/config/system/content-sanitize'
+  defaults:
+    _form: '\Drupal\content_sanitize\Form\ContentSanitizeConfigForm'
+    _title: 'Content Sanitize Settings'
+  requirements:
+    _permission: 'administer content sanitize'
+  options:
+    _admin_route: TRUE
+  restrict access: true

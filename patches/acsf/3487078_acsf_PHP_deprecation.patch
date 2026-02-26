@@ -1,0 +1,31 @@
+From 0cf0be0f0ade24fb90ead6d0376063c57d8425a6 Mon Sep 17 00:00:00 2001
+From: orbmantell <31039-orbmantell@users.noreply.drupalcode.org>
+Date: Tue, 12 Nov 2024 21:01:55 +0000
+Subject: [PATCH] Update file AcsfInitCommands.php
+
+---
+ acsf_init/src/Commands/AcsfInitCommands.php | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/acsf_init/src/Commands/AcsfInitCommands.php b/acsf_init/src/Commands/AcsfInitCommands.php
+index c5f6c57..5cb357a 100644
+--- a/acsf_init/src/Commands/AcsfInitCommands.php
++++ b/acsf_init/src/Commands/AcsfInitCommands.php
+@@ -712,12 +712,12 @@ class AcsfInitCommands extends DrushCommands {
+     $delimiter_start = self::ACSF_INIT_CODE_DELIMITER_START;
+     $delimiter_end = self::ACSF_INIT_CODE_DELIMITER_END;
+     return <<<INCLUDE
+-${delimiter_start}
++{$delimiter_start}
+ \$_acsf_infrastructure = include dirname(__FILE__) . '/acsf.settings.php';
+ if (\$_acsf_infrastructure === 'acsf-infrastructure') {
+   return;
+ }
+-${delimiter_end}
++{$delimiter_end}
+ INCLUDE;
+   }
+ 
+-- 
+GitLab
+

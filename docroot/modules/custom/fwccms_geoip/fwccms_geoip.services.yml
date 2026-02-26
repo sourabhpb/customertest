@@ -1,0 +1,4 @@
+services:
+  fwccms_geoip.language_resolver:
+    class: Drupal\fwccms_geoip\GeoipLanguageResolver
+    arguments: ['@config.factory', '@request_stack']

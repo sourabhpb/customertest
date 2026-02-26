@@ -1,0 +1,22 @@
+uuid: 6bea7326-6a2b-427f-a243-a2b740fabf28
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_title_tool_tip
+    - node.type.accordion_item
+  module:
+    - text
+id: node.accordion_item.field_promo_title_tool_tip
+field_name: field_promo_title_tool_tip
+entity_type: node
+bundle: accordion_item
+label: 'Promo Title Tool Tip'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

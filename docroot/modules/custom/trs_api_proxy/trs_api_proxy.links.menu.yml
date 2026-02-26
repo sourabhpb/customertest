@@ -1,0 +1,5 @@
+trs_api_proxy.configuration:
+  title: TRS Api Proxy
+  description: 'Configure Api Proxy settings.'
+  route_name: trs_api_proxy.configuration
+  parent: system.admin_config_services

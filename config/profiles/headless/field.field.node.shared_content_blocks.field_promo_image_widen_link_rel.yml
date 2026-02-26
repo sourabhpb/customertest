@@ -1,0 +1,19 @@
+uuid: fbe9f498-26ba-4d25-a2c4-a09606a07287
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_image_widen_link_rel
+    - node.type.shared_content_blocks
+id: node.shared_content_blocks.field_promo_image_widen_link_rel
+field_name: field_promo_image_widen_link_rel
+entity_type: node
+bundle: shared_content_blocks
+label: 'Promo Image Widen Link Rel'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,138 @@
+uuid: 715f9d9c-f8cf-49f3-9faa-6688d8e0cdd5
+langcode: en
+status: true
+dependencies:
+  config:
+    - entity_browser.browser.table_row_eb
+    - field.field.node.table.field_client
+    - field.field.node.table.field_is_searchable
+    - field.field.node.table.field_page_id
+    - field.field.node.table.field_table_columns
+    - field.field.node.table.field_table_rows
+    - field.field.node.table.field_table_title
+    - field.field.node.table.field_table_unique_id
+    - field.field.node.table.field_tags
+    - node.type.table
+  module:
+    - entity_browser
+    - field_group
+third_party_settings:
+  field_group:
+    group_basic_information:
+      children:
+        - field_client
+        - field_page_id
+        - field_table_title
+        - field_table_unique_id
+        - field_tags
+        - field_table_columns
+        - field_is_searchable
+      label: 'Basic Information'
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+id: node.table.default
+targetEntityType: node
+bundle: table
+mode: default
+content:
+  field_client:
+    type: options_select
+    weight: 26
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_is_searchable:
+    type: boolean_checkbox
+    weight: 32
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_page_id:
+    type: options_select
+    weight: 27
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_table_columns:
+    type: options_select
+    weight: 31
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_table_rows:
+    type: entity_browser_entity_reference
+    weight: 3
+    region: content
+    settings:
+      entity_browser: table_row_eb
+      field_widget_display: label
+      field_widget_edit: true
+      field_widget_remove: true
+      field_widget_replace: false
+      open: false
+      field_widget_display_settings: {  }
+      selection_mode: selection_append
+    third_party_settings: {  }
+  field_table_title:
+    type: string_textfield
+    weight: 28
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_table_unique_id:
+    type: string_textfield
+    weight: 29
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_tags:
+    type: string_textfield
+    weight: 30
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  translation:
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  moderation_state: true
+  path: true
+  promote: true
+  status: true
+  sticky: true
+  uid: true
+  url_redirects: true

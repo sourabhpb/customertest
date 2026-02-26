@@ -1,0 +1,18 @@
+uuid: 528db08a-e3c5-4c38-8df7-9c02b719ee0c
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.table
+id: node.table.changed
+field_name: changed
+entity_type: node
+bundle: table
+label: Changed
+description: 'The time that the node was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed

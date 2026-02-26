@@ -1,0 +1,29 @@
+uuid: 2489c00d-da43-4358-8b0d-5fcfdeeb0a8c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_client
+    - taxonomy.vocabulary.client
+    - taxonomy.vocabulary.page_ids
+id: taxonomy_term.page_ids.field_client
+field_name: field_client
+entity_type: taxonomy_term
+bundle: page_ids
+label: Client
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      client: client
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

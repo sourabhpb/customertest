@@ -1,0 +1,42 @@
+uuid: 2b433624-29b6-4969-8ecd-a5f43c4f420e
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.rich_text
+    - node.type.basic_page
+    - node.type.live_session
+    - workflows.workflow.editorial
+  module:
+    - content_moderation
+    - contextual
+    - field_permissions
+    - filter
+    - moderation_sidebar
+    - node
+    - path
+    - quickedit
+    - toolbar
+id: basic_page_creator
+label: 'Basic Page creator'
+weight: 16
+is_admin: false
+permissions:
+  - 'access contextual links'
+  - 'access in-place editing'
+  - 'access toolbar'
+  - 'create basic_page content'
+  - 'create live_session content'
+  - 'create url aliases'
+  - 'edit own basic_page content'
+  - 'edit own live_session content'
+  - 'use editorial transition create_new_draft'
+  - 'use editorial transition review'
+  - 'use moderation sidebar'
+  - 'use text format rich_text'
+  - 'view any unpublished content'
+  - 'view basic_page revisions'
+  - 'view field_text_block_sort_order'
+  - 'view latest version'
+  - 'view live_session revisions'
+  - 'view own unpublished content'

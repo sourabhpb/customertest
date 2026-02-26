@@ -1,0 +1,168 @@
+<style>
+  /* Overlay for the popup */
+  .tnc-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Darkened background */
+    backdrop-filter: blur(5px); /* Background blur */
+    z-index: 9998;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Popup container */
+  .tnc-popup-container {
+    background: #fff; /* White background */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 0;
+    z-index: 9999;
+    width: 70%;
+    max-width: 90%; /* Responsive */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    max-height: 80%;
+  }
+
+  /* Header */
+  .tnc-header {
+    font-weight: 800;
+    color: #000;
+    letter-spacing: -0.5px;
+    padding: 20px 15px;
+    font-family: 'Fidelity Sans', Arial, sans-serif;
+    border-bottom: 1px solid #c8bebe;
+    flex-shrink: 0;
+  }
+
+  /* Content area */
+  .tnc-content {
+    padding: 0px 15px;
+    overflow-y: auto;
+    flex-grow: 1;
+    max-height: calc(100% - 120px);
+    font-size: 16px;
+    font-family: 'Fidelity Sans', Arial, sans-serif;
+  }
+
+  /* Content area */
+  .tnc-content p {
+    font-size: 16px;
+    font-family: 'Fidelity Sans', Arial, sans-serif;
+    margin: 1em 0;
+  }
+
+  /* Footer */
+  .tnc-footer {
+    padding: 20px 15px;
+    border-top: 1px solid #c8bebe;
+    display: flex;
+    justify-content: space-between;
+    flex-shrink: 0;
+    font-family: 'Fidelity Sans', Arial, sans-serif;
+    color: #000000;
+    font-size: 16px;
+  }
+
+  /* Responsive footer adjustment for tab */
+  @media(max-width: 768px) {
+
+    .tnc-footer > * {
+      margin-bottom: 10px;
+    }
+  }
+
+  /* Responsive footer adjustment for mobile */
+  @media(max-width: 430px) {
+    .tnc-popup-container {
+      width: 90%;
+      max-height: 98%;
+    }
+  }
+
+  .tnc-submit {
+    padding: 12px 6px;
+    border-radius: 9px;
+    font-weight: 600;
+    height: 45px;
+    padding: 8px !important;
+    margin-top: 0px !important;
+    margin-left: 5px !important;
+    border-radius: unset;
+    border-style: unset;
+    color: #232429;
+    background-color: #d3d4d9;
+  }
+
+  .button:not(:focus) {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  .form-item__label.option {
+    font-size: 16px;
+  }
+
+  .tnc-submit.form-disabled {
+    background: #e2e1e1;
+    color: white;
+  }
+
+  .tnc-submit:disabled {
+    background: #e2e1e1;
+    color: #919297;
+  }
+
+  input#edit-accept {
+    margin-right: 6px;
+  }
+
+  .js-form-item.form-item.js-form-type-checkbox.form-type--checkbox.form-type--boolean.js-form-item-accept.form-item--accept {
+    margin-top: 0;
+  }
+
+  .js-form-item.form-item.js-form-type-checkbox.form-type-checkbox.js-form-item-accept.form-item-accept {
+    display: flex;
+    align-items: baseline;
+    margin-top: 0;
+  }
+</style>
+<div class="tnc-popup-overlay" role="dialog" aria-modal="true">
+  {{ form.form_build_id }}
+  {{ form.form_token }}
+  {{ form.form_id }}
+  {{ form.actions }}
+  <div
+    class="tnc-popup-container">
+    {# Render the form elements #}
+    <div class="tnc-header">
+      {{ form.tnc_header }}
+    </div>
+    <div class="tnc-content">
+      {{ form.terms }}
+    </div>
+    <div class="tnc-footer">
+      {{ form.accept }}
+      {{ form.submit }}
+    </div>
+  </div>
+</div>
+<script>
+  const submitButton = document.querySelector('#terms-popup-form .tnc-submit');
+  submitButton.disabled = true;
+  document.querySelector('#terms-popup-form #edit-accept').addEventListener('click', function () {
+    if (submitButton.disabled) {
+      submitButton.disabled = false;
+      submitButton.classList.remove('is-disabled');
+    } else {
+      submitButton.disabled = true;
+      submitButton.classList.add('is-disabled');
+    }
+  }) ;
+
+</script>

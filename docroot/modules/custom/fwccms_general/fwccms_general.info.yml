@@ -1,0 +1,8 @@
+name: 'FWC CMS General'
+type: module
+description: 'FWC CMS general changes'
+core_version_requirement: ^9 || ^10
+package: Custom
+configure: fwccms_general.settings_form
+dependencies:
+  - metatag

@@ -1,0 +1,21 @@
+uuid: e0ad529d-1ef6-4ff1-8112-f579fbd4638d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_card_type
+    - node.type.promo_blocks
+  module:
+    - options
+id: node.promo_blocks.field_card_type
+field_name: field_card_type
+entity_type: node
+bundle: promo_blocks
+label: 'Card Type'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

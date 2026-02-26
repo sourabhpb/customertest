@@ -1,0 +1,18 @@
+uuid: 44b181da-6f98-4248-bd8b-1dcae5e7b4a0
+langcode: en
+status: true
+dependencies:
+  module:
+    - rest_menu_items
+    - serialization
+    - simple_oauth
+id: rest_menu_item
+plugin_id: rest_menu_item
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - oauth2

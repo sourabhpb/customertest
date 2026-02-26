@@ -1,0 +1,19 @@
+uuid: 0c3b1ff6-0e36-4f64-a97c-aec7a360e21b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_asset_type_id
+    - taxonomy.vocabulary.asset_type
+id: taxonomy_term.asset_type.field_asset_type_id
+field_name: field_asset_type_id
+entity_type: taxonomy_term
+bundle: asset_type
+label: 'Asset Type ID'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

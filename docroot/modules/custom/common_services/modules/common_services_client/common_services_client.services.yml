@@ -1,0 +1,12 @@
+services:
+  common_services_client.stock_token_service:
+    class: Drupal\common_services_client\Service\StockTokenService
+    arguments: ['@entity_type.manager', '@config.factory']
+
+  logger.channel.common_services_client:
+    class: Drupal\Core\Logger\LoggerChannel
+    arguments: ['common_services_client']
+
+  common_services_client.common_services_client_service:
+    class: Drupal\common_services_client\Service\CommonServicesClientService
+    arguments: ['@config.factory','@logger.factory','@http_client']

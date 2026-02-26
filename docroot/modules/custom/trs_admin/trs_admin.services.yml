@@ -1,0 +1,5 @@
+services:
+  trs_admin_client:
+    class: Drupal\trs_admin\TrsAdminClient
+    arguments:
+      - '@http_client_factory'

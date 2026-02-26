@@ -1,0 +1,19 @@
+uuid: 53bda57b-49ee-4a4f-b5e6-8082e874f178
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_article_video_runtime
+    - node.type.article
+id: node.article.field_article_video_runtime
+field_name: field_article_video_runtime
+entity_type: node
+bundle: article
+label: 'Article video runtime'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

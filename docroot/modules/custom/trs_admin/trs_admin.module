@@ -1,0 +1,836 @@
+<?php
+
+/**
+ * @file
+ * Provides custom functionality for webforms for use with TRS.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\trs_admin\TrsAdminConnection;
+use Drupal\webform\Utility\WebformFormHelper;
+
+require_once __DIR__ . '/includes/webform.options.inc';
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function trs_admin_preprocess_page(&$variables) {
+  $variables['#attached']['library'][] = 'trs_admin/trsAdminForm';
+}
+
+/**
+ * Implements hook_form_FORM_alter().
+ *
+ * Modify webform for TRS.
+ */
+function trs_admin_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Process appropriate form.
+  if ($form_id == 'webform_submission_trs_admin_form_test_form' || $form_id == 'webform_submission_trs_admin_form_add_form') {
+    // Add additional submit handler.
+    $form['#submit'][] = 'trs_admin_form_submit_handler';
+
+    // Get form data and elements.
+    $form_object = $form_state->getFormObject();
+    $webform_submission = $form_object->getEntity();
+    $data = $webform_submission->getData();
+
+    // Flatten webform elements.
+    $elements = &WebformFormHelper::flattenElements($form['elements']);
+
+    // Set the client and site id's.
+    trs_admin__set_client_settings($elements);
+
+    // Display client id and site id on every page.
+    $settings = trs_admin__get_client_settings($elements);
+    $client_id = $settings['client_id'];
+    $site_id = $settings['site_id'];
+
+    if (!isset($site_id)) {
+      $elements['site_id']['#default_value'] = '';
+    }
+    $form['heading'] = [
+      '#type' => 'markup',
+      '#markup' => '<div class="trs_admin_ids"><b>Client ID:</b> ' . $settings['client_id'] . '<span class="trs_admin_siteid"><b>Site ID:</b></span>' . $site_id . '</div>',
+      '#weight' => '-20',
+    ];
+
+    // Set unique pillar id's.
+    trs_admin__set_pillar_ids($elements, $data);
+
+    // Set fieldset titles for program composites to the pillar names.
+    trs_admin__set_pillar_titles($elements, $data);
+
+    // Get the current webform page.
+    $page = $webform_submission->getCurrentPage();
+    $current_page = $page ?? 'page_0';
+
+    // Run page updates.
+    switch ($current_page) {
+      case 'page_0':
+        // Starting page, client information.
+        break;
+
+      case 'page_2':
+        // Website information.
+        // Clone site data.
+        if ($elements['clone_trs_data_']['#default_value']) {
+          trs_admin__clone_site_data($elements, $webform_submission);
+        }
+        break;
+
+      case 'page_3':
+        // Pillar information.
+        break;
+
+      case 'program_information':
+        // Program information.
+        $save_elements = trs_admin__save_program_elements($elements, $data);
+        trs_admin__render_save_elements($elements, $data, $save_elements);
+        break;
+
+      case 'plan_selection':
+        // Create selectable list of all client plans.
+        trs_admin__api_display_client_plans($elements, $client_id);
+        break;
+
+      case 'assign_plans_to_programs':
+        // Set titles for list of programs and plans.
+        trs_admin__set_list_of_pillar_programs($elements);
+        trs_admin__set_list_of_selected_plans($elements);
+        break;
+
+      case 'assign_sources_to_plans':
+        // Set titles for list of programs and sources.
+        trs_admin__set_list_of_pillar_programs($elements);
+        trs_admin__set_list_of_program_sources($elements);
+        break;
+
+      case 'webform_preview':
+        // Preview, run extra validation here.
+        /* Trs_admin_form_validate($form, $form_state); */
+
+        // Submit to backend to get validation.
+        trs_admin_form_submit_handler($form, $form_state);
+        break;
+    }
+
+    // Set defaults.
+    trs_admin__set_defaults_radios($elements);
+
+    // Set submission data as we go.
+    $webform_submission->setData($data);
+
+  }
+}
+
+/**
+ * Custom validation handler.
+ */
+function trs_admin_form_validate(&$form, FormStateInterface $form_state) {
+  // Add custom validation here.
+}
+
+/**
+ * Trs_admin custom submit handler.
+ */
+function trs_admin_form_submit_handler(&$form, FormStateInterface $form_state) {
+  // Get the webform data.
+  $form_object = $form_state->getFormObject();
+  $webform_submission = $form_object->getEntity();
+  $data = $webform_submission->getData();
+
+  // Flatten webform elements.
+  $elements = &WebformFormHelper::flattenElements($form['elements']);
+
+  // Export webform data to json and post to service.
+  $json = trs_admin__export_form_to_json($elements, $data);
+  $results = trs_admin__api_post_webform($json);
+
+  return $results;
+
+}
+
+/**
+ * Implements hook_webform_element_alter().
+ */
+function trs_admin_webform_element_alter(array &$element, FormStateInterface $form_state, array $context) {
+  // Default pillar information. This slows down everything, need to redesign.
+}
+
+/**
+ * Custom webform validation for TRS.
+ */
+function trs_admin__trs_form_validation(&$form, FormStateInterface $form_state, &$elements) {
+  // Do something.
+}
+
+/***
+ * Set the client search.
+ */
+function trs_admin_set_client_search($search = '') {
+  // Cache search.
+  \Drupal::cache()->set('client_sesearch', $search);
+}
+
+/***
+ * Set the client search.
+ */
+function trs_admin__get_client_search() {
+  $search = '';
+  if ($cache = \Drupal::cache()->get('site_settings')) {
+    $search = $cache->data;
+  }
+
+  return $search;
+}
+
+/***
+ * Set the client and site id's.
+ */
+function trs_admin__set_client_settings(&$elements) {
+  $client_id = $elements['client_id']['#default_value'] ?? '';
+
+  // Acquia SF site id, the method to get it will need to be developed.
+  if (isset($elements['site_id']['#default_value'])) {
+    $site_id = $elements['site_id']['#default_value'];
+  }
+  else {
+    $elements['site_id']['#default_value'] = '';
+  }
+
+  // Save client settings to webform hidden fields.
+  $elements['hidden_client_id']['#default_value'] = $client_id;
+  $elements['hidden_site_id']['#default_value'] = $site_id;
+
+  // Store client settings in cache for easy access.
+  if ($cache = \Drupal::cache()->get('site_settings')) {
+    $settings = $cache->data;
+    if ($client_id == $settings['client_id'] && $site_id == $settings['site_id']) {
+      return;
+    }
+  }
+
+  $settings = [];
+  $settings['client_id'] = $client_id;
+  $settings['site_id'] = $site_id;
+
+  // Cache settings.
+  \Drupal::cache()->set('site_settings', $settings);
+
+}
+
+/***
+ * Get the client and site id's.
+ */
+function trs_admin__get_client_settings(&$elements = '') {
+  $settings = [];
+  // Get client settings from cached settings.
+  if ($cache = \Drupal::cache()->get('site_settings')) {
+    $settings = $cache->data;
+  }
+  else {
+    // Get client settings from hidden fields.
+    if ($elements !== '') {
+      $settings['client_id'] = $elements['client_id']['#default_value'];
+      $settings['site_id'] = $elements['site_id']['#default_value'];
+    }
+    // Allow user to verride the site_id.
+    if (isset($elements['site_id']['#default_value'])) {
+      $settings['site_id'] = $elements['site_id']['#default_value'];
+    }
+  }
+
+  return $settings;
+}
+
+/***
+ * Get the cached client settings.
+ */
+function trs_admin__get_cached_client_settings() {
+  $settings = [];
+  // Get client settings from cached settings.
+  if ($cache = \Drupal::cache()->get('site_settings')) {
+    $settings = $cache->data;
+  }
+
+  return $settings;
+}
+
+/**
+ * Set the pillar ID's.
+ */
+function trs_admin__set_pillar_ids($elements, $data) {
+  // Return if pillars are not set.
+  if (!isset($elements['trs_pillars']['#default_value'])) {
+    return;
+  }
+  $i = 0;
+  foreach ($elements['trs_pillars']['#default_value'] as $pillar) {
+    if (strlen($pillar['pillar_id']) < 1) {
+      $pillar['pillar_id'] = $pillar['pillar_name'];
+    }
+    $program = $elements['pillar_program_information']['pillar_' . $i] ?? "";
+    // Update pillar_id on program info.
+    if (!empty($program)) {
+      $program['pillar_parent_id_' . $i]['#default_value'] = $pillar['pillar_id'];
+    }
+    $i++;
+  }
+}
+
+/**
+ * Update title of Pillar/Program Fieldsets with proper pillar title.
+ */
+function trs_admin__set_pillar_titles(&$elements, $data) {
+  for ($i = 0; $i < count($elements['trs_pillars']); $i++) {
+    if (!empty($elements['trs_pillars']['#default_value'][$i]['pillar_name'])) {
+      $elements['pillar_program_information']['pillar_' . $i]['#title'] = $elements['trs_pillars']['#default_value'][$i]['pillar_name'];
+    }
+    else {
+      $elements['pillar_program_information']['pillar_' . $i]['#access'] = FALSE;
+    }
+  }
+}
+
+/**
+ * Save program elements.
+ */
+function trs_admin__save_program_elements($elements, $data) {
+  $save_elements = [];
+  for ($i = 0; $i < count($elements['pillar_program_information']); $i++) {
+    $key = $elements['pillar_program_information']['pillar_' . $i]['pillar_parent_id_' . $i]['#default_value'] ?? "";
+    if (!empty($key)) {
+      $save_elements[$key] = $elements['pillar_program_information']['pillar_' . $i];
+      if (isset($elements['pillar_program_information']['pillar_' . $i])) {
+      }
+    }
+  }
+  return $save_elements;
+}
+
+/**
+ * Render program elements.
+ */
+function trs_admin__render_save_elements($elements, $data, $save_elements) {
+  for ($i = 0; $i < count($elements['trs_pillars']); $i++) {
+    $key = $elements['trs_pillars']['#default_value'][$i]['pillar_id'] ?? "";
+    if (!empty($key) && isset($save_elements[$key])) {
+      $elements['pillar_program_information']['pillar_' . $i] = $save_elements[$key];
+    }
+  }
+}
+
+/**
+ * API create a full list client plans.
+ */
+function trs_admin__api_display_client_plans(&$elements, $client_id) {
+  if ($client_id == '') {
+    return;
+  }
+
+  // This is used to select plans from a list of all client plans.
+  $query = 'admin/customers/' . $client_id . '/plans';
+  $results = _api_get_results($query);
+
+  // Iterate over $results and populate $options.
+  foreach ($results as $response) {
+    $ii = 0;
+    foreach ($response as $items) {
+      $checkbox = $elements['composite_plan_selection']['#default_value'][$ii]['checkbox'];
+      $elements['composite_plan_selection']['#default_value'][$ii]['checkbox'] = $checkbox ?? '0';
+      $elements['composite_plan_selection']['#default_value'][$ii]['plan_name'] = $items->planName;
+      $elements['composite_plan_selection']['#default_value'][$ii]['plan_number'] = $items->planNumber;
+      $elements['composite_plan_selection']['#default_value'][$ii]['plan_type'] = $items->planType;
+      $elements['composite_plan_selection']['#default_value'][$ii]['plan_status'] = $items->planStatus;
+      $elements['composite_plan_selection']['#default_value'][$ii]['product_description'] = $items->productName;
+      $elements['composite_plan_selection']['#default_value'][$ii]['product_code'] = $items->productCode;
+      $elements['composite_plan_selection']['#default_value'][$ii]['non_qual_plan'] = $items->nonQualPlanIndc;
+      $ii++;
+    }
+  }
+}
+
+/**
+ * API Post webform data.
+ */
+function trs_admin__api_post_webform($data) {
+  $query = 'admin/configuration/';
+  $api_connection = new TrsAdminConnection();
+  $results = $api_connection->postEndpoint($query, $data);
+
+  return $results;
+}
+
+/**
+ * API Get client sites list.
+ */
+function trs_admin__api_get_client_site_data($client_id, $site_id) {
+  $query = 'admin/configuration/customers/' . $client_id . '/sites/' . $site_id;
+  $api_connection = new TrsAdminConnection();
+  $results = $api_connection->queryEndpoint($query);
+
+  return $results;
+}
+
+/***
+ * Import default webform values from yml.
+ */
+function trs_admin__clone_site_data(&$elements, $webform_submission) {
+  /* Build elements for each webform section. */
+  if ($elements['clone_trs_data_']['#default_value'] == 1) {
+    // \return;
+  }
+
+  // Get client and site of the site we will be cloning from.
+  $clone_site_id = $elements['clone_from_this_site']['#default_value'];
+  $clone_site_name = $elements['clone_from_this_site']['#options'][$clone_site_id];
+  $clone_client_id = explode(')', (explode('(', $clone_site_name)[1]))[0];
+
+  /* API call to get data from anonther site. */
+  $results = trs_admin__api_get_client_site_data($clone_client_id, $clone_site_id);
+  $data = $results->response;
+
+  // Populate the site information.
+  $elements['site_description']['#default_value'] = $data->siteDesc;
+  $elements['website_ip_address']['#default_value'] = $data->siteIp;
+  $elements['website_url']['#default_value'] = $data->siteUrl;
+  $elements['vanity_url']['#default_value'] = $data->siteVanityUrl;
+  $elements['site_environment']['#default_value'] = $data->siteEnvironment;
+  $elements['client_id_type']['#default_value'] = $data->idType;
+  $elements['site_status_code']['#default_value'] = $data->statusCode;
+  $elements['refresh_frequency']['#default_value'] = $data->refreshCycle;
+  $elements['client_data_import_filename_']['#default_value'] = $data->fileName;
+  $elements['refresh_status']['#default_value'] = $data->statusCode;
+  $elements['cycle_start_date']['#default_value'] = !empty($data->refreshBeginDate) ? $data->refreshBeginDate : NULL;
+
+  // Pillars.
+  $i = 0;
+  foreach ($data->pillars as $pillars) {
+    // Update pillar details.
+    trs_admin__set_form_pillars($elements, $pillars, $i);
+
+    // Update Pillar/Programs.
+    trs_admin__set_form_programs($elements, $data, $i);
+
+    // Update Plans and Sources is not used, cloned client have different plans.
+    $i++;
+  }
+}
+
+/***
+ * Update pillar detail data in admin form.
+ */
+function trs_admin__set_form_pillars(&$elements, $data, $i) {
+  $elements['trs_pillars']['#default_value'][$i]['pillar_name'] = $data->description;
+  $elements['trs_pillars']['#default_value'][$i]['pillar_code'] = $data->pillarCode;
+  $elements['trs_pillars']['#default_value'][$i]['pillar_color'] = $data->colorHexCode;
+  $elements['trs_pillars']['#default_value'][$i]['pillar_id'] = $data->pillarCode;
+  $elements['trs_pillars']['#default_value'][$i]['pillar_icon'] = $data->iconCode;
+  $elements['trs_pillars']['#default_value'][$i]['display_employee_costs'] = $data->displayEmployeeCost;
+}
+
+/***
+ * Update program data in admin form.
+ */
+function trs_admin__set_form_programs(&$elements, $data, $i) {
+  $ii = 0;
+  foreach ($data->pillars[$i]->programs as $program) {
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['program_code'] = $program->programCode;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['display_na_employer_cost'] = $program->displayCustomerCost;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['display_na_employee_cost'] = $program->displayEmployeeCost;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['display_plan_name'] = $program->displayPlanName;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['display_option_coverage'] = $program->displayOptionName;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['display_if_zero'] = $program->displayZeroAmount;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['include_in_total'] = $program->includeTotal;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['display_in_callout'] = $program->displayCalloutBox;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['program_name'] = $program->description;
+    $ii++;
+  }
+}
+
+/***
+ * Update plan detail data in admin form.
+ */
+function trs_admin__set_form_plans(&$elements, $data, $i) {
+  $ii = 0;
+  $iii = 0;
+
+  // Process each program for this pillar.
+  $ii = 0;
+  foreach ($data->pillars[$i]->programs as $program) {
+    // Process each plan.
+    $iii = 0;
+    foreach ($program->plans as $plan) {
+      // Update webform plans.
+      $elements['plan_to_program_' . $ii]['#default_value'][$iii]['plan_sub_select_list'] = $plan->planNumber;
+      $iii++;
+    }
+    $ii++;
+  }
+}
+
+/***
+ * Update sources detail data in admin form.
+ */
+function trs_admin__set_form_sources(&$elements, $data, $i) {
+  $ii = 0;
+  foreach ($data->pillars[$i]->programs as $program) {
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['program_code'] = $program->programCode;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['displayEmployerCost'] = $program->displayEmployerCost;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['displayEmployerCost'] = $program->displayEmployeeCost;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['display_plan_name'] = $program->displayPlanName;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['display_option_coverage'] = $program->displayOptionName;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['display_if_zero'] = $program->displayZeroAmount;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['include_in_total'] = $program->includeTotal;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['display_in_callout'] = $program->displayCalloutBox;
+    $elements['fmr_programs_' . $i]['#default_value'][$ii]['program_name'] = $program->description;
+    $ii++;
+  }
+}
+
+/***
+ * Output list of pillar/programs to use with plan association.
+ */
+function trs_admin__set_list_of_pillar_programs(&$elements) {
+  $pillar_program_array = [];
+
+  // Pillar programs.
+  $pillars = $elements['pillar_program_information'];
+  foreach ($pillars as $pillar) {
+    if (!empty($pillar['#title']) && stripos($pillar['#title'], 'Pillar') === FALSE) {
+      $pillar_name = $pillar['#title'];
+
+      // Get the program name.
+      if (isset($pillar_name)) {
+        for ($i = 0; $i < 20; $i++) {
+          if (isset($pillar['fmr_programs_' . $i])) {
+            $plans = $pillar['fmr_programs_' . $i];
+            foreach ($plans['#default_value'] as $item) {
+              if (!empty($item['program_name'])) {
+                $pillar_program_array[] = $pillar_name . " / " . $item['program_name'];
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // TO DO: Hardcoded to 30 programs until I get dynamic code working.
+  for ($i = 0; $i < 30; $i++) {
+    $elements['assign_plans_to_programs']['section_6']['plan_details_' . $i]['#access'] = FALSE;
+  }
+  for ($i = 0; $i < count($pillar_program_array); $i++) {
+    $elements['assign_plans_to_programs']['section_6']['plan_details_' . $i]['#title'] = $pillar_program_array[$i];
+    $elements['assign_plans_to_programs']['section_6']['plan_details_' . $i]['#access'] = TRUE;
+  }
+}
+
+/***
+ * Build list of plans from the plans selected on the selected plans list.
+ */
+function trs_admin__set_list_of_selected_plans(&$elements) {
+  // Go through Selected List of plans, get all items that are checked.
+  $options = [];
+  if (isset($elements['composite_plan_selection']) && isset($elements['composite_plan_selection']['#default_value'])) {
+    foreach ($elements['composite_plan_selection']['#default_value'] as $items) {
+      if ($items['checkbox'] == 1) {
+        $key = $items['plan_number'];
+        $rule = $items['valuation_rules'] ?? 'NA';
+        $options[$key] = $items['product_code'] . ' - ' . $items['plan_name'] . ' - ' . $rule . ' (' . $items['plan_number'] . ')';
+      }
+    }
+  }
+
+  // Let user know no plans were selected,
+  // Client File will be used to assign all plans and sources.
+  if (empty($options)) {
+    $message = "No Plans were selected, all Plans and Sources will be assigned from data provided in a Client File.";
+    \Drupal::messenger()->addWarning($message);
+    $options['CF'] = 'Client File';
+  }
+
+  // Update Plans select lists.
+  for ($i = 0; $i < 30; $i++) {
+    unset($elements['plan_to_program_' . $i]['#webform_composite_elements']['plan_sub_select_list']['#options']);
+    $elements['plan_to_program_' . $i]['#webform_composite_elements']['plan_sub_select_list']['#options'] = $options;
+    $i++;
+  }
+
+  // Override cached options created by selected_plans options.
+  \Drupal::cache()->set('selected_plans', $options);
+}
+
+/***
+ * Output list of pillar/programs/plans to use with source association.
+ */
+function trs_admin__set_list_of_program_sources(&$elements) {
+  $plans_array = [];
+  $i = 0;
+  $ii = 0;
+
+  // Pillar programs/plans.
+  $programs = $elements['assign_plans_to_programs']['section_6'];
+  for ($i = 0; $i < 30; $i++) {
+    if (!empty($programs['plan_details_' . $i]['#title']) && stripos($programs['plan_details_' . $i]['#title'], 'Plan Details') === FALSE) {
+      $program_name = $programs['plan_details_' . $i]['#title'];
+
+      // Get the plan name.
+      $plans = $programs['plan_details_' . $i]['plan_to_program_' . $i]['#default_value'];
+      $plans_select = $programs['plan_details_' . $i]['plan_to_program_' . $i]['#webform_composite_elements']['plan_sub_select_list']['#options'];
+      foreach ($plans as $item) {
+        if (!empty($item['plan_sub_select_list'])) {
+          $plans_array[] = $program_name . " / " . $plans_select[$item['plan_sub_select_list']];
+        }
+      }
+      $ii++;
+    }
+  }
+
+  // TO DO: Hardcoded to 20 programs until I get dynamic code working.
+  for ($i = 0; $i < 20; $i++) {
+    $elements['assign_sources_to_plans']['section_7']['source_details_' . $i]['#access'] = FALSE;
+  }
+  for ($i = 0; $i < count($plans_array); $i++) {
+    $elements['assign_sources_to_plans']['section_7']['source_details_' . $i]['#title'] = $plans_array[$i];
+    $elements['assign_sources_to_plans']['section_7']['source_details_' . $i]['#access'] = TRUE;
+  }
+}
+
+/***
+ * Output list of pillar/programs/plans to use with source association.
+ */
+function trs_admin__set_defaults_radios(&$elements) {
+  // Default site informatio.
+  $elements['refresh_frequency']['#default_value'] = 'F';
+  $elements['refresh_status']['#default_value'] = 'A';
+}
+
+/**
+ * Build export to json format.
+ */
+function trs_admin__export_form_to_json($elements, $data) {
+  // Get client settings.
+  $settings = trs_admin__get_cached_client_settings();
+  $client_id = $settings['client_id'];
+  $site_id = $settings['site_id'];
+  $env = 'DEV';
+
+  // Pillars & Programs.
+  $i = 0;
+  $s = 1;
+  $pillars = [];
+  $programs = [];
+  $plans = [];
+
+  foreach ($elements['trs_pillars']['#default_value'] as $pillar) {
+    // Get pillar programs.
+    $programs = trs_admin__get_pillar_programs($i, $elements, $plans);
+
+    // Build $pillars array and all of its children.
+    if (!empty($pillar['pillar_code']) && !empty($pillar['pillar_name'])) {
+      $pillars[$i] = [
+        'pillarCode' => $pillar['pillar_code'],
+        'description' => $pillar['pillar_name'],
+        'colorHexCode' => $pillar['pillar_color'],
+        'iconCode' => $pillar['pillar_name'],
+        'displayEmployeeCost' => $pillar['display_employee_costs'],
+        'status' => 'A',
+        'sortOrder' => $s,
+        'programs' => $programs,
+      ];
+      $i++;
+      $s++;
+    }
+  }
+
+  // Filename must be unique for client and site.
+  $file_name = $elements["client_data_import_filename_"]["#default_value"];
+  if (strpos($file_name, $client_id) === FALSE) {
+    $ext = (new SplFileInfo($file_name))->getExtension();
+    $file_name = substr($file_name, 0, strrpos($file_name, "."));
+    $file_name .= '-' . $client_id . '-' . $site_id . '.' . $ext;
+  }
+
+  // Build json file.
+  $site = [
+    "customerId" => $client_id,
+    "siteId" => $site_id,
+    "siteEnvironment" => $env,
+    "siteIp" => $elements["website_ip_address"]["#default_value"],
+    "siteUrl" => $elements["website_url"]["#default_value"],
+    "siteVanityUrl" => $elements["vanity_url"]["#default_value"],
+    "siteDesc" => $elements["site_description"]["#default_value"],
+    "refreshCycle" => $elements["refresh_frequency"]["#default_value"],
+    "refreshStatus" => $elements["refresh_status"]["#default_value"],
+    "refreshBeginDate" => $elements["cycle_start_date"]["#default_value"],
+    "populationRule" => "FILE",
+    "tierLevel" => $elements["select_a_tier"]["#default_value"],
+    "statusCode" => $elements["site_status_code"]["#default_value"],
+    "fileName" => $file_name,
+    "filePath" => "",
+    "idType" => $elements["client_id_type"]["#default_value"],
+    "pillars" => $pillars,
+  ];
+  // Encode in json format.
+  return json_encode($site);
+
+}
+
+/***
+ * Create array of pillar/programs to use for post to backend.
+ */
+function trs_admin__get_pillar_programs($i, &$elements, $plans) {
+  // Get the current pillar being processed and its programs.
+  $pillar = $elements['pillar_program_information']['pillar_' . $i];
+  $programs = $pillar['fmr_programs_' . $i]['#default_value'];
+
+  // Build programs array.
+  $ii = 0;
+  $arr = [];
+  if (is_iterable($programs)) {
+    foreach ($programs as $program) {
+      // Get the Plans for this Program.
+      $has_plan = TRUE;
+      if ($has_plan) {
+        $plans = trs_admin__get_pillar_programs_with_plans($i, $elements);
+      }
+      else {
+        $plans = trs_admin__get_pillar_programs_no_plans();
+      }
+
+      // Build Programs array.
+      $arr[$ii] = [
+        'programCode' => $program['program_code'],
+        'displayCustomerCost' => $program['display_na_employer_cost'],
+        'displayEmployeeCost' => $program['display_na_employee_cost'],
+        'displayPlanName' => $program['display_plan_name'],
+        'displayOptionName' => $program['display_option_coverage'],
+        'displayZeroAmount' => $program['display_if_zero'],
+        'includeTotal' => $program['include_in_total'],
+        'displayCalloutBox' => $program['display_in_callout'],
+        'status' => 'A',
+        'sortOrder' => $ii,
+        'description' => $program['program_name'],
+        'plans' => $plans,
+      ];
+      $ii++;
+    }
+  }
+  return $arr;
+
+}
+
+/***
+ * Create array of pillar/programs/plans to use for post to backend.
+ *
+ * If no plans were selected on the plan selection page,
+ *  Every Program must have a Plan assigned to it with this :
+ *    productCode=‘CF’,
+ *    planNumber=’NA’,
+ *    valuationRule=’NA’
+ *  Every Plan must have a Source assigned to it with this:
+ *    sourceCode=‘NA’,
+ *    matchEligible=’N’
+ */
+function trs_admin__get_pillar_programs_no_plans() {
+  // Get the Sources for this Plan.
+  $sources = trs_admin__get_pillar_programs_no_sources();
+
+  // Build array for default to Client File.
+  $arr[0] = [
+    'productCode' => 'CF',
+    'planNumber' => 'NA',
+    'valuationRule' => 'NA',
+    'displayPlanName' => '',
+    'sources' => $sources,
+  ];
+  return $arr;
+
+}
+
+/***
+ * Create array of pillar/programs/plans to use for post to backend.
+ */
+function trs_admin__get_pillar_programs_no_sources() {
+  // Build array for default to Client File.
+  $arr[0] = [
+    'sourceCode' => 'NA',
+    'matchEligible' => 'N',
+  ];
+  return $arr;
+
+}
+
+/***
+ * Create array of pillar/programs/plans to use for post to backend.
+ */
+function trs_admin__get_pillar_programs_plans() {
+  // Get the Plans for this Program.
+  $sources = trs_admin__get_pillar_programs_sources();
+
+  // Build array for default to Client File.
+  $arr[0] = [
+    'productCode' => 'DC',
+    'planNumber' => '34817',
+    'valuationRule' => 'LCY',
+    'displayPlanName' => '',
+    'sources' => $sources,
+  ];
+  return $arr;
+
+}
+
+/***
+ * Create array of pillar/programs/plans to use for post to backend.
+ */
+function trs_admin__get_pillar_programs_sources() {
+  // Build array for default to Client File.
+  $arr[0] = [
+    'sourceCode' => '1',
+    'matchEligible' => 'Y',
+  ];
+  return $arr;
+
+}
+
+/***
+ * Create array of pillar/programs/plans to use for post to backend.
+ *
+ * If one or more plans were selected on the plan selection page,
+ *  The user will assign Plan(s) to each Program and Sources to each Plan.
+ */
+function trs_admin__get_pillar_programs_with_plans($i, &$elements) {
+  $i = 0;
+  $pillar = $elements['pillar_program_information']['pillar_' . $i];
+  $pillar_name = $pillar['#title'];
+  $sources = trs_admin__get_pillar_programs_no_sources();
+
+  // Get Plan details.
+  $arr = [];
+  for ($ii = 0; $ii < 30; $ii++) {
+    $title = $elements['assign_plans_to_programs']['section_6']['plan_details_' . $ii]['#title'];
+    if ($title !== 'Plan Details') {
+      if (strstr($title, $pillar_name)) {
+        $plan_programs = $elements['assign_plans_to_programs']['section_6']['plan_details_' . $ii]['plan_to_program_' . $ii];
+        $options = $plan_programs['#webform_composite_elements']['plan_sub_select_list']['#options'];
+        $iii = 0;
+
+        foreach ($options as $key => $value) {
+          // Split out the data for selected Plan.
+          $data = explode('-', $value);
+          $arr[$iii] = [
+            'productCode' => $data[0],
+            'planNumber' => $key,
+            'valuationRule' => substr(trim($data[2]), 0, 3),
+            'displayPlanName' => trim($data[1]),
+            'sources' => $sources,
+          ];
+          $iii++;
+        }
+      }
+    }
+  }
+  return $arr;
+
+}

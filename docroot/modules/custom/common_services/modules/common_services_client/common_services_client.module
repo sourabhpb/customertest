@@ -1,0 +1,44 @@
+<?php
+
+/**
+ * @file
+ * Provides help information for the module.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function common_services_client_help($route_name, RouteMatchInterface $route_match) {
+  if ($route_name == 'help.page.common_services_client') {
+    return '<p>' . t('This module provides custom tokens for the Stocks content type.') . '</p>';
+  }
+}
+
+/**
+ * Include the tokens file.
+ */
+include_once __DIR__ . '/common_services_client.tokens.inc';
+
+/**
+ * Implements hook_cron().
+ */
+function common_services_client_cron() {
+  $commonServicesClientService = \Drupal::service('common_services_client.common_services_client_service');
+  $commonServicesService = \Drupal::service('common_services.common_services_service');
+  $stocksJsonData = $commonServicesClientService->fetchStockData();
+  $config = \Drupal::config('common_services.settings');
+  $apiMapping = $config->get('api_mapping');
+  foreach ($stocksJsonData as $stockJsonData) {
+    $response = $commonServicesService->entityCreateUpdate($stockJsonData);
+  }
+  if (!$response) {
+    $message = t("API mapping is not matching for field : @field", ['@field' => $apiMapping[0]['fields']]);
+    \Drupal::logger('common_services_client')->notice($message);
+  }
+  else {
+    $message = t("Succefully updated or created stocks details");
+    \Drupal::logger('common_services_client')->notice($message);
+  }
+}

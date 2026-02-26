@@ -1,0 +1,15 @@
+passcode.settings_form:
+  path: "/admin/config/services/passcodes"
+  defaults:
+    _title: "Passcode Settings"
+    _form: 'Drupal\passcode\Form\SettingsForm'
+  requirements:
+    _permission: "administer passcodes configuration"
+
+passcode.access_denied:
+  path: "/login-with-passcode"
+  defaults:
+    _title: "Access Denied"
+    _controller: 'Drupal\passcode\Controller\PasscodeController::build'
+  requirements:
+    _permission: "TRUE"

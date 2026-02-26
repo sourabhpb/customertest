@@ -1,0 +1,21 @@
+uuid: abfa6a5d-70cc-4efe-b576-c3a7aa19d4be
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_acquiadam_asset_id
+    - media.type.acquia_dam_audio
+_core:
+  default_config_hash: f28tFlf5bxsve7Xne0JnlGwgYKRPNRBJtW8gi_NoltA
+id: media.acquia_dam_audio.field_acquiadam_asset_id
+field_name: field_acquiadam_asset_id
+entity_type: media
+bundle: acquia_dam_audio
+label: 'Asset ID'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

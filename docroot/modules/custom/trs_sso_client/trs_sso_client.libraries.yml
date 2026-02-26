@@ -1,0 +1,7 @@
+# The basic.
+trsSSOClient:
+  css:
+    base:
+      css/trsSSOClient.css: {}
+  js:
+    js/trsSSOClient.js: {}

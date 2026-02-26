@@ -1,0 +1,15 @@
+dynamiclogo:
+  js:
+    #//cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js: { external: true, minified: true }
+    js/select2.js: {}
+    js/scripts.js: {}
+    js/screenreader.js : {}
+
+  css:
+    component:
+      //cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css: { external: true, minified: true }
+    theme:
+      css/style.css: {}
+  dependencies:
+    - core/jquery
+    - core/drupalSettings

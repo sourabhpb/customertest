@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * Theme specific functionality.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Attaches js libraries.
+ */
+function digitalassets_preprocess_page(&$variables) {
+  $variables['#attached']['library'][] = 'digitalassets/digitalassets-scripts';
+  $variables['#attached']['library'][] = 'aos/aos';
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function digitalassets_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  if ($form_id == 'user_login_form') {
+    $form['welcome-message'] = [
+      '#type' => 'html_tag',
+      '#tag' => 'h1',
+      '#value' => 'Welcome',
+      '#weight' => -15,
+    ];
+  }
+}

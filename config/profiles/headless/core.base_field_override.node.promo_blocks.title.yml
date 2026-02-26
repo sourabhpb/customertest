@@ -1,0 +1,18 @@
+uuid: dfd60aa5-7480-46f9-8bdb-29c9f1852626
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.promo_blocks
+id: node.promo_blocks.title
+field_name: title
+entity_type: node
+bundle: promo_blocks
+label: Title
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

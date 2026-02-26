@@ -1,0 +1,28 @@
+netbenefits_sso_data_integration.sso_login_form:
+  path: '/search/login'
+  defaults:
+    _form: '\Drupal\netbenefits_sso_data_integration\Form\NetBenefitsSearchLoginForm'
+  requirements:
+    _permission: 'access netbenefits sso login'
+
+netbenefits_sso_data_integration.configuration:
+  path: '/admin/config/services/netbenefits_sso'
+  defaults:
+    _form: '\Drupal\netbenefits_sso_data_integration\Form\NetBenefitsSSOConfigurationForm'
+    _title: 'NetBenefits SSO configuration'
+  requirements:
+    _permission: 'administer netbenefits sso data integration'
+
+netbenefits_sso.handlenbssoclient:
+  path: '/ping/sso/client'
+  defaults:
+    _controller: '\Drupal\netbenefits_sso_data_integration\Controller\NetBenefitsSsoController::handleNetBenefitsSsoClient'
+  requirements:
+    _permission: 'access content'
+
+netbenefits_sso.sessionend:
+  path: '/ping/session/end'
+  defaults:
+    _controller: '\Drupal\netbenefits_sso_data_integration\Controller\NetBenefitsSsoController::endSession'
+  requirements:
+    _permission: 'access content'

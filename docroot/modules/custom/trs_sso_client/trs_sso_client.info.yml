@@ -1,0 +1,5 @@
+name: TRS SSO Client
+description: Implementation of Client Single Sign On to Fidelity Net Benefits
+package: TRS
+type: module
+core_version_requirement: ^8 || ^9 || ^10

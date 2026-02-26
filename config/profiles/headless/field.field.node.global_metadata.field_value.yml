@@ -1,0 +1,21 @@
+uuid: 0c7a2dc0-ac46-45f0-b97c-c47464fd5b29
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_value
+    - node.type.global_metadata
+  module:
+    - text
+id: node.global_metadata.field_value
+field_name: field_value
+entity_type: node
+bundle: global_metadata
+label: Value
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

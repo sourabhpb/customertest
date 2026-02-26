@@ -1,0 +1,42 @@
+uuid: 4a849cc5-b4e8-40de-9154-aebe6d0fb588
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.accordion_container.field_accordion_container_id
+    - field.field.node.accordion_container.field_accordion_items
+    - field.field.node.accordion_container.field_attribute_1
+    - field.field.node.accordion_container.field_attribute_2
+    - field.field.node.accordion_container.field_client
+    - field.field.node.accordion_container.field_is_searchable
+    - field.field.node.accordion_container.field_page_id
+    - field.field.node.accordion_container.field_promo_text
+    - field.field.node.accordion_container.field_promo_title
+    - field.field.node.accordion_container.field_tags
+    - node.type.accordion_container
+  module:
+    - user
+id: node.accordion_container.teaser
+targetEntityType: node
+bundle: accordion_container
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_accordion_container_id: true
+  field_accordion_items: true
+  field_attribute_1: true
+  field_attribute_2: true
+  field_client: true
+  field_is_searchable: true
+  field_page_id: true
+  field_promo_text: true
+  field_promo_title: true
+  field_tags: true
+  langcode: true
+  search_api_excerpt: true

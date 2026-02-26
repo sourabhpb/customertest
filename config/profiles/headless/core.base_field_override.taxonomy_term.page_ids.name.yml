@@ -1,0 +1,18 @@
+uuid: dc898b5c-3b16-4f66-b679-af230c296bc4
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.page_ids
+id: taxonomy_term.page_ids.name
+field_name: name
+entity_type: taxonomy_term
+bundle: page_ids
+label: Name
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

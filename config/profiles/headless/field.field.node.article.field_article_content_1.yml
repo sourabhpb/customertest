@@ -1,0 +1,24 @@
+uuid: 453b4103-e565-4fa3-a4a7-295e2ddbcaed
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_article_content_1
+    - filter.format.cohesion
+    - node.type.article
+  module:
+    - text
+id: node.article.field_article_content_1
+field_name: field_article_content_1
+entity_type: node
+bundle: article
+label: 'Article Content 1'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - cohesion
+field_type: text_long

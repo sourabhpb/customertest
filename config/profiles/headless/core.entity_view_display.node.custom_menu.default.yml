@@ -1,0 +1,158 @@
+uuid: 6de6704d-cb46-4266-89ab-d9bcb4a48a8b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.custom_menu.field_attribute_1
+    - field.field.node.custom_menu.field_attribute_2
+    - field.field.node.custom_menu.field_attribute_3
+    - field.field.node.custom_menu.field_attribute_4
+    - field.field.node.custom_menu.field_client_menu
+    - field.field.node.custom_menu.field_cm_bg_image_widenlink
+    - field.field.node.custom_menu.field_cm_footer_static_text
+    - field.field.node.custom_menu.field_cm_promo_image_widen_link
+    - field.field.node.custom_menu.field_custom_menu_aria_label
+    - field.field.node.custom_menu.field_custom_menu_class
+    - field.field.node.custom_menu.field_custom_menu_id
+    - field.field.node.custom_menu.field_custom_menu_sort_order
+    - field.field.node.custom_menu.field_link
+    - field.field.node.custom_menu.field_menu_level
+    - field.field.node.custom_menu.field_menu_type
+    - field.field.node.custom_menu.field_parent_link
+    - field.field.node.custom_menu.field_tags
+    - field.field.node.custom_menu.field_target
+    - node.type.custom_menu
+  module:
+    - link
+    - options
+    - text
+    - user
+id: node.custom_menu.default
+targetEntityType: node
+bundle: custom_menu
+mode: default
+content:
+  field_attribute_1:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_attribute_2:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  field_attribute_3:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 103
+    region: content
+  field_attribute_4:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 104
+    region: content
+  field_cm_bg_image_widenlink:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 111
+    region: content
+  field_cm_footer_static_text:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 110
+    region: content
+  field_cm_promo_image_widen_link:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 112
+    region: content
+  field_custom_menu_aria_label:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 108
+    region: content
+  field_custom_menu_class:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 106
+    region: content
+  field_custom_menu_id:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 107
+    region: content
+  field_custom_menu_sort_order:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 109
+    region: content
+  field_menu_level:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 105
+    region: content
+  field_tags:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_client_menu: true
+  field_link: true
+  field_menu_type: true
+  field_parent_link: true
+  field_target: true
+  langcode: true
+  search_api_excerpt: true

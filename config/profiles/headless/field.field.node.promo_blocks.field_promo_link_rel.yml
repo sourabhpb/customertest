@@ -1,0 +1,19 @@
+uuid: 51cd3f17-2d59-4f87-a902-581bf8ce9d31
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_link_rel
+    - node.type.promo_blocks
+id: node.promo_blocks.field_promo_link_rel
+field_name: field_promo_link_rel
+entity_type: node
+bundle: promo_blocks
+label: 'Promo Link Rel'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

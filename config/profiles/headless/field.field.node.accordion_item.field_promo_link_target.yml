@@ -1,0 +1,21 @@
+uuid: 4b17a82c-7838-443b-a077-144015c3e501
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_link_target
+    - node.type.accordion_item
+  module:
+    - options
+id: node.accordion_item.field_promo_link_target
+field_name: field_promo_link_target
+entity_type: node
+bundle: accordion_item
+label: 'Promo Link Target'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

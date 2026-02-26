@@ -1,0 +1,108 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Dynamic Logo module.
+ *
+ * @DCG
+ * This file is no longer required in Drupal 8.
+ * @see https://www.drupal.org/node/2217931
+ */
+
+use Drupal\views\Plugin\views\query\Sql as QueryPluginBase;
+use Drupal\views\ViewExecutable;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+
+/**
+ * Implements hook_page_attachments().
+ */
+function dynamiclogo_page_attachments(array &$attachments) {
+
+  $attachments['#attached']['library'][] = 'dynamiclogo/dynamiclogo';
+}
+
+/**
+ * Implements hook_views_query_alter().
+ */
+function dynamiclogo_views_query_alter(ViewExecutable $view, QueryPluginBase $query) {
+  // Logodynamic and questionnaire_cta views results are altered.
+  if ($view->id() === 'logodynamic' || $view->id() == 'questionnaire_cta' || $view->id() == 'questionnaire_cta_customer_specific_content') {
+
+    foreach ($query->where as &$condition_group) {
+      // Call helper function to recursively alter conditions.
+      dynamiclogo__recursivelydynamiclogo__alter_query_conditions($condition_group['conditions']);
+    }
+
+  }
+}
+
+/**
+ * Helper function: (takes in conditions group argument)
+ */
+function dynamiclogo__recursivelydynamiclogo__alter_query_conditions(&$conditions) {
+  // Foreach condition in condition group.
+  foreach ($conditions as &$condition) {
+    // If condition is itself a condition group.
+    if (isset($condition['field']) && is_a($condition['field'], 'Drupal\Core\Database\Query\Condition')) {
+      // Call the helper function on it.
+      dynamiclogo__recursivelydynamiclogo__alter_query_conditions($condition['field']->conditions());
+    }
+    else {
+      // Check if we want to alter the condition and if so alter it.
+      dynamiclogo__alter_query_condition($condition);
+    }
+  }
+}
+
+/**
+ * Helper function to determine if the condition is one we want to alter.
+ */
+function dynamiclogo__alter_query_condition(&$condition) {
+  $domain_name = $_SERVER['SERVER_NAME'];
+  if (isset($condition['field']) && ($condition['field'] === 'node__field_url.field_url_value')) {
+
+    $condition['value'] = $domain_name;
+    $condition['operator'] = '=';
+
+  }
+
+}
+
+/**
+ * Perform alterations on language switcher links.
+ *
+ * A language switcher link may need to point to a different path or use a
+ * translated link text before going through the link generator, which will
+ * just handle the path aliases.
+ *
+ * @param array $links
+ *   Nested array of links keyed by language code.
+ */
+function dynamiclogo_language_switch_links_alter(array &$links) {
+  $domain_name = $_SERVER['SERVER_NAME'];
+  $request_uri = $_SERVER['REQUEST_URI'];
+  $uri_path = parse_url($request_uri, PHP_URL_PATH);
+  $uri_segments = explode('/', $uri_path);
+  $query = \Drupal::entityQuery('node')
+    ->accessCheck(TRUE)
+    ->condition('type', 'dynamic_logo')
+    ->condition('field_url', $domain_name);
+  $nids = $query->execute();
+  foreach ($nids as $nid) {
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load($nid);
+    $languages = $node->get('field_languages')->getValue();
+    $languages = array_map('current', $languages);
+    $disabled_languages = array_diff(array_keys($links), $languages);
+  }
+  foreach ($disabled_languages as $disabled_language) {
+    if ($disabled_language != 'en') {
+      if ($uri_segments[1] == $disabled_language) {
+        $response = new RedirectResponse("/home");
+        $response->send();
+      }
+      $language_interface = \Drupal::languageManager()->getLanguage($disabled_language);
+      $disabled_language_id = $language_interface->getId();
+      unset($links[$disabled_language_id]);
+    }
+  }
+}

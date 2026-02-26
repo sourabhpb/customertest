@@ -1,0 +1,18 @@
+uuid: e86c89da-9816-4f08-9e0b-3a802f3454fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.title
+field_name: title
+entity_type: node
+bundle: conditional_text_blocks
+label: Title
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,35 @@
+<?php
+
+/**
+ * @file
+ * Uninstall function for the Common Services Client module.
+ */
+
+use Drupal\common_services_client\CommonServicesClientConfig;
+use Drupal\node\Entity\NodeType;
+
+/**
+ * Implements hook_uninstall().
+ */
+function common_services_client_uninstall(): void {
+  // Load the content type.
+  $content_type = NodeType::load(CommonServicesClientConfig::CONTENT_TYPE);
+
+  // Delete all nodes of the content type.
+  if ($content_type) {
+    $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+    $nids = \Drupal::entityQuery('node')
+      ->condition('type', CommonServicesClientConfig::CONTENT_TYPE)
+    // Explicitly set access check to FALSE.
+      ->accessCheck(FALSE)
+      ->execute();
+    if ($nids) {
+      $nodes = $node_storage->loadMultiple($nids);
+      $node_storage->delete($nodes);
+    }
+
+    // Delete the content type.
+    $content_type->delete();
+  }
+
+}

@@ -1,0 +1,52 @@
+uuid: 42335b68-5dc7-4f0e-b203-a082255a6ae7
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.event.field_client
+    - field.field.node.event.field_event_category
+    - field.field.node.event.field_event_description
+    - field.field.node.event.field_event_generic_link_1
+    - field.field.node.event.field_event_generic_link_2
+    - field.field.node.event.field_event_label_1
+    - field.field.node.event.field_event_label_2
+    - field.field.node.event.field_event_label_3
+    - field.field.node.event.field_event_text_1
+    - field.field.node.event.field_event_text_2
+    - field.field.node.event.field_event_text_3
+    - field.field.node.event.field_event_unique_id
+    - field.field.node.event.field_is_searchable
+    - field.field.node.event.field_sort_order
+    - field.field.node.event.field_tags
+    - node.type.event
+  module:
+    - user
+id: node.event.teaser
+targetEntityType: node
+bundle: event
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_client: true
+  field_event_category: true
+  field_event_description: true
+  field_event_generic_link_1: true
+  field_event_generic_link_2: true
+  field_event_label_1: true
+  field_event_label_2: true
+  field_event_label_3: true
+  field_event_text_1: true
+  field_event_text_2: true
+  field_event_text_3: true
+  field_event_unique_id: true
+  field_is_searchable: true
+  field_sort_order: true
+  field_tags: true
+  langcode: true
+  search_api_excerpt: true

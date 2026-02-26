@@ -1,0 +1,23 @@
+# Permission to create new stock content.
+create stocks content:
+  title: 'Create new stock content'
+  description: 'Allows users to create new stock content.'
+  restrict access: FALSE
+
+# Permission to edit stock content.
+edit stocks content:
+  title: 'Edit stock content'
+  description: 'Allows users to edit stock content.'
+  restrict access: FALSE
+
+# Permission to delete stock content.
+delete stocks content:
+  title: 'Delete stock content'
+  description: 'Allows users to delete stock content.'
+  restrict access: FALSE
+
+# Permission to view stock content.
+view stocks content:
+  title: 'View stock content'
+  description: 'Allows users to view stock content.'
+  restrict access: FALSE

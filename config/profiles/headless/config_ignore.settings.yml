@@ -1,0 +1,44 @@
+_core:
+  default_config_hash: UVH1aJ4b44UM-VdPVN7hNNuuVqfReJxwfVeDQH1Hvsk
+mode: simple
+ignored_config_entities:
+  - 'acquia_connector.settings:spi.site_machine_name'
+  - 'acquia_connector.settings:spi.site_name'
+  - 'acquia_connector.settings:spi.site_uuid'
+  - 'block.block.*'
+  - 'cohesion*'
+  - 'config_split.config_split.lightning:status'
+  - 'config_split.config_split.sps:status'
+  - 'config_split.config_split.trs:status'
+  - 'context.context.*'
+  - 'core.base_field_override.menu_link_content*'
+  - 'core.entity_form_display.menu_link_content*'
+  - 'core.entity_view_display.menu_link_content*'
+  - 'core.extension:module.lightning'
+  - 'core.extension:module.sps'
+  - 'core.extension:module.trs'
+  - 'core.extension:profile'
+  - 'entity_share*'
+  - fidelity.settings
+  - 'field.field.menu_link_content*'
+  - 'field.storage.menu_link_content*'
+  - google_analytics.settings
+  - metatag.metatag_defaults.global
+  - protected_pages.settings
+  - 'restrict_ip.*'
+  - search_api.index.fmrb_search_index
+  - search_api.server.fmrb_search_api
+  - 'search_api.server.searchstax_server:backend_config.connector_config.core'
+  - 'search_api.server.searchstax_server:backend_config.connector_config.update_endpoint'
+  - 'search_api.server.searchstax_server:backend_config.connector_config.update_token'
+  - 'simple_oauth.settings:private_key'
+  - 'simple_oauth.settings:public_key'
+  - 'system.menu.*'
+  - 'system.site:mail'
+  - 'system.site:name'
+  - 'system.site:page.403'
+  - 'system.site:page.404'
+  - 'system.site:page.front'
+  - 'system.site:slogan'
+  - 'token_custom*'
+  - 'webform*'

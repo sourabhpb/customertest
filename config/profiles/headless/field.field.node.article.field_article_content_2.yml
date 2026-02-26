@@ -1,0 +1,24 @@
+uuid: 2867e1e2-8ee9-4bf8-a46f-b9fc9c2dc999
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_article_content_2
+    - filter.format.cohesion
+    - node.type.article
+  module:
+    - text
+id: node.article.field_article_content_2
+field_name: field_article_content_2
+entity_type: node
+bundle: article
+label: 'Article Content 2'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - cohesion
+field_type: text_long

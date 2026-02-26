@@ -1,0 +1,21 @@
+uuid: dc93320f-64fb-4ec5-9d98-8f9c9f413a13
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_dollar_amount
+    - node.type.promo_blocks
+  module:
+    - text
+id: node.promo_blocks.field_dollar_amount
+field_name: field_dollar_amount
+entity_type: node
+bundle: promo_blocks
+label: 'Dollar Amount Token'
+description: 'Tokens will be used here'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

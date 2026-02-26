@@ -1,0 +1,21 @@
+uuid: 09677e6c-3ba2-4930-8012-be2df2604a51
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_end_date
+    - node.type.promo_blocks
+  module:
+    - datetime
+id: node.promo_blocks.field_end_date
+field_name: field_end_date
+entity_type: node
+bundle: promo_blocks
+label: 'End Date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

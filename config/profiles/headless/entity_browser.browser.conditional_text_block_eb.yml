@@ -1,0 +1,31 @@
+uuid: 2dbd2a61-21ed-44c5-8950-4d7ac08ed44f
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.content_entity_browser
+  module:
+    - views
+name: conditional_text_block_eb
+label: 'Conditional Text Block EB'
+display: iframe
+display_configuration:
+  width: '650'
+  height: '500'
+  link_text: 'Select Condition Text Blocks'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: single
+widget_selector_configuration: {  }
+widgets:
+  ab7ef92b-3034-45bc-9497-a5567c64793c:
+    id: view
+    uuid: ab7ef92b-3034-45bc-9497-a5567c64793c
+    label: view
+    weight: 1
+    settings:
+      submit_text: 'Select Conditional text Blocks'
+      auto_select: false
+      view: content_entity_browser
+      view_display: entity_browser_1

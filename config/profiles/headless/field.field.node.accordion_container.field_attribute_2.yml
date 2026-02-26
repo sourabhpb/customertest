@@ -1,0 +1,19 @@
+uuid: 7b09b016-91f9-4a04-8ee1-f1de7af7e35c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_attribute_2
+    - node.type.accordion_container
+id: node.accordion_container.field_attribute_2
+field_name: field_attribute_2
+entity_type: node
+bundle: accordion_container
+label: 'Attribute 2'
+description: 'can insert text to say: "Collapse", or "close all"'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

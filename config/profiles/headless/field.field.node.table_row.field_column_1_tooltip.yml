@@ -1,0 +1,21 @@
+uuid: 99b30a00-a1af-46c6-bde3-443c611a1cea
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_column_1_tooltip
+    - node.type.table_row
+  module:
+    - text
+id: node.table_row.field_column_1_tooltip
+field_name: field_column_1_tooltip
+entity_type: node
+bundle: table_row
+label: 'Column 1 Tooltip'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

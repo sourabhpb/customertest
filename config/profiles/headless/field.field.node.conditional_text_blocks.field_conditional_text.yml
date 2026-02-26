@@ -1,0 +1,21 @@
+uuid: a84929ba-7cc6-4c9c-9cf3-53b7e8d03839
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_conditional_text
+    - node.type.conditional_text_blocks
+  module:
+    - text
+id: node.conditional_text_blocks.field_conditional_text
+field_name: field_conditional_text
+entity_type: node
+bundle: conditional_text_blocks
+label: 'Conditional Text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

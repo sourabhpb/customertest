@@ -1,0 +1,20 @@
+uuid: 4eb08a8e-d21a-4869-a80b-0c0b84c49195
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.promo_blocks
+  module:
+    - path
+id: node.promo_blocks.path
+field_name: path
+entity_type: node
+bundle: promo_blocks
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

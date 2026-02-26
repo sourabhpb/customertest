@@ -1,0 +1,6 @@
+employee_id_authentication_path.settings_form:
+  title: "Employee ID Authentication"
+  description: "Configure Employee Id Authentication Path settings."
+  parent: system.admin_config_services
+  route_name: employee_id_authentication_path.settings_form
+  weight: 10

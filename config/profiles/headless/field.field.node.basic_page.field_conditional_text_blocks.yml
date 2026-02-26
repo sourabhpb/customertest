@@ -1,0 +1,25 @@
+uuid: 2805b06e-cf8e-43d8-8d7e-611469a694bd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_conditional_text_blocks
+    - node.type.basic_page
+id: node.basic_page.field_conditional_text_blocks
+field_name: field_conditional_text_blocks
+entity_type: node
+bundle: basic_page
+label: 'Conditional Text Blocks'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: filter_conditional_text
+      display_name: entity_reference_1
+      arguments: {  }
+field_type: entity_reference

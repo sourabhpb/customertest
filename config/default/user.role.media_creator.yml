@@ -1,0 +1,19 @@
+uuid: 1cfa667d-00fb-4eb9-8f06-0aa5623f306c
+langcode: en
+status: true
+dependencies:
+  module:
+    - dropzonejs
+    - media
+_core:
+  default_config_hash: 8J2t5AXYOAkiBwYiWFZtw3ZsBn2IiRHQIVfj58gH3II
+id: media_creator
+label: 'Media creator'
+weight: 5
+is_admin: false
+permissions:
+  - 'access media overview'
+  - 'create media'
+  - 'delete media'
+  - 'dropzone upload files'
+  - 'update media'

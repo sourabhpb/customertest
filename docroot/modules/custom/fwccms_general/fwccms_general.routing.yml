@@ -1,0 +1,7 @@
+fwccms_general.settings_form:
+  path: '/admin/config/fwccms-general/settings'
+  defaults:
+    _form: '\Drupal\fwccms_general\Form\FwccmsGeneralConfigForm'
+    _title: 'FWCCMS General Settings'
+  requirements:
+    _permission: 'administer site configuration'

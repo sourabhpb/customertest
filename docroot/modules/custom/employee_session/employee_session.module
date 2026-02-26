@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * Module file for Employee Session.
+ */
+
+/**
+ * Implements hook_page_attachments().
+ */
+function employee_session_page_attachments(array &$attachments) {
+
+  $config = \Drupal::config('employee_session.admin_settings');
+  $attachments['#attached']['library'][] = 'employee_session/employee-session-timer';
+  $attachments['#attached']['drupalSettings']['session_time'] = $config->get('session_time');
+  $attachments['#attached']['drupalSettings']['session_expired_url'] = $config->get('session_expired_url');
+
+}

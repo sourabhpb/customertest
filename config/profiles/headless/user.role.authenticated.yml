@@ -1,0 +1,14 @@
+uuid: 1a95f2d3-a044-43f4-b558-e64a7de12f84
+langcode: en
+status: true
+dependencies:
+  module:
+    - file
+_core:
+  default_config_hash: dJ0L2DNSj5q6XVZAGsuVDpJTh5UeYkIPwKrUOOpr8YI
+id: authenticated
+label: 'Authenticated user'
+weight: 1
+is_admin: false
+permissions:
+  - 'delete own files'

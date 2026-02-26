@@ -1,0 +1,8 @@
+name: Access unpublished content
+description: Workflow - Allow Reviewers Access to Unpublished Content
+package: Custom
+type: module
+core_version_requirement: ^9 || ^10
+dependencies:
+ - drupal:workflows
+ - access_unpublished

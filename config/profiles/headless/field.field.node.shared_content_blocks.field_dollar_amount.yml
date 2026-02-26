@@ -1,0 +1,21 @@
+uuid: b3263a8c-3ff6-4cc2-a1df-bb83f8952f8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_dollar_amount
+    - node.type.shared_content_blocks
+  module:
+    - text
+id: node.shared_content_blocks.field_dollar_amount
+field_name: field_dollar_amount
+entity_type: node
+bundle: shared_content_blocks
+label: 'Dollar Amount Token'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

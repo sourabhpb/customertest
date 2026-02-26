@@ -1,0 +1,220 @@
+<?php
+
+/**
+ * @file
+ * Provides custom functionality for NetBenefits SSO.
+ */
+
+use Drupal\Core\Cache\Cache;
+use Drupal\Core\Config\ImmutableConfig;
+use Drupal\views\ViewExecutable;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function netbenefits_sso_preprocess_page(&$variables) {
+  $variables['#attached']['library'][] = 'netbenefits_sso/netbenefits-sso';
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function netbenefits_sso_preprocess_node(&$variables) {
+  $entity = $variables['node'];
+  $type = $entity->getType();
+  \Drupal::logger('netbenefits_sso')->info('hook_preprocess_node TYPE: ' . $type);
+
+  // Only authenticate traffic on content type = 'page'.
+  if ($type == 'page') {
+
+    $request = \Drupal::request();
+
+    // Cache.
+    $variables['#cache']['contexts'][] = 'session';
+    $variables['#cache']['max-age'] = 0;
+    $cache_tags = $entity->getCacheTags();
+    Cache::invalidateTags($cache_tags);
+
+    \Drupal::logger('netbenefits_sso')->info('hook_preprocess_node SESSION: ' . json_encode($_SESSION));
+    if (isset($_SESSION['netbenefits_sso']) && $_SESSION['netbenefits_sso']['user_access'] == 'authorized') {
+      // Authenticated user in session.
+      $user_id = $_SESSION['netbenefits_sso']['user_id'];
+      $rep_id = $_SESSION['netbenefits_sso']['rep_id'];
+      \Drupal::logger('netbenefits_sso')->info(
+        'hook_preprocess_node SESSION_FOUND: ' .
+        $user_id . ($rep_id ? ' (' . $rep_id . ')' : '')
+      );
+    }
+    else {
+
+      // User not authenticated.
+      // Redirect to NetBenefits login to authenticate.
+      // Config items.
+      $config = $config = \Drupal::config('netbenefits_sso.settings');
+      $has_ous = $config->get('has_ous');
+      $current_base_url = \Drupal::request()->getHost();
+      $disable_sso = FALSE;
+      $client_id = NULL;
+      $plan_id = NULL;
+      if ($config->get('multisite_checkbox') == 0) {
+        $client_id = $config->get('client_id');
+        $plan_id = $config->get('plan_id');
+      }
+      else {
+        $content_type = $config->get('content_type');
+        $client_url = $config->get('multi_client_url');
+        $client_id_field = $config->get('multi_client_id');
+        $plan_id_field = $config->get('multi_plan_id');
+        $disable_sso_field = $config->get('disable_sso');
+        $query = \Drupal::entityQuery('node')
+          ->accessCheck(FALSE)
+          ->condition('type', $content_type, '=')
+          ->condition($client_url, $current_base_url, '=')
+          ->sort('changed', 'DESC')
+          ->range(0, 1);
+
+        $nids = array_values($query->execute());
+        if (is_array($nids) && count($nids)) {
+          $entity = \Drupal::entityTypeManager()->getStorage('node')?->load($nids['0']);
+          $client_id = $entity->get($client_id_field)->getValue()['0']['value'];
+          $plan_id = $entity->get($plan_id_field)->getValue()['0']['value'];
+          // Check if the  disable SSO field exists and has a value.
+          if (isset($disable_sso_field) && $entity->hasField($disable_sso_field) && $entity->get($disable_sso_field)->value !== NULL && !$entity->get($disable_sso_field)->isEmpty()) {
+            $disable_sso = $entity->get($disable_sso_field)->value;
+          }
+        }
+      }
+      if (!$disable_sso) {
+        // SSOD links.
+        if ($has_ous == 1) {
+          // OUS participants - direct user to chooser page to select US or OUS.
+          // CMS will be responsible for adding two buttons with SSOD links.
+          // One button for US login and another for OUS login.
+          $chooser_page = $config->get('chooser_page');
+          return netbenefits_sso_redirect_user($request->getSchemeAndHttpHost() . $chooser_page);
+        }
+        else {
+          // No OUS participants - direct all traffic to US SSOD URL.
+          if ($client_id && $plan_id) {
+            $login_ssod_us_url = netbenefits_sso_get_login_ssod_us_url($client_id, $plan_id);
+            if ($login_ssod_us_url) {
+              return netbenefits_sso_redirect_user($login_ssod_us_url);
+            }
+          }
+
+          // Deny access if no US login URL.
+          $access_denied_page = netbenefits_sso_get_access_denied_page($config);
+          return netbenefits_sso_redirect_user($request->getSchemeAndHttpHost() . $access_denied_page);
+        }
+      }
+      else {
+        \Drupal::logger('netbenefits_sso')->info(
+              'SSO not enable for client ID : ' .
+              $client_id . ' and plan ID : ' . $plan_id
+          );
+      }
+    }
+  }
+}
+
+/**
+ * Redirect to url.
+ *
+ * @param string $url
+ *   URL to redirect to.
+ *
+ * @return \Symfony\Component\HttpFoundation\RedirectResponse
+ *   Redirect response.
+ */
+function netbenefits_sso_redirect_user(string $url): RedirectResponse {
+  \Drupal::logger('netbenefits_sso')->info(
+    'hook_preprocess_node Redirecting to ' . $url);
+  $response = new RedirectResponse($url);
+  return $response->send();
+}
+
+/**
+ * SSOD login for NetBenefits US.
+ *
+ * @param string $client_id
+ *   Client ID.
+ * @param string $plan_id
+ *   Plan ID.
+ *
+ * @return string|null
+ *   SSOD URL for US
+ */
+function netbenefits_sso_get_login_ssod_us_url(string $client_id, string $plan_id): ?string {
+  $acquia_env = getenv('AH_SITE_ENVIRONMENT');
+  switch ($acquia_env) {
+    case '01live':
+      return "https://workplaceservices.fidelity.com/mybenefits/SSODirector/Start?ContentID=Default&Practice=XX&SSOVendorID=VDCCM&ShowDisclaimer=N&Target=acquia&inChildWindow=N&ClientID=$client_id&PlanID=$plan_id";
+
+    case '01dev':
+    case '01test':
+      return "https://xqa-wpsacpt.fidelity.com/mybenefits/SSODirector/Start?ContentID=Default&Practice=XX&SSOVendorID=VDCCM&ShowDisclaimer=N&Target=acquia&inChildWindow=N&ClientID=$client_id&PlanID=$plan_id";
+  }
+  return NULL;
+}
+
+/**
+ * SSOD login for NetBenefits OUS.
+ *
+ * @param string $client_id
+ *   Client ID.
+ * @param string $plan_id
+ *   Plan ID.
+ *
+ * @return string|null
+ *   SSOD URL for OUS
+ */
+function netbenefits_sso_get_login_ssod_ous_url(string $client_id, string $plan_id): ?string {
+  $acquia_env = getenv('AH_SITE_ENVIRONMENT');
+  switch ($acquia_env) {
+    case '01dev':
+    case '01test':
+      return "https://xqa-nwsacpt.fidelity.com/mybenefitsww/SSODirector/Start?SSOVendorID=VDCCM&Target=acquia&ContentID=Default&Practice=XX&ShowDisclaimer=N&inChildWindow=N&ClientID=$client_id&PlanID=$plan_id";
+
+    case '01live':
+      return "https://netbenefitsww.fidelity.com/mybenefitsww/SSODirector/Start?ContentID=Default&Practice=XX&SSOVendorID=VDCCM&ShowDisclaimer=N&Target=acquia&inChildWindow=N&ClientID=$client_id&PlanID=$plan_id";
+  }
+  return NULL;
+}
+
+/**
+ * Access Denied URL.
+ *
+ * @param \Drupal\Core\Config\ImmutableConfig $config
+ *   Config object.
+ *
+ * @return string
+ *   URL for access denied page from config.
+ */
+function netbenefits_sso_get_access_denied_page(ImmutableConfig $config): string {
+  // Get access denied page from configuration.
+  $access_denied_page = $config->get('access_denied_page');
+
+  // Catch if config is not set.
+  if (!$access_denied_page) {
+    throw new AccessDeniedHttpException();
+  }
+
+  // Make sure redirect page starts with slash.
+  if ($access_denied_page[0] != '/') {
+    $access_denied_page = '/' . $access_denied_page;
+  }
+
+  return $access_denied_page;
+}
+
+/**
+ * Implements hook_views_pre_render().
+ */
+function netbenefits_sso_views_pre_render(ViewExecutable $view) {
+  if (isset($view) && (($view->storage->id() == 'sso_analytics_tracking') ||
+      ($view->storage->id() == 'export_mids'))) {
+    $view->element['#attached']['library'][] = 'netbenefits_sso/netbenefits-sso';
+  }
+}

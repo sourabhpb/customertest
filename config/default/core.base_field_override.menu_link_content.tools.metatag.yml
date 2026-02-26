@@ -1,0 +1,18 @@
+uuid: 5bb84435-3e93-4a5c-b388-5e006e063f0d
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.tools
+id: menu_link_content.tools.metatag
+field_name: metatag
+entity_type: menu_link_content
+bundle: tools
+label: 'Metatags (Hidden field for JSON support)'
+description: 'The meta tags for the entity.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: map

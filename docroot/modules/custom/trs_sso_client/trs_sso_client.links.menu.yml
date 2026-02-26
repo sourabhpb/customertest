@@ -1,0 +1,5 @@
+trs_sso_client.configuration:
+  title: TRS SSO Client
+  description: 'Configure API settings.'
+  route_name: trs_sso_client.configuration
+  parent: system.admin_config_services

@@ -1,0 +1,53 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Multi Client Dynamic Content Module.
+ */
+
+use Drupal\views\Plugin\views\query\Sql as QueryPluginBase;
+use Drupal\views\ViewExecutable;
+
+/**
+ * Implements hook_views_query_alter().
+ */
+function multi_client_dynamic_content_views_query_alter(ViewExecutable $view, QueryPluginBase $query) {
+  // Logodynamic and questionnaire_cta views results are altered.
+  if ($view->id() === 'logodynamic' || $view->id() == 'resources') {
+    foreach ($query->where as &$condition_group) {
+      // Call helper function to recursively alter conditions.
+      multi_client_dynamic_content__recursivelycontent__alter_query_conditions($condition_group['conditions']);
+    }
+  }
+}
+
+/**
+ * Helper function: (takes in conditions group argument)
+ */
+function multi_client_dynamic_content__recursivelycontent__alter_query_conditions(&$conditions) {
+
+  // Foreach condition in condition group.
+  foreach ($conditions as &$condition) {
+    // If condition is itself a condition group.
+    if (isset($condition['field']) && is_a($condition['field'], 'Drupal\Core\Database\Query\Condition')) {
+      // Call the helper function on it.
+      multi_client_dynamic_content__recursivelycontent__alter_query_conditions($condition['field']->conditions());
+    }
+    else {
+      // Check if we want to alter the condition and if so alter it.
+      multi_client_dynamic_content__alter_query_condition($condition);
+    }
+  }
+}
+
+/**
+ * Helper function to determine if the condition is one we want to alter.
+ */
+function multi_client_dynamic_content__alter_query_condition(&$condition) {
+  $domain_name = $_SERVER['SERVER_NAME'];
+  if (isset($condition['field']) && ($condition['field'] === 'node__field_client_url.field_client_url_value')) {
+    $condition['value'] = $domain_name;
+    $condition['operator'] = '=';
+  }
+
+}

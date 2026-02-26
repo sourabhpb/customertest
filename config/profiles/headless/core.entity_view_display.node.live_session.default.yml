@@ -1,0 +1,82 @@
+uuid: 45967777-f295-43f2-ab1b-dac2bb0bfc90
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.live_session.field_client
+    - field.field.node.live_session.field_event_unique_id
+    - field.field.node.live_session.field_live_session_link
+    - field.field.node.live_session.field_live_session_start_date
+    - field.field.node.live_session.field_live_session_start_time
+    - field.field.node.live_session.field_tags
+    - node.type.live_session
+  module:
+    - datetime
+    - link
+    - user
+id: node.live_session.default
+targetEntityType: node
+bundle: live_session
+mode: default
+content:
+  field_client:
+    type: entity_reference_label
+    label: visually_hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  field_event_unique_id:
+    type: string
+    label: visually_hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 103
+    region: content
+  field_live_session_link:
+    type: link
+    label: visually_hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 104
+    region: content
+  field_live_session_start_date:
+    type: datetime_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 105
+    region: content
+  field_live_session_start_time:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 106
+    region: content
+  field_tags:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

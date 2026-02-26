@@ -1,0 +1,14 @@
+uuid: c2c79679-5b2c-493f-9737-5bdb29125bc1
+langcode: en
+status: true
+dependencies: {  }
+label: 'Template Components'
+id: cpt_cat_template_components
+json_values: '{}'
+json_mapper: '{}'
+last_entity_update: entityupdate_0043
+locked: false
+modified: false
+selectable: true
+class: category-5
+weight: -10

@@ -1,0 +1,24 @@
+uuid: e96a6d53-7ba0-4f2c-874c-eafa5417f0f5
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: jmdoDPmY1UEvEtZONRMyoe9QorMmqPHAc2nfbgJBjRM
+id: page
+label: 'Basic page'
+type: 'canonical_entities:node'
+pattern: '[node:title]'
+selection_criteria:
+  dd77d797-760e-4ca6-9dd8-0e11390bb7c3:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: dd77d797-760e-4ca6-9dd8-0e11390bb7c3
+    context_mapping:
+      node: node
+    bundles:
+      basic_page: basic_page
+selection_logic: and
+weight: -5
+relationships: {  }

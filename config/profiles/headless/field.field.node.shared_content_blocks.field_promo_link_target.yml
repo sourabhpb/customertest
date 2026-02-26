@@ -1,0 +1,21 @@
+uuid: b671c9e6-ddbc-4362-a5bb-b8dd0e00c27e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_link_target
+    - node.type.shared_content_blocks
+  module:
+    - options
+id: node.shared_content_blocks.field_promo_link_target
+field_name: field_promo_link_target
+entity_type: node
+bundle: shared_content_blocks
+label: 'Promo Link Target'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

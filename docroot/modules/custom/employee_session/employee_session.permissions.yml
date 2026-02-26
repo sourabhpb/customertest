@@ -1,0 +1,4 @@
+'administer Session Timer':
+  title: Administer Session Timer
+  description: Control the Session Timer and Expired Page URL Settings
+  'restrict access': TRUE

@@ -1,0 +1,5 @@
+fidelity_cookie_banner.settings_tab:
+  route_name: fidelity_cookie_banner.settings
+  title: 'Fidelity Cookie Banner'
+  base_route: fidelity_cookie_banner.settings
+  weight: 0

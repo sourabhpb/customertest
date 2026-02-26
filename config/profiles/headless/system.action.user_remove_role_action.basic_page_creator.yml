@@ -1,0 +1,14 @@
+uuid: cc0fe7b4-c485-4f93-8cf6-40f8da9e225e
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.basic_page_creator
+  module:
+    - user
+id: user_remove_role_action.basic_page_creator
+label: 'Remove the Basic Page creator role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: basic_page_creator

@@ -1,0 +1,73 @@
+uuid: 3c305fed-05d7-4de0-8f85-b1fa2f0efc7b
+langcode: en
+status: false
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.promo_blocks.field_card_type
+    - field.field.node.promo_blocks.field_client
+    - field.field.node.promo_blocks.field_disclaimer_text
+    - field.field.node.promo_blocks.field_dollar_amount
+    - field.field.node.promo_blocks.field_end_date
+    - field.field.node.promo_blocks.field_is_searchable
+    - field.field.node.promo_blocks.field_page_id
+    - field.field.node.promo_blocks.field_promo_block_unique_id
+    - field.field.node.promo_blocks.field_promo_image_alt_text
+    - field.field.node.promo_blocks.field_promo_image_widen_link
+    - field.field.node.promo_blocks.field_promo_image_widen_link_cla
+    - field.field.node.promo_blocks.field_promo_image_widen_link_rel
+    - field.field.node.promo_blocks.field_promo_image_widen_link_tar
+    - field.field.node.promo_blocks.field_promo_link
+    - field.field.node.promo_blocks.field_promo_link_aria_label
+    - field.field.node.promo_blocks.field_promo_link_class
+    - field.field.node.promo_blocks.field_promo_link_rel
+    - field.field.node.promo_blocks.field_promo_link_target
+    - field.field.node.promo_blocks.field_promo_text
+    - field.field.node.promo_blocks.field_promo_title
+    - field.field.node.promo_blocks.field_promo_title_tool_tip
+    - field.field.node.promo_blocks.field_sort_order
+    - field.field.node.promo_blocks.field_start_date
+    - field.field.node.promo_blocks.field_tags
+    - field.field.node.promo_blocks.field_validation_text
+    - node.type.promo_blocks
+  module:
+    - user
+id: node.promo_blocks.teaser
+targetEntityType: node
+bundle: promo_blocks
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  content_moderation_control: true
+  field_card_type: true
+  field_client: true
+  field_disclaimer_text: true
+  field_dollar_amount: true
+  field_end_date: true
+  field_is_searchable: true
+  field_page_id: true
+  field_promo_block_unique_id: true
+  field_promo_image_alt_text: true
+  field_promo_image_widen_link: true
+  field_promo_image_widen_link_cla: true
+  field_promo_image_widen_link_rel: true
+  field_promo_image_widen_link_tar: true
+  field_promo_link: true
+  field_promo_link_aria_label: true
+  field_promo_link_class: true
+  field_promo_link_rel: true
+  field_promo_link_target: true
+  field_promo_text: true
+  field_promo_title: true
+  field_promo_title_tool_tip: true
+  field_sort_order: true
+  field_start_date: true
+  field_tags: true
+  field_validation_text: true
+  langcode: true
+  search_api_excerpt: true

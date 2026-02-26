@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_stock_price
+    - node.type.stocks
+id: node.stocks.field_stock_price
+field_name: field_stock_price
+entity_type: node
+bundle: stocks
+label: 'Stock Price'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

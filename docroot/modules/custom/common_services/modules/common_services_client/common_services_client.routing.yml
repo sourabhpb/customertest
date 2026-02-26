@@ -1,0 +1,7 @@
+common_services_client.configuration:
+  path: '/admin/config/services/common_services_client'
+  defaults:
+    _form: '\Drupal\common_services_client\Form\CommonServicesClientForm'
+    _title: 'Common Services configuration'
+  requirements:
+    _permission: 'administer common_services'

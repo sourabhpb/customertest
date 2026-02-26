@@ -1,0 +1,21 @@
+uuid: efae5ce1-ffcb-4c7c-bcee-5193f9d8a6c1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_title_tool_tip
+    - node.type.promo_blocks
+  module:
+    - text
+id: node.promo_blocks.field_promo_title_tool_tip
+field_name: field_promo_title_tool_tip
+entity_type: node
+bundle: promo_blocks
+label: 'Promo Title Tool Tip'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

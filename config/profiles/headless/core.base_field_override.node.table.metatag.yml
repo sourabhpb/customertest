@@ -1,0 +1,18 @@
+uuid: 3f937c3e-2812-40a6-be91-fc1445f2ebf8
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.table
+id: node.table.metatag
+field_name: metatag
+entity_type: node
+bundle: table
+label: 'Metatags (Hidden field for JSON support)'
+description: 'The meta tags for the entity.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: map

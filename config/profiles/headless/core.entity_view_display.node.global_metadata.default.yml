@@ -1,0 +1,41 @@
+uuid: 10e2d259-d887-401a-8699-7e2056df67ce
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.global_metadata.field_client
+    - field.field.node.global_metadata.field_tags
+    - field.field.node.global_metadata.field_value
+    - node.type.global_metadata
+  module:
+    - text
+    - user
+id: node.global_metadata.default
+targetEntityType: node
+bundle: global_metadata
+mode: default
+content:
+  field_tags:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_value:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_client: true
+  langcode: true
+  search_api_excerpt: true

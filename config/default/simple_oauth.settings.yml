@@ -1,0 +1,11 @@
+_core:
+  default_config_hash: lhknqI_UWOrAbQH9SLBSF7MVG-hc49r4GShA8pFG4gY
+access_token_expiration: 43200
+authorization_code_expiration: 43200
+refresh_token_expiration: 1209600
+token_cron_batch_size: 0
+public_key: /mnt/gfs/fwccms.01test/nobackup/oauth_keys/kinheadless-public.key
+private_key: /mnt/gfs/fwccms.01test/nobackup/oauth_keys/kinheadless-private.key
+remember_clients: true
+use_implicit: false
+disable_openid_connect: false

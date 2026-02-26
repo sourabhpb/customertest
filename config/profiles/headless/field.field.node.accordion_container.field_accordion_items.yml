@@ -1,0 +1,29 @@
+uuid: 84a0904f-c8aa-49cc-935a-db7567479715
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_accordion_items
+    - node.type.accordion_container
+    - node.type.accordion_item
+id: node.accordion_container.field_accordion_items
+field_name: field_accordion_items
+entity_type: node
+bundle: accordion_container
+label: 'Accordion Items'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      accordion_item: accordion_item
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

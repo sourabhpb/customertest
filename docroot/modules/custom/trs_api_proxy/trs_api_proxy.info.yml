@@ -1,0 +1,5 @@
+name: TRS Api Proxy
+description: Provides a proxy to call API's from PHP
+package: TRS
+type: module
+core_version_requirement: ^8 || ^9 || ^10

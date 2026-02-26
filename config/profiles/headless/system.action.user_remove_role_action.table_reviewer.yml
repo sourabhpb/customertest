@@ -1,0 +1,14 @@
+uuid: 7b62839f-59c0-4a2a-b8d0-2295f215a33d
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.table_reviewer
+  module:
+    - user
+id: user_remove_role_action.table_reviewer
+label: 'Remove the Table reviewer role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: table_reviewer

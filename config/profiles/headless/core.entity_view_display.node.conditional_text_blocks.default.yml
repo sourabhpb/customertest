@@ -1,0 +1,80 @@
+uuid: 293e81e3-75c6-4176-8e3b-cf84a8cdf7fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.conditional_text_blocks.field_client
+    - field.field.node.conditional_text_blocks.field_conditional_text
+    - field.field.node.conditional_text_blocks.field_is_searchable
+    - field.field.node.conditional_text_blocks.field_page_id
+    - field.field.node.conditional_text_blocks.field_tags
+    - field.field.node.conditional_text_blocks.field_text_block_id
+    - field.field.node.conditional_text_blocks.field_text_block_sort_order
+    - node.type.conditional_text_blocks
+  module:
+    - text
+    - user
+id: node.conditional_text_blocks.default
+targetEntityType: node
+bundle: conditional_text_blocks
+mode: default
+content:
+  field_client:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 104
+    region: content
+  field_conditional_text:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_is_searchable:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_tags:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_text_block_id:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  field_text_block_sort_order:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 103
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_page_id: true
+  langcode: true
+  search_api_excerpt: true

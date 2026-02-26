@@ -1,0 +1,18 @@
+uuid: 9e65fe90-ec01-4839-b0cd-c29fd3167dc4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.conditional_text_blocks
+id: node.conditional_text_blocks.changed
+field_name: changed
+entity_type: node
+bundle: conditional_text_blocks
+label: Changed
+description: 'The time that the node was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed

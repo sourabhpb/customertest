@@ -1,0 +1,20 @@
+uuid: 6b59635f-04e7-4c2a-9b3a-1a126095c73d
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.instagram
+  module:
+    - datetime
+id: media.instagram.scheduled_transition_date
+field_name: scheduled_transition_date
+entity_type: media
+bundle: instagram
+label: 'Scheduled transition date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

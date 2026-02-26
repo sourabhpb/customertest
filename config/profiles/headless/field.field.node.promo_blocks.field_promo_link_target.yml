@@ -1,0 +1,21 @@
+uuid: da00955a-343a-4e95-80bc-1e6f8a04fdf5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promo_link_target
+    - node.type.promo_blocks
+  module:
+    - options
+id: node.promo_blocks.field_promo_link_target
+field_name: field_promo_link_target
+entity_type: node
+bundle: promo_blocks
+label: 'Promo Link Target'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

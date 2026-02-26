@@ -1,0 +1,10 @@
+ahrp:
+  js:
+    js/ahrp/validation.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupal.debounce
+dependent_webform_handler:
+  js:
+    js/dependent_webform_handler/autocomplete_validation.js: {}
